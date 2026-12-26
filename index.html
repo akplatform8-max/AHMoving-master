@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A H Moving - Move Smart, Live Better</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f5f5f7;
+      --card-white: #ffffff;
+      --navy: #0c2347;
+      --navy-deep: #021433;
+      --navy-mid: #08285c;
+      --gold: #ffcf12;
+      --gold-deep: #eab308;
+      --orange: #ff5719;
+      --orange-deep: #e8470c;
+      --red-active: #dc2626;
+      --red-dark: #991b1b;
+      --yellow-hero: #ffcf12;
+      --green-wa: #17b644;
+      --green-confirm-bg: #e8f8ee;
+      --green-confirm-text: #12803a;
+      --pending-bg: #fff6e0;
+      --pending-text: #b45309;
+      --text-dark: #141c2b;
+      --text-sub: #3b475c;
+      --border-card: #eceef2;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0;
+      background: #dce6f5;
+      font-family: 'Hind Siliguri', 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    [dir="rtl"] .auth-header-content,
+    [dir="rtl"] .cat-card-3d,
+    [dir="rtl"] .nearby-banner,
+    [dir="rtl"] .banner-card,
+    [dir="rtl"] .pkg-row-card,
+    [dir="rtl"] .order-top-row,
+    [dir="rtl"] .veh-top,
+    [dir="rtl"] .avail-toggle-card {
+      flex-direction: row-reverse;
+    }
+
+    .phone-frame {
+      max-width: 480px; margin: 0 auto; min-height: 100vh;
+      background: var(--bg-page); position: relative;
+      box-shadow: 0 0 40px rgba(2, 20, 51, 0.22); overflow-x: hidden;
+    }
+
+    button.btn-red-active,
+    .auth-nav-item.btn-red-active,
+    .nav-item.btn-red-active,
+    .cat-card-3d.btn-red-active,
+    .p-card.btn-red-active,
+    .pkg-card.btn-red-active {
+      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%) !important;
+      color: #ffffff !important;
+      border-color: #fecaca !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.35), 0 8px 18px rgba(185, 28, 28, 0.45) !important;
+    }
+
+    .lang-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: linear-gradient(180deg, #061c42 0%, #02112b 100%);
+      border: 1.5px solid var(--gold); border-radius: 14px;
+      padding: 8px 10px; margin-bottom: 10px; color: #fff;
+    }
+    .lang-bar-label { font-size: 12px; font-weight: 800; color: var(--gold); white-space: nowrap; }
+    .lang-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+    .lang-pill {
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.08);
+      color: #fff; border-radius: 999px; padding: 4px 10px; font-size: 12px;
+      font-weight: 800; cursor: pointer; font-family: inherit;
+    }
+    .lang-pill.active {
+      background: linear-gradient(180deg, #ffe047 0%, #f5b800 100%);
+      color: #021433; border-color: #021433;
+    }
+
+    .auth-header-wrap { position: relative; z-index: 5; width: 100%; padding-bottom: 14px; }
+    .auth-header-bg { position: absolute; top: 0; left: 0; width: 100%; height: 138px; z-index: 0; pointer-events: none; filter: drop-shadow(0 8px 14px rgba(2, 20, 51, 0.35)); }
+    .auth-header-content { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 16px 14px 20px; gap: 10px; }
+    .auth-avatar-badge { position: relative; width: 74px; height: 74px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, #ffe047, #f59e0b); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.38); flex-shrink: 0; }
+    .auth-avatar-inner { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #103a7a 0%, #031533 100%); display: grid; place-items: center; overflow: hidden; }
+    .auth-shield { position: absolute; right: -3px; bottom: -2px; width: 26px; height: 28px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35)); }
+    .auth-header-text { flex: 1; min-width: 0; }
+    .auth-brand-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 900; font-style: italic; line-height: 1.05; margin: 0; letter-spacing: -0.5px; text-shadow: 0 3px 6px rgba(0, 0, 0, 0.35); }
+    .auth-brand-title .ah { color: #ffffff; }
+    .auth-brand-title .moving { color: #ffcf12; }
+    .auth-hero-desc { margin: 3px 0 0; font-size: 12.5px; font-weight: 700; color: #f1f5f9; line-height: 1.25; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
+    .auth-bell-btn { position: relative; background: none; border: none; padding: 4px; cursor: pointer; flex-shrink: 0; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)); }
+    .auth-bell-count { position: absolute; top: 0; right: -2px; background: #ef4444; color: #ffffff; font-size: 11px; font-weight: 800; min-width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid #ffffff; }
+
+    .auth-screen { display: none; min-height: 100vh; position: relative; background: linear-gradient(180deg, #eef5ff 0%, #f5f9ff 58%, #e4effc 100%); padding-bottom: 92px; overflow: hidden; }
+    .auth-screen.active { display: block; }
+    .auth-bg-scene { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; pointer-events: none; z-index: 0; }
+    .auth-body { position: relative; z-index: 3; padding: 6px 14px 12px; }
+    .auth-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: linear-gradient(180deg, #061c42 0%, #02112b 100%); padding: 5px; border-radius: 999px; margin-bottom: 14px; border: 2px solid #ffcf12; box-shadow: 0 6px 16px rgba(2, 20, 51, 0.25); }
+    .auth-mode-tab { border: none; border-radius: 999px; padding: 9px 10px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; background: transparent; color: #e2e8f0; transition: all 0.2s ease; }
+    .auth-mode-tab.active { background: linear-gradient(180deg, #ffe047 0%, #f5b800 100%); color: #021433; box-shadow: 0 3px 10px rgba(255, 207, 18, 0.45); }
+
+    .cat-card-3d { position: relative; width: 100%; background: linear-gradient(180deg, #fffdf4 0%, #fff4cc 100%); border: 2px solid #ffffff; border-radius: 26px; padding: 16px 16px 26px; margin-bottom: 14px; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; overflow: hidden; box-shadow: 0 12px 24px rgba(3, 24, 61, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.9); }
+    .cat-card-3d.selected { border-color: #ffcf12; box-shadow: 0 14px 28px rgba(3, 24, 61, 0.2), 0 0 0 3px rgba(255, 207, 18, 0.45); }
+    .cat-wave-svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 56px; pointer-events: none; z-index: 0; }
+    .cat-avatar-ring { position: relative; z-index: 2; width: 88px; height: 88px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, #ffe047 0%, #f5b800 50%, #021433 100%); box-shadow: 0 8px 18px rgba(2, 20, 51, 0.35); flex-shrink: 0; }
+    .cat-avatar-inner { width: 100%; height: 100%; border-radius: 50%; border: 3px solid #021433; background: radial-gradient(circle at 35% 30%, #103a7a 0%, #02122e 100%); display: grid; place-items: center; overflow: hidden; }
+    .cat-info-3d { position: relative; z-index: 2; flex: 1; padding-right: 32px; }
+    .cat-name-3d { margin: 0 0 4px; font-size: 22px; font-weight: 900; color: #02183d; line-height: 1.1; }
+    .cat-desc-3d { margin: 0; font-size: 13px; line-height: 1.32; color: #0f1f3a; font-weight: 700; }
+    .cat-arrow-btn { position: absolute; right: 14px; bottom: 16px; z-index: 3; width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #163b7a 0%, #021433 100%); color: #ffffff; border: 2px solid rgba(255, 255, 255, 0.35); display: grid; place-items: center; font-size: 20px; font-weight: 900; }
+    .cat-card-3d.selected .cat-arrow-btn { background: radial-gradient(circle at 30% 25%, #ffe047 0%, #e09f00 100%); color: #021433; border-color: #021433; }
+
+    .auth-form-card { position: relative; background: linear-gradient(180deg, #fffdf4 0%, #fff4cc 100%); border: 2px solid #ffcf12; border-radius: 24px; padding: 18px 15px 24px; box-shadow: 0 12px 26px rgba(2, 20, 51, 0.16); margin-top: 6px; overflow: hidden; }
+    .auth-form-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(90deg, #021433 0%, #ffcf12 50%, #021433 100%); }
+    .selected-label { font-size: 13px; font-weight: 800; color: #02183d; background: rgba(255, 207, 18, 0.35); border: 1px solid #f5b800; border-radius: 10px; padding: 6px 12px; margin: 0 0 12px; display: inline-block; }
+    .auth-field { margin-bottom: 10px; }
+    .auth-input { width: 100%; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 11px 14px; font-size: 14px; font-family: inherit; font-weight: 600; color: #02183d; background: #ffffff; outline: none; }
+    .auth-submit-btn { width: 100%; background: linear-gradient(180deg, #0f3573 0%, #021433 100%); color: #ffcf12; border: 2px solid #ffcf12; border-radius: 999px; padding: 13px; font-size: 15.5px; font-weight: 800; font-family: inherit; cursor: pointer; margin-top: 6px; box-shadow: 0 8px 18px rgba(2, 20, 51, 0.35); }
+    .auth-note { text-align: center; font-size: 11.5px; color: #334155; font-weight: 700; margin: 10px 0 0; }
+
+    .auth-floating-nav { position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); width: calc(100% - 16px); max-width: 464px; background: linear-gradient(180deg, #0a2a61 0%, #02122d 100%); border: 2.5px solid #ffcf12; border-radius: 40px 40px 26px 26px; padding: 10px 8px 8px; display: grid; grid-template-columns: repeat(4, 1fr); z-index: 40; box-shadow: 0 10px 24px rgba(2, 20, 51, 0.5); }
+    .auth-nav-item { background: none; border: none; border-right: 1px solid rgba(255, 255, 255, 0.3); color: #f8fafc; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer; }
+    .auth-nav-item:last-child { border-right: none; }
+    .auth-nav-item.active { color: #ffcf12; }
+
+    .partner-screen { display: none; min-height: 100vh; background: linear-gradient(180deg, #eaf2ff 0%, #f5f9ff 50%, #e4effc 100%); padding-bottom: 92px; }
+    .partner-screen.active { display: block; }
+    .partner-view { display: none; padding: 0 12px 16px; }
+    .partner-view.active { display: block; }
+    .time-banner { position: relative; background: linear-gradient(105deg, #fffdf4 0%, #fff0b8 55%, #ffe68a 100%); border: 2px solid #ffffff; border-radius: 22px; padding: 14px 12px 14px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; overflow: hidden; box-shadow: 0 8px 20px rgba(2, 20, 51, 0.12); }
+    .time-clock { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 27px; font-weight: 900; color: #021433; line-height: 1.05; margin: 2px 0; }
+    .time-date { font-size: 12px; font-weight: 700; color: #334155; }
+    .avail-toggle-card { background: linear-gradient(180deg, #061c42 0%, #02112b 100%); border: 2px solid #ffcf12; border-radius: 18px; padding: 10px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; color: #ffffff; }
+    .avail-pill-btn { border: none; border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .avail-pill-btn.free { background: #22c55e; color: #ffffff; }
+    .avail-pill-btn.busy { background: #ef4444; color: #ffffff; }
+    .partner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .p-card { position: relative; background: linear-gradient(180deg, #fffdf4 0%, #fff4cc 100%); border: 2px solid #ffffff; border-radius: 22px; padding: 12px 10px 22px; overflow: hidden; cursor: pointer; box-shadow: 0 8px 18px rgba(2, 20, 51, 0.12); display: flex; flex-direction: column; justify-content: space-between; min-height: 158px; }
+    .p-card-top { display: flex; align-items: flex-start; gap: 7px; z-index: 2; }
+    .p-num { width: 24px; height: 24px; border-radius: 50%; background: #021433; color: #ffffff; font-size: 13px; font-weight: 900; display: grid; place-items: center; flex-shrink: 0; }
+    .p-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #02183d; line-height: 1.18; }
+    .p-val-tag { display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 800; color: #065f46; background: #d1fae5; padding: 2px 7px; border-radius: 999px; z-index: 2; width: fit-content; }
+    .p-card-wave { position: absolute; left: 0; bottom: 0; width: 100%; height: 36px; pointer-events: none; z-index: 0; }
+    .p-arrow-sm { position: absolute; right: 9px; bottom: 9px; z-index: 3; width: 30px; height: 30px; border-radius: 50%; background: #021433; color: #ffcf12; display: grid; place-items: center; font-size: 15px; font-weight: 900; border: 1.5px solid #ffcf12; }
+    .p-btn-dark { position: relative; z-index: 3; background: linear-gradient(180deg, #0f3573 0%, #021433 100%); color: #ffffff; border: none; border-radius: 999px; padding: 7px 12px; font-size: 11.5px; font-weight: 700; font-family: inherit; cursor: pointer; margin-top: 8px; width: fit-content; }
+
+    .app-screen { display: none; padding-bottom: 92px; }
+    .app-screen.active { display: block; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: #ffffff; padding: 8px 14px 6px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #eceef2; }
+    .brand-wrap { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 900; display: flex; align-items: baseline; gap: 5px; }
+    .brand-name .ah { color: var(--navy); }
+    .brand-name .moving { color: var(--orange); }
+    .brand-tag { font-size: 11.5px; font-weight: 700; font-style: italic; color: #111c30; }
+    .bell-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #eef0f4; background: #f9fafb; display: grid; place-items: center; cursor: pointer; position: relative; color: var(--navy); }
+    .bell-dot { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+
+    .view { display: none; padding: 10px 10px 14px; }
+    .view.active { display: block; }
+
+    .hero-box { position: relative; border-radius: 22px; overflow: hidden; background: linear-gradient(135deg, #ffe347 0%, #ffd012 58%, #f4bf00 100%); box-shadow: 0 6px 18px rgba(12, 35, 71, 0.08); min-height: 205px; }
+    .hero-title { margin: 0 0 8px; font-size: 24px; line-height: 1.08; font-weight: 800; color: #132138; }
+    .hero-sub { margin: 0 0 12px; font-size: 13px; line-height: 1.3; font-weight: 700; color: #1b2a42; }
+    .hero-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--navy); color: #fff; border: none; border-radius: 11px; padding: 10px 16px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+    .nearby-banner { margin-top: 12px; background: linear-gradient(105deg, #04193f 0%, #0a2d6b 65%, #021433 100%); border: 2px solid #ffcf12; border-radius: 20px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #ffffff; }
+    .nearby-btn { background: linear-gradient(180deg, #ffe047 0%, #f5b800 100%); color: #021433; border: none; border-radius: 999px; padding: 9px 15px; font-size: 13px; font-weight: 800; font-family: inherit; cursor: pointer; white-space: nowrap; }
+
+    .pkg-header { display: flex; align-items: center; justify-content: space-between; margin: 14px 2px 10px; }
+    .pkg-header-title { margin: 0; font-size: 20px; font-weight: 700; color: #111827; }
+    .pkg-see-all { background: none; border: none; color: var(--navy); font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .pkg-card { background: #fff; border: 1px solid var(--border-card); border-radius: 13px; padding: 7px 3px 8px; display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; min-height: 82px; }
+    .pkg-card-label { font-size: 11px; line-height: 1.15; font-weight: 700; color: #151d2c; }
+
+    .banner-card { margin-top: 12px; border-radius: 20px; padding: 15px 12px 15px 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; overflow: hidden; }
+    .banner-custom { background: linear-gradient(105deg, #fff6df 0%, #fff0cf 58%, #e4f3e2 100%); }
+    .banner-calc { background: linear-gradient(105deg, #e7f0fc 0%, #d9e7fa 62%, #ebf3fd 100%); }
+    .banner-wa { background: linear-gradient(105deg, #fff6e0 0%, #fff0d0 55%, #e3eefc 100%); }
+    .banner-title { margin: 0 0 4px; font-size: 20px; font-weight: 700; color: #112038; }
+    .banner-desc { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #2b384d; }
+    .btn-navy-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--navy); color: #fff; border: none; border-radius: 11px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .calc-tag { position: absolute; top: 9px; right: 10px; background: #ffd41f; color: #122038; font-size: 12px; font-weight: 700; text-align: center; padding: 6px 12px; border-radius: 13px; }
+    .btn-wa-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--green-wa); color: #fff; border: none; border-radius: 12px; padding: 9px 18px; font-size: 14.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+    .sec-title { margin: 4px 2px 12px; font-size: 20px; font-weight: 700; color: #111827; }
+    .pkg-row-card { background: #fff; border: 1px solid var(--border-card); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card-box { background: #fff; border: 1px solid var(--border-card); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+    .empty-box { background: #f1f3f6; border-radius: 14px; padding: 28px 16px; text-align: center; color: #4b5563; font-size: 15px; font-weight: 700; }
+
+    .order-card { background: #ffffff; border: 1.5px solid var(--border-card); border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: 0 3px 10px rgba(12, 35, 71, 0.05); }
+    .order-card.confirmed { border-color: #86efac; background: #f6fef9; }
+    .order-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .order-cat-title { font-size: 15px; font-weight: 800; color: var(--navy); }
+    .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .status-badge.pending { background: var(--pending-bg); color: var(--pending-text); border: 1px solid #fde68a; }
+    .status-badge.confirmed { background: var(--green-confirm-bg); color: var(--green-confirm-text); border: 1px solid #86efac; }
+    .order-meta { font-size: 13px; color: #334155; line-height: 1.45; font-weight: 600; }
+    .order-route { margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12.5px; color: #1e293b; font-weight: 600; }
+    .order-photos-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .order-photo-thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1.5px solid #cbd5e1; }
+    .schedule-box { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; font-size: 13px; font-weight: 700; }
+    .pending-note { margin-top: 8px; font-size: 12px; color: #92400e; font-weight: 600; }
+
+    .rating-box { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #fffbeb; border: 1px solid #fde68a; }
+    .star-row { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+    .star-btn { background: none; border: none; font-size: 24px; line-height: 1; cursor: pointer; color: #cbd5e1; padding: 0; }
+    .star-btn.active { color: #f59e0b; }
+
+    .partner-select-card { background: #ffffff; border: 1.5px solid #dbeafe; border-radius: 18px; padding: 14px; margin-bottom: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(12, 35, 71, 0.08); }
+    .veh-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .veh-name { font-size: 15.5px; font-weight: 800; color: var(--navy); }
+    .partner-dist-badge { background: #fef3c7; color: #92400e; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #fcd34d; }
+    .veh-stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .veh-chip { background: #f1f5f9; color: #1e293b; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 8px; }
+    .partner-detail-banner { background: linear-gradient(135deg, #061c42 0%, #0d3270 100%); color: #ffffff; border: 2px solid #ffcf12; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+
+    .profile-avatar-box { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .profile-avatar-circle { width: 84px; height: 84px; border-radius: 50%; border: 3px solid var(--gold); background: radial-gradient(circle at 35% 30%, #103a7a 0%, #021433 100%); display: grid; place-items: center; overflow: hidden; flex-shrink: 0; font-size: 36px; color: #fff; }
+    .profile-avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .preset-picker-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .preset-btn { width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #f8fafc; font-size: 22px; display: grid; place-items: center; cursor: pointer; }
+    .preset-btn.selected { border-color: var(--navy); background: #fef08a; }
+    .profile-photo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn-photo-upload { background: var(--navy); color: #ffcf12; border: 1.5px solid var(--gold); border-radius: 10px; padding: 8px 13px; font-size: 13px; font-weight: 800; font-family: inherit; cursor: pointer; }
+    .btn-photo-remove { background: #fff1f2; color: #b91c1c; border: 1px solid #fecdd3; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer; }
+    .profile-action-btn { width: 100%; text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 13px; padding: 12px 14px; font-size: 14.5px; font-weight: 800; color: var(--navy); cursor: pointer; font-family: inherit; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+
+    .bottom-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; border-top: 1px solid #e6e8ec; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 5px 4px 7px; z-index: 50; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.07); }
+    .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #6b7280; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .nav-item.active { color: var(--orange); }
+    .nav-center-slot { display: flex; justify-content: center; }
+    .nav-fab { width: 64px; height: 64px; border-radius: 50%; background: var(--orange); border: 4px solid #fff; box-shadow: 0 6px 18px rgba(255, 87, 25, 0.42); display: grid; place-items: center; cursor: pointer; transform: translateY(-20px); }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 80; display: none; align-items: flex-end; justify-content: center; }
+    .modal-bg.open { display: flex; }
+    .modal-panel { width: 100%; max-width: 480px; background: #fff; border-radius: 22px 22px 0 0; padding: 18px 16px 26px; max-height: 92vh; overflow-y: auto; }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .modal-h { margin: 0; font-size: 18px; font-weight: 800; color: var(--navy); }
+    .modal-x { width: 32px; height: 32px; border-radius: 50%; border: none; background: #f1f5f9; font-size: 18px; font-weight: 700; cursor: pointer; }
+    .fg { margin-bottom: 11px; }
+    .fl { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .fi, .fs, .ft { width: 100%; border: 1px solid #cbd5e1; border-radius: 11px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
+    .btn-orange-full { width: 100%; background: var(--orange); color: #fff; border: none; border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .btn-logout { width: 100%; background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 12px; padding: 12px; font-size: 14.5px; font-weight: 700; cursor: pointer; margin-top: 8px; font-family: inherit; }
+
+    .toast { position: fixed; top: 66px; left: 50%; transform: translateX(-50%) translateY(-10px); background: var(--navy-deep); color: #ffcf12; border: 1.5px solid #ffcf12; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 120; opacity: 0; pointer-events: none; transition: all 0.25s ease; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .cms-avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+    .cms-top-logo { width: 64px; height: 44px; object-fit: contain; border-radius: 8px; display: block; }
+    .pkg-icon-img { width: 44px; height: 28px; object-fit: cover; border-radius: 6px; display: block; }
+
+    .clickable-name { color: #0f4c81; text-decoration: underline; text-decoration-style: dashed; cursor: pointer; font-weight: 800; }
+    .live-loc-btn { margin-top: 8px; width: 100%; background: linear-gradient(180deg, #0b3b8c 0%, #021433 100%); color: #ffcf12; border: 1.5px solid #ffcf12; border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 800; font-family: inherit; cursor: pointer; }
+    .tracker-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .tracker-stat-box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; padding: 8px 6px; text-align: center; }
+    .tracker-stat-lbl { font-size: 11px; color: #475569; font-weight: 700; }
+    .tracker-stat-val { font-size: 14px; color: var(--navy); font-weight: 900; margin-top: 2px; }
+    .osm-live-map { width: 100%; height: 300px; border-radius: 16px; border: 2px solid var(--navy); overflow: hidden; background: #e2e8f0; }
+    .gps-meta-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 12px; font-weight: 700; color: #0f172a; }
+    .gps-pill { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; padding: 3px 9px; }
+    .gps-alert { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; border-radius: 12px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 8px; display: none; }
+    .tracker-route-info { margin-top: 10px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: #0f172a; font-weight: 700; }
+    .tracker-actions-row { display: flex; gap: 8px; margin-top: 10px; }
+
+    .cms-full-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
+    .cms-full-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(2,20,51,0.78) 0%, rgba(2,20,51,0.42) 62%, rgba(2,20,51,0.22) 100%); }
+    .hero-box > *, .banner-card > * { position: relative; z-index: 2; }
+    .hero-box .hero-title, .hero-box .hero-sub { text-shadow: 0 2px 8px rgba(0,0,0,0.45); }
+    .hero-box.has-cms-cover .hero-title, .hero-box.has-cms-cover .hero-sub { color: #ffffff; }
+    .banner-card.has-cms-cover .banner-title, .banner-card.has-cms-cover .banner-desc { color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,0.55); }
+    .perm-modal-panel { width: 100%; max-width: 460px; background: linear-gradient(180deg, #061c42 0%, #02112b 100%); border: 2px solid var(--gold); border-radius: 22px; padding: 20px 18px; color: #fff; margin: auto 12px; }
+    .perm-check-row { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,207,18,0.45); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .perm-badge { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; }
+    .perm-badge.ok { background: #dcfce7; color: #166534; }
+    .partner-map-card { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 12px; margin-bottom: 12px; }
+    @media (max-width: 390px) { .pkg-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    button:active,
+    .auth-nav-item:active,
+    .nav-item:active,
+    .cat-card-3d:active,
+    .p-card:active,
+    .pkg-card:active,
+    .btn-red-active {
+      background: #dc2626 !important;
+      background-image: none !important;
+      color: #ffffff !important;
+      border-color: #fca5a5 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.45), 0 8px 20px rgba(185, 28, 28, 0.55) !important;
+      transform: scale(0.985);
+    }
+
+    .auth-field { position: relative; }
+    .auth-field.field-filled .auth-input { border-color: #f59e0b; padding-right: 56px; box-shadow: 0 0 0 2px rgba(255, 207, 18, 0.28); }
+    .gold-double-tick { position: absolute; right: 12px; top: 50%; transform: translateY(-50%) scale(0.8); opacity: 0; pointer-events: none; font-size: 13.5px; font-weight: 900; letter-spacing: -2px; color: #b45309; background: linear-gradient(180deg, #fffbeb 0%, #fef08a 100%); border: 1.5px solid #f59e0b; border-radius: 999px; padding: 1px 7px; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.32); transition: all 0.2s ease; }
+    .auth-field.field-filled .gold-double-tick { opacity: 1; transform: translateY(-50%) scale(1); }
+
+    .hero-carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+    .hero-carousel-track::-webkit-scrollbar { display: none; }
+    .hero-slide-item { min-width: 100%; scroll-snap-align: start; position: relative; min-height: 205px; display: flex; align-items: center; justify-content: space-between; padding: 16px 14px 28px 16px; gap: 10px; }
+    .hero-slide-item.has-full-img { padding: 0; min-height: 215px; }
+    .hero-slide-full-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    .hero-slide-overlay { position: relative; z-index: 2; width: 100%; height: 100%; min-height: 215px; padding: 16px 14px 28px 16px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg, rgba(2,20,51,0.72) 0%, rgba(2,20,51,0.34) 65%, rgba(2,20,51,0.12) 100%); }
+    .hero-dots { position: absolute; left: 0; right: 0; bottom: 8px; z-index: 5; display: flex; justify-content: center; gap: 6px; }
+    .hero-dot { width: 8px; height: 8px; border-radius: 999px; border: none; background: rgba(2, 20, 51, 0.35); cursor: pointer; padding: 0; }
+    .hero-dot.active { width: 20px; background: #021433; box-shadow: 0 0 0 1.5px #ffcf12; }
+
+    .company-notice-card { background: linear-gradient(135deg, #061c42 0%, #0d3270 100%); border: 2px solid var(--gold); border-radius: 16px; padding: 14px; color: #ffffff; margin-bottom: 12px; box-shadow: 0 8px 18px rgba(2, 20, 51, 0.16); }
+    .company-notice-badge { display: inline-block; background: var(--gold); color: #021433; font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .community-cta-card { margin-top: 12px; background: linear-gradient(135deg, #021433 0%, #0c2347 52%, #1e1b4b 100%); border: 2px solid var(--gold); border-radius: 22px; padding: 18px 16px; color: #ffffff; box-shadow: 0 12px 26px rgba(2, 20, 51, 0.25); position: relative; overflow: hidden; }
+    .community-cta-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 207, 18, 0.18); border: 1px solid var(--gold); color: var(--gold); font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .community-cta-text { margin: 0 0 12px; font-size: 13.5px; line-height: 1.55; color: #f1f5f9; font-weight: 600; }
+    .community-cta-btn { width: 100%; border: none; border-radius: 14px; padding: 12px 16px; background: linear-gradient(180deg, #ffe047 0%, #f59e0b 100%); color: #021433; font-size: 14px; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35); display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+    .cn-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .cn-choice-btn { background: linear-gradient(180deg, #0b2d66 0%, #021433 100%); color: #ffcf12; border: 2px solid var(--gold); border-radius: 16px; padding: 14px 10px; font-size: 13.5px; font-weight: 800; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+    .cn-choice-btn.active { background: linear-gradient(180deg, #ffe047 0%, #f59e0b 100%); color: #021433; border-color: #021433; }
+    .cn-prompt-box { background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 14px; padding: 12px; margin-bottom: 12px; color: #02183d; font-size: 13.5px; font-weight: 800; line-height: 1.45; }
+    .cn-readonly-box { background: linear-gradient(135deg, #061c42 0%, #0d3270 100%); border: 2px solid var(--gold); border-radius: 16px; padding: 16px; color: #ffffff; font-size: 14px; font-weight: 700; line-height: 1.65; white-space: pre-wrap; }
+    .gps-profile-card { background: linear-gradient(135deg, #061c42 0%, #02112b 100%); border: 2px solid var(--gold); border-radius: 16px; padding: 14px; color: #ffffff; margin-bottom: 12px; }
+
+    .quick-action-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .quick-chip-btn { background: #ffffff; border: 1.5px solid #dbeafe; border-radius: 14px; padding: 10px 8px; font-size: 12px; font-weight: 800; color: var(--navy); cursor: pointer; font-family: inherit; box-shadow: 0 3px 10px rgba(2, 20, 51, 0.06); }
+    .sync-status-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #dcfce7; color: #166534; }
+  
+    /* Shared Top Slider Banners (Basic Panel, Partner Panel, Website) */
+    .shared-slider-wrap {
+      position: relative; border-radius: 20px; overflow: hidden;
+      background: linear-gradient(135deg, #061c42 0%, #0d3270 100%);
+      border: 2px solid var(--gold); margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(2, 20, 51, 0.16);
+    }
+    .shared-slider-track {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; scrollbar-width: none;
+    }
+    .shared-slider-track::-webkit-scrollbar { display: none; }
+    .shared-slide {
+      min-width: 100%; scroll-snap-align: start; position: relative;
+      min-height: 158px; display: flex; align-items: center;
+    }
+    .shared-slide img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+    }
+    .shared-slide-overlay {
+      position: relative; z-index: 2; width: 100%; min-height: 158px;
+      padding: 16px 14px 28px; display: flex; flex-direction: column; justify-content: center;
+      background: linear-gradient(90deg, rgba(2,20,51,0.78) 0%, rgba(2,20,51,0.35) 70%, rgba(2,20,51,0.12) 100%);
+      color: #fff;
+    }
+    .shared-slide-title { margin: 0 0 4px; font-size: 19px; font-weight: 900; color: #ffcf12; }
+    .shared-slide-sub { margin: 0; font-size: 12.5px; font-weight: 700; color: #f8fafc; }
+    .shared-slider-dots {
+      position: absolute; left: 0; right: 0; bottom: 8px; z-index: 5;
+      display: flex; justify-content: center; gap: 6px;
+    }
+    .shared-slider-dot {
+      width: 8px; height: 8px; border-radius: 999px; border: none;
+      background: rgba(255,255,255,0.45); cursor: pointer; padding: 0;
+    }
+    .shared-slider-dot.active { width: 20px; background: #ffcf12; }
+
+  
+    /* Unique Unified Brand Header across Auth, Basic User, and Partner Panels */
+    .unique-brand-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 12px 4px 6px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255,207,18,0.22) 0%, rgba(255,87,25,0.24) 100%);
+      border: 1.5px solid rgba(255,207,18,0.85);
+      box-shadow: 0 4px 14px rgba(2,20,51,0.28);
+    }
+    .unique-brand-icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(180deg, #ffe047 0%, #f59e0b 100%);
+      color: #021433; display: grid; place-items: center; font-weight: 900; font-size: 15px;
+      overflow: hidden; border: 1.5px solid #021433; flex-shrink: 0;
+    }
+    .unique-brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .unique-brand-text {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900; font-style: italic;
+      font-size: 18px; letter-spacing: -0.4px; line-height: 1;
+      background: linear-gradient(90deg, #ffffff 0%, #ffcf12 65%, #ff8a3d 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .topbar .unique-brand-text {
+      background: linear-gradient(90deg, #0c2347 0%, #ff5719 70%, #eab308 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .shared-slide-empty-img {
+      width: 100%; height: 158px; object-fit: cover; display: block;
+    }
+
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+</head>
+<body>
+  <div class="phone-frame">
+    <div id="toast" class="toast"></div>
+
+    <!-- ============ 3D AUTH SCREEN ============ -->
+    <div id="authScreen" class="auth-screen active">
+      <svg class="auth-bg-scene" viewBox="0 0 480 220" preserveAspectRatio="none" fill="none">
+        <rect x="0" y="172" width="480" height="48" fill="#64748b"/>
+      </svg>
+
+      <div class="auth-header-wrap">
+        <svg class="auth-header-bg" viewBox="0 0 480 140" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="navyHdrGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#04193f"/><stop offset="60%" stop-color="#08285c"/><stop offset="100%" stop-color="#02112b"/></linearGradient>
+            <linearGradient id="goldWaveGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="50%" stop-color="#ffe047"/><stop offset="100%" stop-color="#facc15"/></linearGradient>
+          </defs>
+          <path d="M0,0 L480,0 L480,88 C390,130 220,115 95,135 C42,142 10,126 0,98 Z" fill="url(#goldWaveGrad)"/>
+          <path d="M0,0 L480,0 L480,80 C390,122 220,108 95,127 C45,135 12,118 0,90 Z" fill="url(#navyHdrGrad)"/>
+        </svg>
+
+        <div class="auth-header-content">
+          <div class="auth-avatar-badge">
+            <div id="authAvatarInner" class="auth-avatar-inner">🚚</div>
+            <svg class="auth-shield" viewBox="0 0 28 32" fill="none">
+              <path d="M14 2L3 6.5V15.5C3 22.8 7.8 28.4 14 30.5C20.2 28.4 25 22.8 25 15.5V6.5L14 2Z" fill="#22c55e" stroke="#ffffff" stroke-width="2"/>
+              <path d="M9.5 16L12.5 19L18.5 12.5" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="auth-header-text">
+            <div class="unique-brand-pill"><span class="unique-brand-icon" data-cms-brand-icon>🚚</span><h1 class="auth-brand-title unique-brand-text" data-cms-brand-name>A H Moving</h1></div>
+            <p class="auth-hero-desc" data-i18n="hero_desc">সহজ, নিরাপদ এবং নির্ভরযোগ্যভাবে বাসা পরিবহন করুন!</p>
+          </div>
+          <button class="auth-bell-btn" onclick="toast(t('no_notif'))">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="url(#goldWaveGrad)"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.83V3.5a1.5 1.5 0 0 0-3 0v.67A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>
+            <span class="auth-bell-count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-body">
+        <div class="lang-bar">
+          <span class="lang-bar-label" data-i18n="lang_label">🌐 ভাষা:</span>
+          <div class="lang-pills">
+            <button type="button" class="lang-pill active" data-lang="bn" onclick="setLanguage('bn')">বাংলা</button>
+            <button type="button" class="lang-pill" data-lang="en" onclick="setLanguage('en')">English</button>
+            <button type="button" class="lang-pill" data-lang="ar" onclick="setLanguage('ar')">العربية</button>
+          </div>
+        </div>
+
+        <div class="auth-mode-tabs">
+          <button id="tabRegBtn" class="auth-mode-tab active" onclick="setAuthMode('register')" data-i18n="tab_signup">সাইন আপ</button>
+          <button id="tabLogBtn" class="auth-mode-tab" onclick="setAuthMode('login')" data-i18n="tab_login">লগইন করুন</button>
+        </div>
+
+        <div id="registerSection">
+          <button id="catBasic" type="button" class="cat-card-3d selected" onclick="selectCategory('basic')">
+            <svg class="cat-wave-svg" viewBox="0 0 440 56" preserveAspectRatio="none"><path d="M0,12 C60,44 190,14 440,52 L440,56 L0,56 Z" fill="#facc15"/><path d="M0,26 C65,52 195,24 440,56 L0,56 Z" fill="#02183d"/></svg>
+            <div class="cat-avatar-ring"><div class="cat-avatar-inner">👤</div></div>
+            <div class="cat-info-3d">
+              <h3 class="cat-name-3d" data-i18n="role_basic">Basic</h3>
+              <p class="cat-desc-3d" data-i18n="basic_desc">বাসা, স্কুল, অফিস বা দোকান পরিবর্তনের জন্য আমাদের সার্ভিস নিন।</p>
+            </div>
+            <span class="cat-arrow-btn">→</span>
+          </button>
+
+          <button id="catWorkers" type="button" class="cat-card-3d" onclick="selectCategory('workers')">
+            <svg class="cat-wave-svg" viewBox="0 0 440 56" preserveAspectRatio="none"><path d="M0,12 C60,44 190,14 440,52 L440,56 L0,56 Z" fill="#facc15"/><path d="M0,26 C65,52 195,24 440,56 L0,56 Z" fill="#02183d"/></svg>
+            <div class="cat-avatar-ring"><div class="cat-avatar-inner">🚚</div></div>
+            <div class="cat-info-3d">
+              <h3 class="cat-name-3d" data-i18n="role_partner">সার্ভিস পার্টনার</h3>
+              <p class="cat-desc-3d" data-i18n="partner_desc">আপনি যদি পরিবহন কর্মী হন, তাহলে এই অপশনটি সিলেক্ট করুন।</p>
+            </div>
+            <span class="cat-arrow-btn">→</span>
+          </button>
+
+          <div class="auth-form-card">
+            <p id="selectedCatLabel" class="selected-label"></p>
+            <form id="basicForm" onsubmit="handleRegister(event, 'basic')">
+              <div class="auth-field"><input id="regBasicName" class="auth-input" type="text" data-ph="ph_name" placeholder="পূর্ণ নাম" required /></div>
+              <div class="auth-field"><input id="regBasicAddress" class="auth-input" type="text" data-ph="ph_address" placeholder="ঠিকানা" required /></div>
+              <div class="auth-field"><input id="regBasicPhone" class="auth-input" type="tel" data-ph="ph_phone" placeholder="ফোন নম্বর" required /></div>
+              <div class="auth-field"><input id="regBasicPass" class="auth-input" type="password" data-ph="ph_pass" placeholder="পাসওয়ার্ড" required minlength="4" /></div>
+              <div class="auth-field"><input id="regBasicConfirm" class="auth-input" type="password" data-ph="ph_confirm_pass" placeholder="কনফার্ম পাসওয়ার্ড" required minlength="4" /></div>
+              <button type="submit" class="auth-submit-btn" data-i18n="btn_start">চলুন, শুরু করি →</button>
+            </form>
+
+            <form id="workersForm" style="display:none;" onsubmit="handleRegister(event, 'workers')">
+              <div class="auth-field"><input id="regWorkName" class="auth-input" type="text" data-ph="ph_nid_name" placeholder="এনআইডি অনুযায়ী পূর্ণ নাম" required /></div>
+              <div class="auth-field"><input id="regWorkPhone" class="auth-input" type="tel" data-ph="ph_phone" placeholder="ফোন নম্বর" required /></div>
+              <div class="auth-field"><input id="regWorkWa" class="auth-input" type="tel" data-ph="ph_wa" placeholder="হোয়াটসঅ্যাপ নম্বর" required /></div>
+              <div class="auth-field"><input id="regWorkVehicleNo" class="auth-input" type="text" data-ph="ph_vehicle_no" placeholder="গাড়ির নম্বর" required /></div>
+              <div class="auth-field"><input id="regWorkLocation" class="auth-input" type="text" data-ph="ph_area" placeholder="বর্তমান অবস্থান / এলাকা" required /></div>
+              <div class="auth-field"><input id="regWorkPass" class="auth-input" type="password" data-ph="ph_pass" placeholder="পাসওয়ার্ড" required minlength="4" /></div>
+              <div class="auth-field"><input id="regWorkConfirm" class="auth-input" type="password" data-ph="ph_confirm_pass" placeholder="কনফার্ম পাসওয়ার্ড" required minlength="4" /></div>
+              <button type="submit" class="auth-submit-btn" data-i18n="btn_partner_reg">সার্ভিস পার্টনার রেজিস্ট্রেশন →</button>
+            </form>
+            <p class="auth-note" data-i18n="session_note">নিরাপত্তার স্বার্থে প্রতি ৩ দিন পর পর অটোমেটিক লগ আউট হবে।</p>
+          </div>
+        </div>
+
+        <div id="loginSection" style="display:none;">
+          <div class="auth-form-card">
+            <h2 style="margin:0 0 6px;font-size:21px;font-weight:800;color:#02183d;text-align:center;" data-i18n="login_title">🔐 লগইন করুন</h2>
+            <form onsubmit="handleLogin(event)">
+              <div class="auth-field"><input id="loginPhone" class="auth-input" type="tel" data-ph="ph_phone" placeholder="ফোন নম্বর" required /></div>
+              <div class="auth-field"><input id="loginPass" class="auth-input" type="password" data-ph="ph_pass" placeholder="পাসওয়ার্ড" required /></div>
+              <button type="submit" class="auth-submit-btn" data-i18n="tab_login">লগইন করুন →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <nav class="auth-floating-nav">
+        <button class="auth-nav-item active" onclick="setAuthMode('register')"><span>🏠</span><span data-i18n="nav_home">হোম</span></button>
+        <button class="auth-nav-item" onclick="setAuthMode('login')"><span>☰</span><span data-i18n="tab_login">লগইন</span></button>
+        <button class="auth-nav-item" onclick="selectCategory('workers'); setAuthMode('register')"><span>🚚</span><span data-i18n="role_partner">পার্টনার</span></button>
+        <button class="auth-nav-item" onclick="openWA()"><span>💬</span><span data-i18n="support">সাপোর্ট</span></button>
+      </nav>
+    </div>
+
+    <!-- ============ PARTNER DASHBOARD ============ -->
+    <div id="partnerScreen" class="partner-screen">
+      <div class="auth-header-wrap">
+        <svg class="auth-header-bg" viewBox="0 0 480 140" preserveAspectRatio="none">
+          <path d="M0,0 L480,0 L480,88 C390,130 220,115 95,135 C42,142 10,126 0,98 Z" fill="url(#goldWaveGrad)"/>
+          <path d="M0,0 L480,0 L480,80 C390,122 220,108 95,127 C45,135 12,118 0,90 Z" fill="url(#navyHdrGrad)"/>
+        </svg>
+        <div class="auth-header-content">
+          <div class="auth-avatar-badge">
+            <div id="partnerAvatarInner" class="auth-avatar-inner">🚚</div>
+            <svg class="auth-shield" viewBox="0 0 28 32" fill="none"><path d="M14 2L3 6.5V15.5C3 22.8 7.8 28.4 14 30.5C20.2 28.4 25 22.8 25 15.5V6.5L14 2Z" fill="#22c55e" stroke="#ffffff" stroke-width="2"/><path d="M9.5 16L12.5 19L18.5 12.5" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="auth-header-text">
+            <div class="unique-brand-pill"><span class="unique-brand-icon" data-cms-brand-icon>🚚</span><h1 class="auth-brand-title unique-brand-text" style="font-size:20px;" data-cms-brand-name>A H Moving</h1></div>
+            <div id="partnerHdrName" style="font-size:14px;font-weight:800;color:#fff;"></div>
+            <div style="font-size:11.5px;font-weight:700;color:#ffcf12;" data-i18n="role_partner">সার্ভিস পার্টনার</div>
+          </div>
+          <button class="auth-bell-btn" onclick="switchPartnerTab('jobs')">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="url(#goldWaveGrad)"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.83V3.5a1.5 1.5 0 0 0-3 0v.67A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>
+            <span id="partnerBellCount" class="auth-bell-count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="pview-home" class="partner-view active">
+        <div id="partnerTopSliderWrap" class="shared-slider-wrap">
+          <div id="partnerSliderTrack" class="shared-slider-track"></div>
+          <div id="partnerSliderDots" class="shared-slider-dots"></div>
+        </div>
+        <div class="time-banner">
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#02183d;">🕒 <span data-i18n="current_time">বর্তমান সময়</span></div>
+            <div id="liveClock" class="time-clock">12:00 PM</div>
+            <div id="liveDate" class="time-date"></div>
+          </div>
+          <div id="partnerTimeMediaSlot"><span class="sync-status-pill">● RTDB Synced</span></div>
+        </div>
+
+        <div class="avail-toggle-card">
+          <div>
+            <div style="font-size:13.5px;font-weight:800;color:#ffcf12;" data-i18n="vehicle_status">আমার গাড়ির স্ট্যাটাস</div>
+            <div id="availSubText" style="font-size:11.5px;color:#e2e8f0;font-weight:600;"></div>
+          </div>
+          <button id="availToggleBtn" class="avail-pill-btn free" onclick="togglePartnerAvailability()">● FREE</button>
+        </div>
+
+        <div class="partner-grid">
+          <div class="p-card" onclick="openPartnerModal('rate')">
+            <svg class="p-card-wave" viewBox="0 0 200 36" preserveAspectRatio="none"><path d="M0,10 C40,30 100,8 200,34 L200,36 L0,36 Z" fill="#facc15"/><path d="M0,20 C45,35 110,16 200,36 L0,36 Z" fill="#02183d"/></svg>
+            <div class="p-card-top"><span class="p-num">1</span><h3 class="p-title" data-i18n="p_rate">কিলোমিটার অনুযায়ী ভাড়া</h3></div>
+            <div id="pValRate" class="p-val-tag">৳ 100/km</div>
+            <span class="p-arrow-sm">→</span>
+          </div>
+          <div class="p-card" onclick="openPartnerModal('ton')">
+            <svg class="p-card-wave" viewBox="0 0 200 36" preserveAspectRatio="none"><path d="M0,10 C40,30 100,8 200,34 L200,36 L0,36 Z" fill="#facc15"/><path d="M0,20 C45,35 110,16 200,36 L0,36 Z" fill="#02183d"/></svg>
+            <div class="p-card-top"><span class="p-num">2</span><h3 class="p-title" data-i18n="p_ton">গাড়ির আয়তন (TON)</h3></div>
+            <div id="pValTon" class="p-val-tag">2 TON</div>
+            <span class="p-arrow-sm">→</span>
+          </div>
+          <div class="p-card" onclick="openPartnerModal('chassis')">
+            <svg class="p-card-wave" viewBox="0 0 200 36" preserveAspectRatio="none"><path d="M0,10 C40,30 100,8 200,34 L200,36 L0,36 Z" fill="#facc15"/><path d="M0,20 C45,35 110,16 200,36 L0,36 Z" fill="#02183d"/></svg>
+            <div class="p-card-top"><span class="p-num">3</span><h3 class="p-title" data-i18n="p_chassis">গাড়ির চ্যাসিস নাম্বার</h3></div>
+            <div id="pValChassis" class="p-val-tag">-</div>
+            <span class="p-arrow-sm">→</span>
+          </div>
+          <div class="p-card" onclick="openPartnerLiveMapModal()">
+            <svg class="p-card-wave" viewBox="0 0 200 36" preserveAspectRatio="none"><path d="M0,10 C40,30 100,8 200,34 L200,36 L0,36 Z" fill="#facc15"/><path d="M0,20 C45,35 110,16 200,36 L0,36 Z" fill="#02183d"/></svg>
+            <div class="p-card-top"><span class="p-num">4</span><h3 class="p-title" data-i18n="p_gps">লাইভ জিপিএস লোকেশন</h3></div>
+            <div id="pValLocation" class="p-val-tag">কাঁচপুর</div>
+            <span class="p-arrow-sm">→</span>
+          </div>
+          <div class="p-card" onclick="openPartnerModal('nid')">
+            <svg class="p-card-wave" viewBox="0 0 200 36" preserveAspectRatio="none"><path d="M0,10 C40,30 100,8 200,34 L200,36 L0,36 Z" fill="#facc15"/><path d="M0,20 C45,35 110,16 200,36 L0,36 Z" fill="#02183d"/></svg>
+            <div class="p-card-top"><span class="p-num">5</span><h3 class="p-title" data-i18n="p_nid">এনআইডি ভেরিফিকেশন</h3></div>
+            <button class="p-btn-dark" type="button" data-i18n="verify">ভেরিফিকেশন →</button>
+          </div>
+          <div class="p-card" onclick="switchPartnerTab('jobs')">
+            <svg class="p-card-wave" viewBox="0 0 200 36" preserveAspectRatio="none"><path d="M0,10 C40,30 100,8 200,34 L200,36 L0,36 Z" fill="#facc15"/><path d="M0,20 C45,35 110,16 200,36 L0,36 Z" fill="#02183d"/></svg>
+            <div class="p-card-top"><span class="p-num">6</span><h3 class="p-title" data-i18n="p_orders">আমার অর্ডার</h3></div>
+            <button class="p-btn-dark" type="button" data-i18n="view_orders">অর্ডার দেখুন →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pview-jobs" class="partner-view">
+        <h2 class="sec-title" data-i18n="customer_orders">কাস্টমার অর্ডার সমূহ</h2>
+        <div id="partnerJobsList"></div>
+      </div>
+
+      <div id="pview-settings" class="partner-view">
+        <h2 class="sec-title" data-i18n="profile_settings">প্রোফাইল ও সেটিংস</h2>
+
+        <div class="lang-bar">
+          <span class="lang-bar-label" data-i18n="lang_label">🌐 ভাষা:</span>
+          <div class="lang-pills">
+            <button type="button" class="lang-pill active" data-lang="bn" onclick="setLanguage('bn')">বাংলা</button>
+            <button type="button" class="lang-pill" data-lang="en" onclick="setLanguage('en')">English</button>
+            <button type="button" class="lang-pill" data-lang="ar" onclick="setLanguage('ar')">العربية</button>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="profile-avatar-box">
+            <div id="partnerProfileAvatar" class="profile-avatar-circle">🚚</div>
+            <div>
+              <div style="font-size:15px;font-weight:800;color:var(--navy);" data-i18n="profile_photo">প্রোফাইল ছবি</div>
+              <div style="font-size:12px;color:#475569;font-weight:600;" data-i18n="photo_or_preset">নিজের ছবি আপলোড করুন অথবা নিচের ইমোজি/অ্যাভাটার বেছে নিন</div>
+            </div>
+          </div>
+          <input id="partnerPhotoInput" type="file" accept="image/*" style="display:none;" onchange="handleProfilePhotoUpload(event, 'workers')" />
+          <div class="profile-photo-actions">
+            <button type="button" class="btn-photo-upload" onclick="document.getElementById('partnerPhotoInput').click()" data-i18n="upload_photo">📷 ছবি আপলোড</button>
+            <button type="button" class="btn-photo-remove" onclick="removeProfilePhoto('workers')" data-i18n="remove_photo">ছবি মুছুন</button>
+          </div>
+          <div id="partnerPresetGrid" class="preset-picker-grid"></div>
+        </div>
+
+        <div class="card-box">
+          <button class="profile-action-btn" onclick="openMessageModal('admin_note')">
+            <span>📝 <span data-i18n="admin_note">কোম্পানির নোট</span></span><span>→</span>
+          </button>
+          <button class="profile-action-btn" onclick="openMessageModal('admin_msg')">
+            <span>📢 <span data-i18n="admin_msg">অ্যাডমিন মেসেজ</span></span><span>→</span>
+          </button>
+          <button class="profile-action-btn" onclick="openMessageModal('subadmin_msg')">
+            <span>✉️ <span data-i18n="subadmin_msg">সাব অ্যাডমিন মেসেজ</span></span><span>→</span>
+          </button>
+          <button class="profile-action-btn" onclick="openPasswordModal()">
+            <span>🔑 <span data-i18n="change_password">পাসওয়ার্ড পরিবর্তন করুন</span></span><span>→</span>
+          </button>
+        </div>
+
+        <div class="company-notice-card">
+          <span class="company-notice-badge">📌 কোম্পানির জরুরি বার্তা</span>
+          <div id="partnerCompanyNoticeText" style="font-size:13.5px;font-weight:700;line-height:1.5;">নিরাপদ ও সাশ্রয়ী শিফটিং সেবায় A H Moving সর্বদা আপনার পাশে। যেকোনো জরুরি প্রয়োজনে আমাদের সাপোর্টে যোগাযোগ করুন।</div>
+        </div>
+
+        <div class="gps-profile-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <div style="font-size:14.5px;font-weight:800;color:var(--gold);">📍 জিপিএস লোকেশন পারমিশন</div>
+              <div id="partnerGpsStatusText" style="font-size:12px;color:#e2e8f0;margin-top:2px;">পার্টনাররা যেন দ্রুত আপনার লোকেশন দেখে আসতে পারে</div>
+            </div>
+            <button type="button" class="nearby-btn" onclick="openLocationPermissionPrompt()">GPS চালু করুন</button>
+          </div>
+        </div>
+
+        <div id="partnerProfileBox" class="card-box"></div>
+        <button class="btn-logout" onclick="logoutUser()" data-i18n="logout">লগ আউট করুন</button>
+      </div>
+
+      <nav class="auth-floating-nav">
+        <button id="pnav-home" class="auth-nav-item active" onclick="switchPartnerTab('home')"><span>🏠</span><span data-i18n="nav_home">হোম</span></button>
+        <button id="pnav-jobs" class="auth-nav-item" onclick="switchPartnerTab('jobs')"><span>☰</span><span data-i18n="p_orders">আমার অর্ডার</span></button>
+        <button id="pnav-history" class="auth-nav-item" onclick="switchPartnerTab('jobs')"><span>🕘</span><span data-i18n="history">ইতিহাস</span></button>
+        <button id="pnav-settings" class="auth-nav-item" onclick="switchPartnerTab('settings')"><span>⚙</span><span data-i18n="settings">সেটিংস</span></button>
+      </nav>
+    </div>
+
+    <!-- ============ MAIN BASIC USER PANEL ============ -->
+    <div id="appScreen" class="app-screen">
+      <header class="topbar">
+        <div class="brand-wrap" onclick="switchTab('home')">
+          <span id="topbarLogoSlot"></span>
+          <div>
+            <div class="unique-brand-pill" style="padding:3px 10px 3px 4px;"><span class="unique-brand-icon" style="width:26px;height:26px;" data-cms-brand-icon>🚚</span><div class="brand-name unique-brand-text" style="font-size:16px;" data-cms-brand-name>A H Moving</div></div>
+            <span class="brand-tag">Move Smart, Live Better</span>
+          </div>
+        </div>
+        <button class="bell-btn" onclick="openNotif()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.83V3.5a1.5 1.5 0 0 0-3 0v.67A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>
+          <span class="bell-dot"></span>
+        </button>
+      </header>
+
+      <main id="view-home" class="view active">
+        <section id="heroBoxCard" class="hero-box">
+          <img id="cmsCoverHero" class="cms-full-cover" style="display:none;" alt="Hero Cover" />
+          <div id="cmsScrimHero" class="cms-full-scrim" style="display:none;"></div>
+          <div id="heroCarouselTrack" class="hero-carousel-track"></div>
+          <div id="heroCarouselDots" class="hero-dots"></div>
+        </section>
+
+        <div class="quick-action-strip" style="margin-top:10px;">
+          <button type="button" class="quick-chip-btn" onclick="openCustom()">📍 কাস্টম অর্ডার</button>
+          <button type="button" class="quick-chip-btn" onclick="openCalc()">🧮 ভাড়া হিসাব</button>
+          <button type="button" class="quick-chip-btn" onclick="openUrgentNoteModal()">📌 জরুরি নোট</button>
+        </div>
+
+        <section class="nearby-banner">
+          <div>
+            <div style="font-size:16px;font-weight:800;color:#ffcf12;" data-i18n="nearby_banner_title">📍 কাছাকাছি সার্ভিস পার্টনার তালিকা</div>
+            <div style="font-size:12px;color:#e2e8f0;font-weight:600;" data-i18n="nearby_banner_desc">দূরত্ব, ঠিকানা ও প্রোফাইল আইডি অনুযায়ী সিরিয়ালে দেখুন</div>
+          </div>
+          <button class="nearby-btn" onclick="switchTab('nearby')" data-i18n="see_list">দেখুন →</button>
+        </section>
+
+        <div class="pkg-header">
+          <h2 class="pkg-header-title" data-i18n="packages_title">আমাদের প্যাকেজ সমূহ</h2>
+          <button class="pkg-see-all" onclick="switchTab('packages')" data-i18n="see_all">সবগুলো দেখুন →</button>
+        </div>
+        <div id="homeGrid" class="pkg-grid"></div>
+
+        <section id="bannerCustomCard" class="banner-card banner-custom">
+          <img id="cmsCoverCustom" class="cms-full-cover" style="display:none;" alt="Custom Order Cover" />
+          <div id="cmsScrimCustom" class="cms-full-scrim" style="display:none;"></div>
+          <div>
+            <h3 class="banner-title" data-i18n="custom_order">📍 কাস্টম অর্ডার</h3>
+            <p class="banner-desc" data-i18n="custom_desc">মালামালের ছবি তুলে ও ঠিকানা দিয়ে অর্ডার করুন</p>
+            <button class="btn-navy-pill" onclick="openCustom()" data-i18n="continue_btn">কন্টিনিউ করুন →</button>
+          </div>
+          <div id="customBannerMedia"></div>
+        </section>
+
+        <section id="bannerCalcCard" class="banner-card banner-calc">
+          <img id="cmsCoverCalc" class="cms-full-cover" style="display:none;" alt="Calculator Cover" />
+          <div id="cmsScrimCalc" class="cms-full-scrim" style="display:none;"></div>
+          <div class="calc-tag" data-i18n="fare_tag">সঠিক ভাড়া<br/>জেনে নিন</div>
+          <div>
+            <h3 class="banner-title" data-i18n="calc_title">দূরত্ব অনুযায়ী ভাড়া</h3>
+            <p class="banner-desc" data-i18n="calc_desc">আনুমানিক ভাড়া ক্যালকুলেট করুন</p>
+            <button class="btn-navy-pill" onclick="openCalc()" data-i18n="calc_btn">ক্যালকুলেট করুন →</button>
+          </div>
+        </section>
+
+        <section id="bannerWaCard" class="banner-card banner-wa">
+          <img id="cmsCoverWa" class="cms-full-cover" style="display:none;" alt="WhatsApp Cover" />
+          <div id="cmsScrimWa" class="cms-full-scrim" style="display:none;"></div>
+          <div>
+            <h3 class="banner-title" data-i18n="direct_contact">সরাসরি যোগাযোগ</h3>
+            <p class="banner-desc" data-i18n="wa_desc">WhatsApp-এ যোগাযোগ করুন</p>
+            <button class="btn-wa-pill" onclick="openWA()">WhatsApp</button>
+          </div>
+        </section>
+
+        <section class="community-cta-card">
+          <div class="community-cta-tag">✨ A H Moving Community</div>
+          <p class="community-cta-text">
+            নিরাপদ গন্তব্যে পৌঁছাতে এবং আপনার বাসা-বাড়ি পরিবর্তন করতে নিরাপদে আমাদের সার্ভিস প্ল্যান ব্যবহার করতে পারেন। সবচেয়ে দ্রুত সময়ের মধ্যে এবং সবচেয়ে নিরাপদভাবে বাড়ি বা অফিস থেকে অফিসের মালামাল পরিবর্তন করতে পারেন সাশ্রয়ী মূল্যে।
+          </p>
+          <button type="button" class="community-cta-btn" onclick="openCommunitySite()">
+            <span>🌐 আমাদের সাথে এখনই আমাদের কমিউনিটিতে যোগ দিন — bdahmoving.com</span>
+          </button>
+        </section>
+      </main>
+
+      <section id="view-nearby" class="view">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <h2 class="sec-title" style="margin:0;" data-i18n="partner_directory">📍 সার্ভিস পার্টনার তালিকা</h2>
+          <button class="btn-navy-pill" style="padding:6px 12px;font-size:12px;" onclick="switchTab('home')">← <span data-i18n="nav_home">হোম</span></button>
+        </div>
+        <div class="fg">
+          <input id="nearbySearch" class="fi" type="text" data-ph="ph_search_area" placeholder="এলাকা, নাম বা ID দিয়ে খুঁজুন..." oninput="renderNearbyVehicles()" />
+        </div>
+        <div class="partner-map-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <strong style="color:var(--navy);font-size:14px;">🗺️ সার্ভিস পার্টনারদের লাইভ লোকেশন ম্যাপ</strong>
+            <button type="button" class="btn-navy-pill" style="padding:5px 10px;font-size:11.5px;" onclick="refreshPartnersLiveMap()">↻ রিফ্রেশ</button>
+          </div>
+          <div id="partnersDirectoryMap" style="width:100%;height:220px;border-radius:12px;border:1.5px solid #cbd5e1;overflow:hidden;"></div>
+        </div>
+        <div id="nearbyList"></div>
+      </section>
+
+      <section id="view-packages" class="view">
+        <h2 class="sec-title" data-i18n="packages_title">আমাদের প্যাকেজ সমূহ</h2>
+        <div id="allPkgList"></div>
+      </section>
+
+      <section id="view-orders" class="view">
+        <h2 class="sec-title" data-i18n="my_orders">আমার অর্ডার সমূহ</h2>
+        <div id="ordersList"></div>
+      </section>
+
+      <section id="view-profile" class="view">
+        <h2 class="sec-title" data-i18n="profile_settings">প্রোফাইল ও সেশন</h2>
+
+        <div class="lang-bar">
+          <span class="lang-bar-label" data-i18n="lang_label">🌐 ভাষা:</span>
+          <div class="lang-pills">
+            <button type="button" class="lang-pill active" data-lang="bn" onclick="setLanguage('bn')">বাংলা</button>
+            <button type="button" class="lang-pill" data-lang="en" onclick="setLanguage('en')">English</button>
+            <button type="button" class="lang-pill" data-lang="ar" onclick="setLanguage('ar')">العربية</button>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="profile-avatar-box">
+            <div id="basicProfileAvatar" class="profile-avatar-circle">👤</div>
+            <div>
+              <div style="font-size:15px;font-weight:800;color:var(--navy);" data-i18n="profile_photo">প্রোফাইল ছবি</div>
+              <div style="font-size:12px;color:#475569;font-weight:600;" data-i18n="photo_or_preset">নিজের ছবি আপলোড করুন অথবা নিচের ইমোজি/অ্যাভাটার বেছে নিন</div>
+            </div>
+          </div>
+          <input id="basicPhotoInput" type="file" accept="image/*" style="display:none;" onchange="handleProfilePhotoUpload(event, 'basic')" />
+          <div class="profile-photo-actions">
+            <button type="button" class="btn-photo-upload" onclick="document.getElementById('basicPhotoInput').click()" data-i18n="upload_photo">📷 ছবি আপলোড</button>
+            <button type="button" class="btn-photo-remove" onclick="removeProfilePhoto('basic')" data-i18n="remove_photo">ছবি মুছুন</button>
+          </div>
+          <div id="basicPresetGrid" class="preset-picker-grid"></div>
+        </div>
+
+        <div class="card-box">
+          <button class="profile-action-btn" onclick="openMessageModal('admin_note')">
+            <span>📝 <span data-i18n="admin_note">কোম্পানির নোট</span></span><span>→</span>
+          </button>
+          <button class="profile-action-btn" onclick="openUrgentNoteModal()">
+            <span>🚨 <span data-i18n="urgent_msg">কোম্পানির জরুরি বার্তা</span></span><span>→</span>
+          </button>
+          <button class="profile-action-btn" onclick="openPasswordModal()">
+            <span>🔑 <span data-i18n="change_password">পাসওয়ার্ড পরিবর্তন করুন</span></span><span>→</span>
+          </button>
+        </div>
+
+        <div class="company-notice-card">
+          <span class="company-notice-badge">📌 কোম্পানির জরুরি বার্তা</span>
+          <div id="companyNoticeText" style="font-size:13.5px;font-weight:700;line-height:1.5;">নিরাপদ ও সাশ্রয়ী শিফটিং সেবায় A H Moving সর্বদা আপনার পাশে। যেকোনো জরুরি প্রয়োজনে আমাদের সাপোর্টে যোগাযোগ করুন।</div>
+        </div>
+
+        <div class="gps-profile-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <div style="font-size:14.5px;font-weight:800;color:var(--gold);">📍 জিপিএস লোকেশন পারমিশন</div>
+              <div id="profileGpsStatusText" style="font-size:12px;color:#e2e8f0;margin-top:2px;">পার্টনাররা যেন দ্রুত আপনার লোকেশন দেখে আসতে পারে</div>
+            </div>
+            <button type="button" class="nearby-btn" onclick="openLocationPermissionPrompt()">GPS চালু করুন</button>
+          </div>
+        </div>
+
+        <div id="profileInfo" class="card-box"></div>
+        <button class="btn-logout" onclick="logoutUser()" data-i18n="logout">লগ আউট করুন</button>
+      </section>
+
+      <nav class="bottom-bar">
+        <button id="nav-home" class="nav-item active" onclick="switchTab('home')"><span id="navHomeIcon">🏠</span><span data-i18n="nav_home">Home</span></button>
+        <button id="nav-nearby" class="nav-item" onclick="switchTab('nearby')"><span id="navNearbyIcon">📍</span><span data-i18n="nav_nearby">পার্টনার</span></button>
+        <div class="nav-center-slot"><button class="nav-fab" onclick="switchTab('nearby')"><span id="fabIconSlot">🚚</span></button></div>
+        <button id="nav-orders" class="nav-item" onclick="switchTab('orders')"><span id="navOrdersIcon">📋</span><span data-i18n="my_orders">অর্ডার</span></button>
+        <button id="nav-profile" class="nav-item" onclick="switchTab('profile')"><span id="navProfileIcon">👤</span><span data-i18n="profile">প্রোফাইল</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MANDATORY LOCATION & GPS PERMISSION MODAL -->
+  <div id="locPermModal" class="modal-bg" style="align-items:center;z-index:110;">
+    <div class="perm-modal-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <h3 style="margin:0;color:var(--gold);font-size:19px;">📍 লোকেশন ও জিপিএস পারমিশন</h3>
+        <button type="button" class="modal-x" onclick="closeModal('locPermModal')">×</button>
+      </div>
+      <p style="margin:0 0 14px;font-size:13px;color:#e2e8f0;line-height:1.45;">
+        সাইন আপ বা লগইন করার পর সেবা চালু রাখতে নিচের দুটি পারমিশনই অ্যাপ্রুভ করতে হবে।
+      </p>
+      <div class="perm-check-row">
+        <div><div style="font-weight:800;font-size:14px;">১. লোকেশন পারমিশন</div><div style="font-size:11.5px;color:#cbd5e1;">ঠিকানা ও এরিয়া সিঙ্ক</div></div>
+        <span id="permLocBadge" class="perm-badge">Pending</span>
+      </div>
+      <div class="perm-check-row">
+        <div><div style="font-weight:800;font-size:14px;">২. জিপিএস পারমিশন</div><div style="font-size:11.5px;color:#cbd5e1;">রিয়েল-টাইম Lat/Lng শেয়ারিং</div></div>
+        <span id="permGpsBadge" class="perm-badge">Pending</span>
+      </div>
+      <button type="button" class="auth-submit-btn" onclick="requestLocationAndGpsPermissions()">✓ লোকেশন ও জিপিএস অ্যাপ্রুভ করুন</button>
+    </div>
+  </div>
+
+  <!-- PARTNER FIELD MODAL -->
+  <div id="partnerModal" class="modal-bg" onclick="bgClose(event,'partnerModal')">
+    <div class="modal-panel">
+      <div class="modal-top"><h3 id="pmTitle" class="modal-h"></h3><button class="modal-x" onclick="closeModal('partnerModal')">×</button></div>
+      <form onsubmit="savePartnerField(event)">
+        <div class="fg"><label id="pmLabel" class="fl"></label><input id="pmInput" class="fi" required /></div>
+        <button class="auth-submit-btn" type="submit" data-i18n="save">সেভ করুন ✓</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PARTNER DETAILS & DIRECT ORDER MODAL -->
+  <div id="partnerOrderModal" class="modal-bg" onclick="bgClose(event,'partnerOrderModal')">
+    <div class="modal-panel">
+      <div class="modal-top"><h3 id="poTitle" class="modal-h"></h3><button class="modal-x" onclick="closeModal('partnerOrderModal')">×</button></div>
+      <div id="poPartnerInfo" class="partner-detail-banner"></div>
+      <form onsubmit="submitPartnerDirectOrder(event)">
+        <div class="fg"><label class="fl" data-i18n="ph_name">আপনার নাম</label><input id="poCustomerName" class="fi" required /></div>
+        <div class="fg"><label class="fl" data-i18n="ph_phone">মোবাইল নম্বর</label><input id="poCustomerPhone" class="fi" required /></div>
+        <div class="fg"><label class="fl" data-i18n="items_label">মালামালের বিবরণ</label><input id="poItems" class="fi" required /></div>
+        <div class="fg"><label class="fl" data-i18n="date_label">তারিখ ও সময়</label><input id="poDate" class="fi" type="datetime-local" required /></div>
+        <div class="fg"><label class="fl" data-i18n="from_label">পিকআপ ঠিকানা</label><input id="poFrom" class="fi" required /></div>
+        <div class="fg"><label class="fl" data-i18n="to_label">ড্রপ ঠিকানা</label><input id="poTo" class="fi" required /></div>
+        <div class="fg">
+          <label class="fl" data-i18n="attach_photos">📷 আসবাবপত্র / রুমের ছবি সংযুক্ত করুন</label>
+          <input id="poPhotosInput" type="file" accept="image/*" capture="environment" multiple class="fi" onchange="handleOrderPhotosChange(event, 'po')" />
+          <div id="poPhotosPreview" class="order-photos-grid"></div>
+        </div>
+        <button class="btn-orange-full" type="submit" data-i18n="confirm_order">কনফার্ম করে পার্টনারকে পাঠান →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CUSTOM ORDER MODAL -->
+  <div id="customModal" class="modal-bg" onclick="bgClose(event,'customModal')">
+    <div class="modal-panel">
+      <div class="modal-top"><h3 class="modal-h" data-i18n="custom_order">কাস্টম অর্ডার</h3><button class="modal-x" onclick="closeModal('customModal')">×</button></div>
+      <form onsubmit="saveCustom(event)">
+        <div class="fg"><label class="fl" data-i18n="ph_name">নাম ও মোবাইল</label><input id="cContact" class="fi" required /></div>
+        <div class="fg"><label class="fl" data-i18n="from_label">বর্তমান ঠিকানা</label><input id="cFrom" class="fi" required /></div>
+        <div class="fg"><label class="fl" data-i18n="to_label">গন্তব্য ঠিকানা</label><input id="cTo" class="fi" required /></div>
+        <div class="fg"><label class="fl" data-i18n="items_label">গাড়ি ও লেবার চাহিদা</label><textarea id="cNote" class="ft" rows="2" required></textarea></div>
+        <div class="fg">
+          <label class="fl" data-i18n="attach_photos">📷 মালামালের ছবি তুলুন / আপলোড করুন</label>
+          <input id="cPhotosInput" type="file" accept="image/*" capture="environment" multiple class="fi" onchange="handleOrderPhotosChange(event, 'custom')" />
+          <div id="cPhotosPreview" class="order-photos-grid"></div>
+        </div>
+        <button class="btn-navy-pill" style="width:100%;justify-content:center;padding:12px;" type="submit" data-i18n="continue_btn">কন্টিনিউ করুন →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CALCULATOR MODAL -->
+  <div id="calcModal" class="modal-bg" onclick="bgClose(event,'calcModal')">
+    <div class="modal-panel">
+      <div class="modal-top"><h3 class="modal-h" data-i18n="calc_title">ভাড়া ক্যালকুলেটর</h3><button class="modal-x" onclick="closeModal('calcModal')">×</button></div>
+      <div class="fg"><label class="fl">Package</label><select id="calcSel" class="fs" onchange="calcFare()"></select></div>
+      <div class="fg"><label class="fl">KM</label><input id="calcKm" class="fi" type="number" min="1" value="10" oninput="calcFare()" /></div>
+      <div class="card-box" style="background:#f8fafc;"><div id="calcOut" style="font-size:24px;font-weight:900;color:var(--navy);">৳ 2,500</div></div>
+      <button class="btn-orange-full" onclick="closeModal('calcModal'); switchTab('nearby');" data-i18n="book_now">বুক করুন →</button>
+    </div>
+  </div>
+
+  <!-- COMPANY NOTE MODAL -->
+  <div id="msgModal" class="modal-bg" onclick="bgClose(event,'msgModal')">
+    <div class="modal-panel">
+      <div class="modal-top"><h3 id="msgModalTitle" class="modal-h">কোম্পানি নোট</h3><button class="modal-x" onclick="closeModal('msgModal')">×</button></div>
+      <div id="companyNoteChoiceBar" class="cn-choice-grid" style="display:none;">
+        <button type="button" id="cnBtnInbox" class="cn-choice-btn active" onclick="switchCompanyNoteMode('inbox')"><span>📩</span><span>কোম্পানির মেসেজ দেখুন</span></button>
+        <button type="button" id="cnBtnProblem" class="cn-choice-btn" onclick="switchCompanyNoteMode('problem')"><span>🛠️</span><span>আপনার প্রবলেম বলুন</span></button>
+      </div>
+      <div id="cnInboxSection"><div id="msgHistoryBox" class="card-box" style="max-height:240px;overflow-y:auto;"></div></div>
+      <div id="cnProblemSection" style="display:none;">
+        <div class="cn-prompt-box">আপনার প্রবলেম কি? আমাদেরকে আপনার প্রবলেম সম্পর্কে আমাদেরকে বলুন।</div>
+        <form onsubmit="submitProblemToSubAdmin(event)">
+          <div class="fg"><label class="fl">প্রবলেমের বিস্তারিত বিবরণ</label><textarea id="problemDetailInput" class="ft" rows="4" required></textarea></div>
+          <button class="auth-submit-btn" type="submit">সাবমিট করুন →</button>
+        </form>
+      </div>
+      <form id="standardMsgForm" onsubmit="sendProfileMessage(event)" style="display:none;">
+        <div class="fg"><textarea id="msgInput" class="ft" rows="3" required></textarea></div>
+        <button class="auth-submit-btn" type="submit" data-i18n="send_btn">পাঠান →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- READ-ONLY COMPANY URGENT NOTE MODAL -->
+  <div id="urgentNoteModal" class="modal-bg" onclick="bgClose(event,'urgentNoteModal')">
+    <div class="modal-panel">
+      <div class="modal-top"><h3 class="modal-h">📌 কোম্পানি জরুরি নোট</h3><button class="modal-x" onclick="closeModal('urgentNoteModal')">×</button></div>
+      <div id="urgentNoteModalBody" class="cn-readonly-box"></div>
+    </div>
+  </div>
+
+  <!-- PASSWORD CHANGE MODAL (with current, new, confirm + show/hide) -->
+  <div id="passModal" class="modal-bg" onclick="bgClose(event,'passModal')">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 class="modal-h" data-i18n="change_password">পাসওয়ার্ড পরিবর্তন করুন</h3>
+        <button class="modal-x" onclick="closeModal('passModal')">×</button>
+      </div>
+      <form onsubmit="handleChangePassword(event)">
+        <div class="fg">
+          <label class="fl" data-i18n="old_pass">বর্তমান পাসওয়ার্ড</label>
+          <input id="oldPassInput" type="password" class="fi" required />
+        </div>
+        <div class="fg">
+          <label class="fl" data-i18n="new_pass">নতুন পাসওয়ার্ড</label>
+          <input id="newPassInput" type="password" class="fi" minlength="4" required />
+        </div>
+        <div class="fg">
+          <label class="fl" data-i18n="ph_confirm_pass">কনফার্ম পাসওয়ার্ড</label>
+          <input id="confirmPassInput" type="password" class="fi" minlength="4" required />
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#334155;margin-bottom:12px;cursor:pointer;">
+          <input type="checkbox" id="togglePassVis" onchange="togglePasswordVisibility()" />
+          <span data-i18n="show_password">পাসওয়ার্ড দেখুন</span>
+        </label>
+        <button class="auth-submit-btn" type="submit" data-i18n="save">সেভ করুন ✓</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIVE TRACKER MODAL -->
+  <div id="liveTrackerModal" class="modal-bg" onclick="bgClose(event,'liveTrackerModal')">
+    <div class="modal-panel">
+      <div class="modal-top"><h3 id="ltTitle" class="modal-h">🗺️ লাইভ ট্র্যাকার</h3><button class="modal-x" onclick="closeLiveTracker()">×</button></div>
+      <div id="ltSubtitle" style="font-size:12.5px;font-weight:700;color:#334155;margin-bottom:8px;"></div>
+      <div class="tracker-stats-grid">
+        <div class="tracker-stat-box"><div class="tracker-stat-lbl">Distance</div><div id="ltDist" class="tracker-stat-val">--</div></div>
+        <div class="tracker-stat-box"><div class="tracker-stat-lbl">ETA</div><div id="ltEta" class="tracker-stat-val">--</div></div>
+        <div class="tracker-stat-box"><div class="tracker-stat-lbl">GPS</div><div id="ltGpsStatus" class="tracker-stat-val">LIVE</div></div>
+      </div>
+      <div id="ltGpsAlert" class="gps-alert"></div>
+      <div id="osmTrackerMap" class="osm-live-map"></div>
+      <div class="gps-meta-bar">
+        <span id="ltLastUpdate" class="gps-pill">--</span>
+        <span id="ltAccuracyPill" class="gps-pill">--</span>
+        <span id="ltNetPill" class="gps-pill">Online</span>
+      </div>
+      <div id="ltRouteInfo" class="tracker-route-info"></div>
+      <div class="tracker-actions-row">
+        <button type="button" class="btn-navy-pill" style="flex:1;justify-content:center;" onclick="openExternalGoogleMaps()">Google Maps ↗</button>
+        <button type="button" class="btn-wa-pill" onclick="refreshLiveTrackerNow()">↻</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_DB_URL = "https://ahmoving-39703-default-rtdb.firebaseio.com";
+    const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+    const USERS_KEY = "ah_moving_users_v4";
+    const SESSION_KEY = "ah_moving_session_v4";
+    const ORDERS_KEY = "ah_moving_orders_v4";
+    const CMS_KEY = "ah_moving_cms_media_v6";
+    const LANG_KEY = "ah_moving_lang_v1";
+    const WA_NUMBER = "8801700000000";
+    const PRESET_AVATARS = ["👤", "🚚", "👷", "🧑‍💼", "🧔", "👩", "🦸", "📦", "🛡️", "⭐"];
+
+    const I18N = {
+      bn: {
+        lang_label: "🌐 ভাষা:", hero_desc: "সহজ, নিরাপদ এবং নির্ভরযোগ্যভাবে বাসা পরিবহন করুন!",
+        no_notif: "কোনো নতুন নোটিফিকেশন নেই!", tab_signup: "সাইন আপ", tab_login: "লগইন করুন",
+        role_basic: "Basic", role_partner: "Service Partner",
+        basic_desc: "বাসা, স্কুল, অফিস বা দোকান পরিবর্তনের জন্য আমাদের সার্ভিস নিন।",
+        partner_desc: "আপনি যদি পরিবহন কর্মী হন, তাহলে এই অপশনটি সিলেক্ট করুন।",
+        selected_basic: "সিলেক্টেড: Basic", selected_partner: "সিলেক্টেড: Service Partner",
+        ph_name: "পূর্ণ নাম", ph_address: "ঠিকানা (যেমন: কাঁচপুর, নারায়ণগঞ্জ)", ph_phone: "ফোন নম্বর",
+        ph_pass: "পাসওয়ার্ড", ph_confirm_pass: "কনফার্ম পাসওয়ার্ড", ph_nid_name: "এনআইডি অনুযায়ী পূর্ণ নাম",
+        ph_wa: "হোয়াটসঅ্যাপ নম্বর", ph_vehicle_no: "গাড়ির নম্বর", ph_area: "বর্তমান অবস্থান / এলাকা",
+        ph_search_area: "এলাকা, নাম বা ID দিয়ে খুঁজুন...",
+        btn_start: "চলুন, শুরু করি →", btn_partner_reg: "Service Partner রেজিস্ট্রেশন →",
+        session_note: "নিরাপত্তার স্বার্থে প্রতি ৩ দিন পর পর অটোমেটিক লগ আউট হবে।",
+        login_title: "🔐 লগইন করুন", nav_home: "হোম", nav_nearby: "পার্টনার", support: "সাপোর্ট",
+        current_time: "বর্তমান সময়", vehicle_status: "আমার গাড়ির স্ট্যাটাস", free_text: "● ফ্রি আছি", busy_text: "● ব্যস্ত আছি",
+        p_rate: "কিমি অনুযায়ী ভাড়া", p_ton: "গাড়ির আয়তন (TON)", p_chassis: "চ্যাসিস নাম্বার", p_gps: "লাইভ জিপিএস লোকেশন",
+        p_nid: "এনআইডি ভেরিফিকেশন", p_orders: "আমার অর্ডার", verify: "ভেরিফিকেশন →", view_orders: "অর্ডার দেখুন →",
+        customer_orders: "কাস্টমার অর্ডার সমূহ", profile_settings: "প্রোফাইল ও সেটিংস",
+        profile_photo: "প্রোফাইল ছবি", photo_or_preset: "নিজের ছবি দিন অথবা নিচের ইমোজি বেছে নিন",
+        upload_photo: "📷 ছবি আপলোড", remove_photo: "ছবি মুছুন",
+        admin_note: "কোম্পানির নোট", admin_msg: "অ্যাডমিন মেসেজ", subadmin_msg: "সাব অ্যাডমিন মেসেজ", urgent_msg: "কোম্পানির জরুরি বার্তা",
+        change_password: "পাসওয়ার্ড পরিবর্তন করুন", old_pass: "বর্তমান পাসওয়ার্ড", new_pass: "নতুন পাসওয়ার্ড",
+        show_password: "পাসওয়ার্ড দেখুন", pass_mismatch: "নতুন ও কনফার্ম পাসওয়ার্ড মিলছে না!", pass_wrong: "বর্তমান পাসওয়ার্ড সঠিক নয়!", pass_updated: "পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে ✓",
+        logout: "লগ আউট করুন", history: "ইতিহাস", settings: "সেটিংস", profile: "প্রোফাইল", my_orders: "আমার অর্ডার",
+        hero_title: "বাসা পরিবর্তন এখন হচ্ছে আরও সহজ!", hero_sub: "ট্রাক, লেবারসহ সম্পূর্ণ মুভিং সার্ভিস এখন আপনার পাশে",
+        book_now: "বুক করুন এখনই →", nearby_banner_title: "📍 কাছাকাছি সার্ভিস পার্টনার তালিকা",
+        nearby_banner_desc: "দূরত্ব, ঠিকানা ও প্রোফাইল আইডি অনুযায়ী সিরিয়ালে দেখুন", see_list: "দেখুন →",
+        packages_title: "আমাদের প্যাকেজ সমূহ", see_all: "সবগুলো দেখুন →", custom_order: "📍 কাস্টম অর্ডার",
+        custom_desc: "মালামালের ছবি তুলে ও ঠিকানা দিয়ে অর্ডার করুন", continue_btn: "কন্টিনিউ করুন →",
+        fare_tag: "সঠিক ভাড়া<br/>জেনে নিন", calc_title: "দূরত্ব অনুযায়ী ভাড়া", calc_desc: "আনুমানিক ভাড়া ক্যালকুলেট করুন",
+        calc_btn: "ক্যালকুলেট করুন →", direct_contact: "সরাসরি যোগাযোগ", wa_desc: "WhatsApp-এ যোগাযোগ করুন",
+        partner_directory: "📍 সার্ভিস পার্টনার তালিকা", items_label: "মালামালের বিবরণ", date_label: "তারিখ ও সময়",
+        from_label: "পিকআপ ঠিকানা", to_label: "ড্রপ ঠিকানা", attach_photos: "📷 আসবাবপত্র / রুমের ছবি সংযুক্ত করুন",
+        confirm_order: "কনফার্ম করে পার্টনারকে পাঠান →", save: "সেভ করুন ✓", send_btn: "পাঠান →"
+      },
+      en: {
+        lang_label: "🌐 Language:", hero_desc: "Move homes easily, safely, and reliably!",
+        no_notif: "No new notifications!", tab_signup: "Sign Up", tab_login: "Login",
+        role_basic: "Basic", role_partner: "Service Partner",
+        basic_desc: "Book our service for home, school, office, or shop moving.",
+        partner_desc: "Select this option if you are a transport worker.",
+        selected_basic: "Selected: Basic", selected_partner: "Selected: Service Partner",
+        ph_name: "Full Name", ph_address: "Address (e.g. Kachpur, Narayanganj)", ph_phone: "Phone Number",
+        ph_pass: "Password", ph_confirm_pass: "Confirm Password", ph_nid_name: "Full Name as per NID",
+        ph_wa: "WhatsApp Number", ph_vehicle_no: "Vehicle Number", ph_area: "Current Location / Area",
+        ph_search_area: "Search by area, name, or ID...",
+        btn_start: "Let's Start →", btn_partner_reg: "Service Partner Registration →",
+        session_note: "For security, you will be auto-logged out every 3 days.",
+        login_title: "🔐 Login", nav_home: "Home", nav_nearby: "Partners", support: "Support",
+        current_time: "Current Time", vehicle_status: "My Vehicle Status", free_text: "● FREE", busy_text: "● BUSY",
+        p_rate: "Rate per KM", p_ton: "Capacity (TON)", p_chassis: "Chassis Number", p_gps: "Live GPS Location",
+        p_nid: "NID Verification", p_orders: "My Orders", verify: "Verify →", view_orders: "View Orders →",
+        customer_orders: "Customer Orders", profile_settings: "Profile & Settings",
+        profile_photo: "Profile Photo", photo_or_preset: "Upload your photo or choose an emoji below",
+        upload_photo: "📷 Upload Photo", remove_photo: "Remove Photo",
+        admin_note: "Admin Note", admin_msg: "Admin Message", subadmin_msg: "Sub-Admin Message", urgent_msg: "Urgent Message",
+        change_password: "Change Password", old_pass: "Current Password", new_pass: "New Password",
+        show_password: "Show Password", pass_mismatch: "Passwords do not match!", pass_wrong: "Wrong current password!", pass_updated: "Password updated ✓",
+        logout: "Logout", history: "History", settings: "Settings", profile: "Profile", my_orders: "My Orders",
+        hero_title: "Home Moving Just Got Easier!", hero_sub: "Complete moving service with trucks & labor",
+        book_now: "Book Now →", nearby_banner_title: "📍 Nearby Service Partners",
+        nearby_banner_desc: "Sorted by distance, address & profile ID", see_list: "View →",
+        packages_title: "Our Packages", see_all: "See All →", custom_order: "📍 Custom Order",
+        custom_desc: "Attach furniture photos & addresses to order", continue_btn: "Continue →",
+        fare_tag: "Know Exact<br/>Fare", calc_title: "Distance Fare Calculator", calc_desc: "Estimate your moving cost",
+        calc_btn: "Calculate →", direct_contact: "Direct Contact", wa_desc: "Chat on WhatsApp",
+        partner_directory: "📍 Service Partner Directory", items_label: "Items Description", date_label: "Date & Time",
+        from_label: "Pickup Address", to_label: "Drop Address", attach_photos: "📷 Attach Furniture / Room Photos",
+        confirm_order: "Confirm & Send to Partner →", save: "Save ✓", send_btn: "Send →"
+      },
+      ar: {
+        lang_label: "🌐 اللغة:", hero_desc: "انقل منزلك بسهولة وأمان وموثوقية!",
+        no_notif: "لا توجد إشعارات جديدة!", tab_signup: "إنشاء حساب", tab_login: "تسجيل الدخول",
+        role_basic: "أساسي", role_partner: "شريك الخدمة",
+        basic_desc: "احجز خدمتنا لنقل المنازل أو المدارس أو المكاتب أو المتاجر.",
+        partner_desc: "اختر هذا الخيار إذا كنت عامل نقل أو سائق.",
+        selected_basic: "المحدد: أساسي", selected_partner: "المحدد: شريك الخدمة",
+        ph_name: "الاسم الكامل", ph_address: "العنوان", ph_phone: "رقم الهاتف",
+        ph_pass: "كلمة المرور", ph_confirm_pass: "تأكيد كلمة المرور", ph_nid_name: "الاسم الكامل حسب الهوية",
+        ph_wa: "رقم واتساب", ph_vehicle_no: "رقم المركبة", ph_area: "الموقع الحالي / المنطقة",
+        ph_search_area: "ابحث بالمنطقة أو الاسم أو المعرف...",
+        btn_start: "هيا نبدأ ←", btn_partner_reg: "تسجيل شريك الخدمة ←",
+        session_note: "للأمان، سيتم تسجيل الخروج تلقائيًا كل 3 أيام.",
+        login_title: "🔐 تسجيل الدخول", nav_home: "الرئيسية", nav_nearby: "الشركاء", support: "الدعم",
+        current_time: "الوقت الحالي", vehicle_status: "حالة مركبتي", free_text: "● متاح", busy_text: "● مشغول",
+        p_rate: "الأجرة لكل كم", p_ton: "السعة (طن)", p_chassis: "رقم الشاسيه", p_gps: "موقع GPS المباشر",
+        p_nid: "التحقق من الهوية", p_orders: "طلباتي", verify: "تحقق ←", view_orders: "عرض الطلبات ←",
+        customer_orders: "طلبات العملاء", profile_settings: "الملف والإعدادات",
+        profile_photo: "صورة الملف الشخصي", photo_or_preset: "ارفع صورتك أو اختر رمزًا من الأسفل",
+        upload_photo: "📷 رفع صورة", remove_photo: "إزالة الصورة",
+        admin_note: "ملاحظة المدير", admin_msg: "رسالة المدير", subadmin_msg: "رسالة نائب المدير", urgent_msg: "رسالة عاجلة",
+        change_password: "تغيير كلمة المرور", old_pass: "كلمة المرور الحالية", new_pass: "كلمة المرور الجديدة",
+        show_password: "إظهار كلمة المرور", pass_mismatch: "كلمتا المرور غير متطابقتين!", pass_wrong: "كلمة المرور الحالية غير صحيحة!", pass_updated: "تم تحديث كلمة المرور ✓",
+        logout: "تسجيل الخروج", history: "السجل", settings: "الإعدادات", profile: "الملف", my_orders: "طلباتي",
+        hero_title: "نقل المنزل أصبح أسهل!", hero_sub: "خدمة نقل متكاملة مع شاحنات وعمال",
+        book_now: "احجز الآن ←", nearby_banner_title: "📍 قائمة شركاء الخدمة القريبين",
+        nearby_banner_desc: "مرتبة حسب المسافة والعنوان ومعرف الملف", see_list: "عرض ←",
+        packages_title: "باقاتنا", see_all: "عرض الكل ←", custom_order: "📍 طلب مخصص",
+        custom_desc: "أرفق صور الأثاث والعناوين للطلب", continue_btn: "متابعة ←",
+        fare_tag: "اعرف الأجرة<br/>المناسبة", calc_title: "حاسبة المسافة", calc_desc: "احسب التكلفة التقريبية",
+        calc_btn: "احسب ←", direct_contact: "تواصل مباشر", wa_desc: "تواصل عبر واتساب",
+        partner_directory: "📍 دليل شركاء الخدمة", items_label: "وصف الأغراض", date_label: "التاريخ والوقت",
+        from_label: "عنوان الاستلام", to_label: "عنوان التسليم", attach_photos: "📷 إرفاق صور الأثاث أو الغرف",
+        confirm_order: "تأكيد وإرسال للشريك ←", save: "حفظ ✓", send_btn: "إرسال ←"
+      }
+    };
+
+    let currentLang = localStorage.getItem(LANG_KEY) || "bn";
+    let authMode = "register";
+    let selectedCat = "basic";
+    let activePartnerField = "";
+    let selectedPartnerForOrder = null;
+    let activeMsgChannel = "admin_note";
+    let poPhotosData = [];
+    let customPhotosData = [];
+    let pendingLocApproved = false;
+    let pendingGpsApproved = false;
+    let partnersMap = null;
+    let partnersMarkersLayer = null;
+    let gpsWatchId = null;
+
+    function markBtnRed(ev) {
+      const btn = ev.target.closest("button, .cat-card-3d, .p-card, .pkg-card");
+      if (!btn) return;
+      btn.classList.add("btn-red-active");
+      clearTimeout(btn._redTimer);
+      btn._redTimer = setTimeout(() => btn.classList.remove("btn-red-active"), 600);
+    }
+    document.addEventListener("pointerdown", markBtnRed, true);
+    document.addEventListener("click", markBtnRed, true);
+
+    function initAuthDoubleTicks() {
+      document.querySelectorAll("#authScreen .auth-field").forEach(field => {
+        const input = field.querySelector(".auth-input");
+        if (!input) return;
+        if (!field.querySelector(".gold-double-tick")) {
+          const tick = document.createElement("span");
+          tick.className = "gold-double-tick";
+          tick.textContent = "✓✓";
+          field.appendChild(tick);
+        }
+        const sync = () => field.classList.toggle("field-filled", input.value.trim().length > 0);
+        input.addEventListener("input", sync);
+        input.addEventListener("change", sync);
+        sync();
+      });
+    }
+
+    function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.bn[key] || key; }
+
+    function setLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "bn";
+      localStorage.setItem(LANG_KEY, currentLang);
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll(".lang-pill").forEach(el => el.classList.toggle("active", el.dataset.lang === currentLang));
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        if (k === "fare_tag") el.innerHTML = t(k);
+        else el.textContent = t(k);
+      });
+      document.querySelectorAll("[data-ph]").forEach(el => { el.placeholder = t(el.dataset.ph); });
+      selectCategory(selectedCat);
+      const s = getSession();
+      if (s?.user?.type === "workers") renderPartnerDashboard(s.user);
+      if (s?.user?.type === "basic") { renderProfile(s); renderNearbyVehicles(); }
+    }
+
+    const DEMO_PARTNERS = [
+      { id:"PRT-101", type:"workers", name:"করিম পরিবহন", phone:"01711000001", whatsapp:"01711000001", vehicleNo:"ঢাকা মেট্রো-ট ১১-২২৩৩", location:"কাঁচপুর", lat:23.705, lng:90.514, ratePerKm:"100", capacityTon:"1.5", chassis:"CHS-9910", nid:"VERIFIED", available:true, password:"demo", ratingSum:14, ratingCount:3 },
+      { id:"PRT-102", type:"workers", name:"রফিক মুভিং", phone:"01711000002", whatsapp:"01711000002", vehicleNo:"ঢাকা মেট্রো-ট ১৪-৫৫৬৬", location:"যাত্রাবাড়ী", lat:23.711, lng:90.435, ratePerKm:"125", capacityTon:"2", chassis:"CHS-4421", nid:"VERIFIED", available:true, password:"demo", ratingSum:9, ratingCount:2 },
+      { id:"PRT-103", type:"workers", name:"আয়ান মুভিং", phone:"01711000003", whatsapp:"01711000003", vehicleNo:"ঢাকা মেট্রো-ট ১৮-৯০১২", location:"মিরপুর", lat:23.806, lng:90.368, ratePerKm:"140", capacityTon:"3", chassis:"CHS-7731", nid:"VERIFIED", available:true, password:"demo", ratingSum:10, ratingCount:2 }
+    ];
+
+    const AREA_COORDS = {
+      "কাঁচপুর": [23.705, 90.514], "নারায়ণগঞ্জ": [23.623, 90.500], "যাত্রাবাড়ী": [23.711, 90.435],
+      "মিরপুর": [23.806, 90.368], "উত্তরা": [23.875, 90.379], "গুলশান": [23.792, 90.407], "ধানমন্ডি": [23.746, 90.376]
+    };
+
+    const PACKAGES = [
+      { id:"t1", title:"ছোট ট্রাক", line1:"ছোট", line2:"ট্রাক", base:1500, perKm:100 },
+      { id:"t1_l2", title:"ছোট ট্রাক + ২জন লেবার", line1:"ছোট ট্রাক", line2:"+ ২ লেবার", base:2400, perKm:100 },
+      { id:"t2", title:"মাঝারি ট্রাক", line1:"মাঝারি", line2:"ট্রাক", base:2200, perKm:130 },
+      { id:"t2_l2", title:"মাঝারি ট্রাক + ২জন লেবার", line1:"মাঝারি ট্রাক", line2:"+ ২ লেবার", base:3100, perKm:130 },
+      { id:"t3_l3", title:"বড় ট্রাক + ৩জন লেবার", line1:"বড় ট্রাক", line2:"+ ৩ লেবার", base:4400, perKm:160 },
+      { id:"t3_l4", title:"বড় ট্রাক + ৪জন লেবার", line1:"বড় ট্রাক", line2:"+ ৪ লেবার", base:5100, perKm:160 },
+      { id:"sp_pkg", title:"স্পেশাল প্যাকেজ", line1:"স্পেশাল", line2:"প্যাকেজ", base:4500, perKm:140 },
+      { id:"sp_offer", title:"স্পেশাল অফার", line1:"স্পেশাল", line2:"অফার", base:2999, perKm:90 },
+      { id:"office_move", title:"অফিস শিফটিং", line1:"অফিস", line2:"শিফটিং", base:5500, perKm:150 },
+      { id:"office_pkg", title:"অফিস শিফটিং প্যাকেজ", line1:"অফিস শিফটিং", line2:"প্যাকেজ", base:7500, perKm:160 }
+    ];
+
+    function getUsers() { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
+    function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+    function getSession() { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }
+    const getOrders = () => JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+    function getCmsMedia() { try { return JSON.parse(localStorage.getItem(CMS_KEY) || "{}"); } catch(e) { return {}; } }
+
+    function ensureSeedPartners() {
+      const users = getUsers();
+      const phones = new Set(users.map(u => u.phone));
+      let changed = false;
+      DEMO_PARTNERS.forEach(dp => {
+        if (!phones.has(dp.phone)) { users.push(dp); changed = true; }
+      });
+      if (changed) saveUsers(users);
+    }
+
+    function sanitizePhoneKey(phone) { return String(phone || "unknown").replace(/[^0-9a-zA-Z_-]/g, "_"); }
+    async function rtdbPut(path, data) { try { const r = await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data) }); return r.ok; } catch(e){ return false; } }
+    async function rtdbPatch(path, data) { try { const r = await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data) }); return r.ok; } catch(e){ return false; } }
+    async function rtdbGet(path) { try { const r = await fetch(`${FIREBASE_DB_URL}/${path}.json`); return r.ok ? await r.json() : null; } catch(e){ return null; } }
+
+    function syncUserRegistrationToFirebase(user) {
+      if (!user?.phone) return;
+      const key = sanitizePhoneKey(user.phone);
+      const payload = { ...user, id: user.id || ("PRT-" + key.slice(-5)), updatedAt: Date.now() };
+      rtdbPatch(`registrations/${key}`, payload);
+      rtdbPatch(`users/${key}`, payload);
+    }
+
+    function syncOrderToFirebase(order) {
+      if (!order?.id) return;
+      rtdbPut(`orders/${order.id}`, { ...order, updatedAt: Date.now() });
+    }
+
+    async function pullFirebaseState() {
+      try {
+        const [regData, usersData, ordersData, cmsData, webBanners] = await Promise.all([
+          rtdbGet("registrations"), rtdbGet("users"), rtdbGet("orders"), rtdbGet("cms_media"), rtdbGet("website_banners")
+        ]);
+        const mergedMap = new Map();
+        getUsers().forEach(u => { if (u.phone) mergedMap.set(u.phone, u); });
+        Object.values({ ...(usersData || {}), ...(regData || {}) }).forEach(ru => {
+          if (!ru?.phone) return;
+          const prev = mergedMap.get(ru.phone) || {};
+          mergedMap.set(ru.phone, { ...prev, ...ru, password: prev.password || ru.password || "demo" });
+        });
+        if (mergedMap.size) saveUsers(Array.from(mergedMap.values()));
+
+        if (ordersData && typeof ordersData === "object") {
+          const orderMap = new Map(getOrders().map(o => [o.id, o]));
+          Object.values(ordersData).forEach(ro => { if (ro?.id) orderMap.set(ro.id, { ...(orderMap.get(ro.id) || {}), ...ro }); });
+          localStorage.setItem(ORDERS_KEY, JSON.stringify(Array.from(orderMap.values())));
+        }
+        if (cmsData && typeof cmsData === "object") {
+          const bannerList = Array.isArray(webBanners?.banners) ? webBanners.banners : (cmsData.topBanners || []);
+          localStorage.setItem(CMS_KEY, JSON.stringify({ ...getCmsMedia(), ...cmsData, ...(bannerList.length ? { topBanners: bannerList } : {}) }));
+          applyCmsMediaToUI();
+        }
+        const s = getSession();
+        if (s?.user?.phone && mergedMap.has(s.user.phone)) {
+          s.user = { ...s.user, ...mergedMap.get(s.user.phone) };
+          localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+        }
+      } catch(e) {}
+    }
+
+    function setFullCoverSlot(imgId, scrimId, cardId, url) {
+      const img = document.getElementById(imgId);
+      const scrim = document.getElementById(scrimId);
+      const card = document.getElementById(cardId);
+      if (!img || !card) return;
+      if (url) {
+        img.src = url;
+        img.style.display = "block";
+        if (scrim) scrim.style.display = "block";
+        card.classList.add("has-cms-cover");
+      } else {
+        img.style.display = "none";
+        if (scrim) scrim.style.display = "none";
+        card.classList.remove("has-cms-cover");
+      }
+    }
+
+    let heroCarouselTimer = null;
+    let heroSlideIdx = 0;
+
+    function getCmsBannersList(m) {
+      const list = [];
+      if (Array.isArray(m.topBanners)) {
+        m.topBanners.slice(0, 12).forEach(item => {
+          if (!item) return;
+          if (typeof item === "string" && item.trim()) list.push({ imageUrl: item.trim() });
+          else if (item.imageUrl || item.url) list.push({
+            imageUrl: item.imageUrl || item.url,
+            title: item.title || "",
+            subtitle: item.subtitle || ""
+          });
+        });
+      }
+      for (let i = 1; i <= 12; i++) {
+        const u = m["heroBanner" + i] || m["banner" + i] || "";
+        if (u && !list.some(x => x.imageUrl === u)) list.push({ imageUrl: u });
+      }
+      const fallbackCover = m.heroCoverUrl || m.basicHeroCoverUrl || m.basicHeroUrl || "";
+      if (!list.length && fallbackCover) list.push({ imageUrl: fallbackCover });
+      return list;
+    }
+
+    function renderHeroCarousel(banners) {
+      const track = document.getElementById("heroCarouselTrack");
+      const dots = document.getElementById("heroCarouselDots");
+      if (!track || !dots) return;
+      const slides = banners.length ? banners : [{ title: t("hero_title"), subtitle: t("hero_sub"), imageUrl: "", isDefault: true }];
+      track.innerHTML = slides.map((s, idx) => {
+        if (s.imageUrl && !s.isDefault) {
+          return `<div class="hero-slide-item has-full-img"><img src="${s.imageUrl}" class="hero-slide-full-img" alt="Banner ${idx + 1}" /><div class="hero-slide-overlay"><div style="max-width:74%;"><h1 class="hero-title" style="color:#fff;">${s.title || t("hero_title")}</h1><p class="hero-sub" style="color:#f8fafc;">${s.subtitle || t("hero_sub")}</p><button class="hero-btn" onclick="switchTab('nearby')">${t("book_now")}</button></div></div></div>`;
+        }
+        return `<div class="hero-slide-item"><div style="flex:1.15;z-index:2;"><h1 class="hero-title">${s.title || t("hero_title")}</h1><p class="hero-sub">${s.subtitle || t("hero_sub")}</p><button class="hero-btn" onclick="switchTab('nearby')">${t("book_now")}</button></div><div id="basicHeroArtSlot"></div></div>`;
+      }).join("");
+      dots.innerHTML = slides.length > 1 ? slides.map((_, idx) => `<button type="button" class="hero-dot ${idx === heroSlideIdx ? 'active' : ''}" onclick="goToHeroSlide(${idx})"></button>`).join("") : "";
+      if (heroCarouselTimer) clearInterval(heroCarouselTimer);
+      if (slides.length > 1) {
+        heroCarouselTimer = setInterval(() => { heroSlideIdx = (heroSlideIdx + 1) % slides.length; goToHeroSlide(heroSlideIdx); }, 10000);
+      }
+    }
+
+    function goToHeroSlide(idx) {
+      const track = document.getElementById("heroCarouselTrack");
+      if (!track) return;
+      heroSlideIdx = idx;
+      track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" });
+      document.querySelectorAll("#heroCarouselDots .hero-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+    }
+
+    let partnerSliderTimer = null;
+    let partnerSlideIdx = 0;
+
+    function normalizeTopBanners(m) {
+      const list = [];
+      const pushBanner = (item) => {
+        if (!item) return;
+        if (typeof item === "string" && item.trim()) {
+          list.push({ imageUrl: item.trim(), title: "", subtitle: "", linkUrl: "https://bdahmoving.com" });
+        } else if (typeof item === "object") {
+          const url = item.imageUrl || item.url || item.img || "";
+          if (!url) return;
+          list.push({
+            imageUrl: url,
+            title: item.title || "",
+            subtitle: item.subtitle || "",
+            linkUrl: item.linkUrl || item.href || "https://bdahmoving.com"
+          });
+        }
+      };
+
+      if (Array.isArray(m.topBanners)) m.topBanners.slice(0, 12).forEach(pushBanner);
+      if (Array.isArray(m.sliderBanners)) m.sliderBanners.slice(0, 12).forEach(pushBanner);
+      if (m.topSlider && typeof m.topSlider === "object") {
+        Object.values(m.topSlider).forEach(pushBanner);
+      }
+      for (let i = 1; i <= 12; i++) {
+        const u = m["heroBanner" + i] || m["banner" + i] || m["sliderBanner" + i] || "";
+        if (u && !list.some(x => x.imageUrl === u)) pushBanner(u);
+      }
+      const fallbackCover = m.heroCoverUrl || m.basicHeroCoverUrl || m.basicHeroUrl || "";
+      if (!list.length && fallbackCover) pushBanner(fallbackCover);
+      return list;
+    }
+
+    function renderPartnerTopSlider(banners) {
+      const wrap = document.getElementById("partnerTopSliderWrap");
+      const track = document.getElementById("partnerSliderTrack");
+      const dots = document.getElementById("partnerSliderDots");
+      if (!wrap || !track || !dots) return;
+
+      const slides = banners.length ? banners : [];
+      if (!slides.length) {
+        wrap.style.display = "none";
+        track.innerHTML = "";
+        dots.innerHTML = "";
+        if (partnerSliderTimer) clearInterval(partnerSliderTimer);
+        return;
+      }
+      wrap.style.display = "block";
+
+      track.innerHTML = slides.map((s, idx) => `
+        <div class="shared-slide" onclick="${s.linkUrl ? `window.open('${s.linkUrl}','_blank')` : ''}">
+          ${s.imageUrl ? `<img src="${s.imageUrl}" alt="Partner Banner ${idx + 1}" />` : ""}
+          <div class="shared-slide-overlay">
+            ${s.title ? `<h3 class="shared-slide-title">${s.title}</h3>` : ""}
+            ${s.subtitle ? `<p class="shared-slide-sub">${s.subtitle}</p>` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      dots.innerHTML = slides.length > 1
+        ? slides.map((_, idx) => `<button type="button" class="shared-slider-dot ${idx === partnerSlideIdx ? 'active' : ''}" onclick="goToPartnerSlide(${idx})"></button>`).join("")
+        : "";
+
+      if (partnerSliderTimer) clearInterval(partnerSliderTimer);
+      if (slides.length > 1) {
+        partnerSliderTimer = setInterval(() => {
+          partnerSlideIdx = (partnerSlideIdx + 1) % slides.length;
+          goToPartnerSlide(partnerSlideIdx);
+        }, 10000);
+      }
+    }
+
+    function goToPartnerSlide(idx) {
+      const track = document.getElementById("partnerSliderTrack");
+      if (!track) return;
+      partnerSlideIdx = idx;
+      track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" });
+      document.querySelectorAll("#partnerSliderDots .shared-slider-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+    }
+
+    const ahBannerChannel = (typeof BroadcastChannel !== "undefined") ? new BroadcastChannel("ah_moving_slider_sync") : null;
+
+    function publishSliderToAllTargets(banners) {
+      const payload = {
+        banners,
+        updatedAt: Date.now(),
+        source: "ah-moving-customize-panel"
+      };
+      try { localStorage.setItem("ah_moving_website_banners_v1", JSON.stringify(payload)); } catch(e) {}
+      if (ahBannerChannel) {
+        try { ahBannerChannel.postMessage({ type: "AH_MOVING_SLIDER_UPDATE", payload }); } catch(e) {}
+      }
+      try {
+        window.parent?.postMessage({ type: "AH_MOVING_SLIDER_UPDATE", payload }, "*");
+      } catch(e) {}
+      rtdbPut("website_banners", payload);
+      rtdbPut("shared_slider_banners", payload);
+    }
+
+    if (ahBannerChannel) {
+      ahBannerChannel.onmessage = (ev) => {
+        const d = ev?.data;
+        if (d?.type === "AH_MOVING_SLIDER_UPDATE" && Array.isArray(d.payload?.banners)) {
+          const merged = { ...getCmsMedia(), topBanners: d.payload.banners };
+          localStorage.setItem(CMS_KEY, JSON.stringify(merged));
+          renderHeroCarousel(d.payload.banners);
+          renderPartnerTopSlider(d.payload.banners);
+        }
+      };
+    }
+
+    function applyCmsMediaToUI() {
+      const m = getCmsMedia();
+      const siteName = (m.siteName || m.brandName || m.websiteName || "A H Moving").trim();
+      document.title = `${siteName} - Move Smart, Live Better`;
+      document.querySelectorAll("[data-cms-brand-name]").forEach(el => { el.textContent = siteName; });
+
+      const iconUrl = m.logoUrl || m.brandIconUrl || m.siteIconUrl || "";
+      if (iconUrl) {
+        const top = document.getElementById("topbarLogoSlot");
+        if (top) top.innerHTML = `<img src="${iconUrl}" class="cms-top-logo" alt="Logo" />`;
+        document.querySelectorAll("[data-cms-brand-icon]").forEach(el => {
+          el.innerHTML = `<img src="${iconUrl}" alt="Brand Icon" />`;
+        });
+      }
+
+      if (m.packages && typeof m.packages === "object") {
+        Object.entries(m.packages).forEach(([k, v]) => {
+          const url = typeof v === "string" ? v : (v?.imageUrl || v?.url || "");
+          if (url) m["pkg_" + k] = url;
+        });
+      }
+      if (m.buttonImages && typeof m.buttonImages === "object") {
+        Object.entries(m.buttonImages).forEach(([k, v]) => {
+          const url = typeof v === "string" ? v : (v?.imageUrl || v?.url || "");
+          if (url) m["pkg_" + k] = url;
+        });
+      }
+
+      setFullCoverSlot("cmsCoverCustom", "cmsScrimCustom", "bannerCustomCard", m.customCoverUrl || m.customBannerUrl || m.customOrderUrl || "");
+      setFullCoverSlot("cmsCoverCalc", "cmsScrimCalc", "bannerCalcCard", m.calcCoverUrl || m.calcBannerUrl || m.calculatorUrl || "");
+      setFullCoverSlot("cmsCoverWa", "cmsScrimWa", "bannerWaCard", m.waCoverUrl || m.waBannerUrl || m.whatsappUrl || "");
+      const unifiedBanners = normalizeTopBanners(m);
+      renderHeroCarousel(unifiedBanners);
+      renderPartnerTopSlider(unifiedBanners);
+      publishSliderToAllTargets(unifiedBanners);
+      renderPackageGrids();
+      applyCompanyNotices();
+    }
+
+    window.addEventListener("message", (ev) => {
+      const d = ev?.data;
+      if (!d || typeof d !== "object") return;
+      if (d.type === "AH_MOVING_CMS_SYNC" && d.payload) {
+        const merged = { ...getCmsMedia(), ...d.payload };
+        localStorage.setItem(CMS_KEY, JSON.stringify(merged));
+        rtdbPut("cms_media", merged);
+        applyCmsMediaToUI();
+      }
+      if (d.type === "AH_MOVING_SLIDER_UPDATE" && Array.isArray(d.payload?.banners)) {
+        const merged = { ...getCmsMedia(), topBanners: d.payload.banners };
+        localStorage.setItem(CMS_KEY, JSON.stringify(merged));
+        rtdbPut("cms_media", merged);
+        applyCmsMediaToUI();
+      }
+    });
+
+    function selectCategory(cat) {
+      selectedCat = cat;
+      document.getElementById("catBasic").classList.toggle("selected", cat === "basic");
+      document.getElementById("catWorkers").classList.toggle("selected", cat === "workers");
+      document.getElementById("basicForm").style.display = cat === "basic" ? "block" : "none";
+      document.getElementById("workersForm").style.display = cat === "workers" ? "block" : "none";
+      document.getElementById("selectedCatLabel").textContent = cat === "basic" ? t("selected_basic") : t("selected_partner");
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById("registerSection").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("loginSection").style.display = mode === "login" ? "block" : "none";
+      document.getElementById("tabRegBtn").classList.toggle("active", mode === "register");
+      document.getElementById("tabLogBtn").classList.toggle("active", mode === "login");
+    }
+
+    function startSession(user) {
+      const session = { user, loginAt: Date.now(), expiresAt: Date.now() + THREE_DAYS_MS };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      showScreenForUser(session);
+      const u = session.user;
+      if (u?.locationPermissionGranted && u?.gpsPermissionGranted) {
+        startLiveLocationSharing();
+      } else {
+        openLocationPermissionPrompt();
+      }
+      toast("স্বাগতম A H Moving-এ ✓");
+    }
+
+    function handleRegister(e, type) {
+      e.preventDefault();
+      let newUser;
+      if (type === "basic") {
+        if (regBasicPass.value !== regBasicConfirm.value) { toast(t("pass_mismatch")); return; }
+        newUser = { id: "USR-" + Date.now().toString().slice(-5), type: "basic", name: regBasicName.value.trim(), address: regBasicAddress.value.trim(), phone: regBasicPhone.value.trim(), password: regBasicPass.value, avatarEmoji: "👤" };
+      } else {
+        if (regWorkPass.value !== regWorkConfirm.value) { toast(t("pass_mismatch")); return; }
+        newUser = { id: "PRT-" + Date.now().toString().slice(-5), type: "workers", name: regWorkName.value.trim(), phone: regWorkPhone.value.trim(), whatsapp: regWorkWa.value.trim(), vehicleNo: regWorkVehicleNo.value.trim(), location: regWorkLocation.value.trim() || "কাঁচপুর", ratePerKm: "100", capacityTon: "2", chassis: "", nid: "", available: true, password: regWorkPass.value, avatarEmoji: "🚚", ratingSum: 0, ratingCount: 0 };
+      }
+      const users = getUsers();
+      if (users.some(u => u.phone === newUser.phone)) { toast("Phone already registered!"); return; }
+      users.push(newUser);
+      saveUsers(users);
+      syncUserRegistrationToFirebase(newUser);
+      e.target.reset();
+      startSession(newUser);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = getUsers().find(u => u.phone === loginPhone.value.trim() && u.password === loginPass.value);
+      if (!user) { toast("Invalid credentials!"); return; }
+      e.target.reset();
+      startSession(user);
+    }
+
+    function logoutUser() {
+      if (gpsWatchId !== null) { navigator.geolocation.clearWatch(gpsWatchId); gpsWatchId = null; }
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById("appScreen").classList.remove("active");
+      document.getElementById("partnerScreen").classList.remove("active");
+      document.getElementById("authScreen").classList.add("active");
+      setAuthMode("login");
+    }
+
+    function checkSession() {
+      const s = getSession();
+      if (!s) { document.getElementById("authScreen").classList.add("active"); return; }
+      if (Date.now() >= s.expiresAt) { logoutUser(); return; }
+      showScreenForUser(s);
+    }
+
+    function showScreenForUser(session) {
+      document.getElementById("authScreen").classList.remove("active");
+      if (session.user.type === "workers") {
+        document.getElementById("appScreen").classList.remove("active");
+        document.getElementById("partnerScreen").classList.add("active");
+        renderPartnerDashboard(session.user);
+        renderPartnerJobs();
+        updateLiveClock();
+      } else {
+        document.getElementById("partnerScreen").classList.remove("active");
+        document.getElementById("appScreen").classList.add("active");
+        renderProfile(session);
+        renderOrders();
+        renderNearbyVehicles();
+      }
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      const el = document.getElementById("liveClock");
+      if (el) el.textContent = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
+      const d = document.getElementById("liveDate");
+      if (d) d.textContent = now.toLocaleDateString(currentLang === "ar" ? "ar-EG" : currentLang === "en" ? "en-US" : "bn-BD", { day:"numeric", month:"long", year:"numeric" });
+    }
+
+    function renderPresetPickers(role, currentEmoji) {
+      const id = role === "workers" ? "partnerPresetGrid" : "basicPresetGrid";
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = PRESET_AVATARS.map(em => `<button type="button" class="preset-btn ${currentEmoji === em ? 'selected' : ''}" onclick="selectPresetAvatar('${role}','${em}')">${em}</button>`).join("");
+    }
+
+    function selectPresetAvatar(role, emoji) {
+      const s = getSession();
+      if (!s?.user?.phone) return;
+      const users = getUsers();
+      const idx = users.findIndex(u => u.phone === s.user.phone);
+      delete s.user.photoUrl;
+      s.user.avatarEmoji = emoji;
+      if (idx !== -1) { delete users[idx].photoUrl; users[idx].avatarEmoji = emoji; saveUsers(users); }
+      localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      rtdbPatch(`users/${sanitizePhoneKey(s.user.phone)}`, { photoUrl: "", avatarEmoji: emoji, updatedAt: Date.now() });
+      updateAvatarDisplays(role, "", emoji);
+      renderPresetPickers(role, emoji);
+      toast("Avatar updated!");
+    }
+
+    function compressImageFileToDataUrl(file, maxSize = 360, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(img.width * scale));
+            c.height = Math.max(1, Math.round(img.height * scale));
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function updateAvatarDisplays(role, photoUrl, emoji) {
+      const circle = document.getElementById(role === "workers" ? "partnerProfileAvatar" : "basicProfileAvatar");
+      const header = document.getElementById(role === "workers" ? "partnerAvatarInner" : "authAvatarInner");
+      if (photoUrl) {
+        if (circle) circle.innerHTML = `<img src="${photoUrl}" alt="Avatar" />`;
+        if (header) header.innerHTML = `<img src="${photoUrl}" class="cms-avatar-img" alt="Avatar" />`;
+      } else {
+        const em = emoji || (role === "workers" ? "🚚" : "👤");
+        if (circle) circle.textContent = em;
+        if (header) header.textContent = em;
+      }
+    }
+
+    async function handleProfilePhotoUpload(ev, role) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const dataUrl = await compressImageFileToDataUrl(file);
+      const s = getSession();
+      if (!s?.user?.phone) return;
+      const users = getUsers();
+      const idx = users.findIndex(u => u.phone === s.user.phone);
+      s.user.photoUrl = dataUrl;
+      if (idx !== -1) { users[idx].photoUrl = dataUrl; saveUsers(users); }
+      localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      rtdbPatch(`users/${sanitizePhoneKey(s.user.phone)}`, { photoUrl: dataUrl, updatedAt: Date.now() });
+      updateAvatarDisplays(role, dataUrl, s.user.avatarEmoji);
+      ev.target.value = "";
+      toast("Photo saved!");
+    }
+
+    function removeProfilePhoto(role) {
+      const s = getSession();
+      if (!s?.user?.phone) return;
+      const users = getUsers();
+      const idx = users.findIndex(u => u.phone === s.user.phone);
+      delete s.user.photoUrl;
+      if (idx !== -1) { delete users[idx].photoUrl; saveUsers(users); }
+      localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      rtdbPatch(`users/${sanitizePhoneKey(s.user.phone)}`, { photoUrl: "", updatedAt: Date.now() });
+      updateAvatarDisplays(role, "", s.user.avatarEmoji);
+    }
+
+    function renderPartnerDashboard(u) {
+      updateProfileGpsLabels();
+      document.getElementById("partnerHdrName").textContent = u.name || "";
+      updateAvatarDisplays("workers", u.photoUrl || "", u.avatarEmoji || "🚚");
+      renderPresetPickers("workers", u.avatarEmoji || "🚚");
+      document.getElementById("pValRate").textContent = `৳ ${u.ratePerKm || 100}/km`;
+      document.getElementById("pValTon").textContent = `${u.capacityTon || 2} TON`;
+      document.getElementById("pValChassis").textContent = u.chassis || "-";
+      document.getElementById("pValLocation").textContent = u.location || "-";
+      const isFree = u.available !== false;
+      const btn = document.getElementById("availToggleBtn");
+      btn.className = "avail-pill-btn " + (isFree ? "free" : "busy");
+      btn.textContent = isFree ? t("free_text") : t("busy_text");
+      document.getElementById("availSubText").textContent = isFree ? "নতুন অর্ডার গ্রহণের জন্য প্রস্তুত" : "বর্তমানে ট্রিপে আছেন";
+      document.getElementById("partnerProfileBox").innerHTML = `<div><strong>${u.name}</strong> • ID: <code>${u.id || "PRT"}</code></div><div>${u.phone} • ${u.location || ""}</div>`;
+    }
+
+    function updatePartnerInStorage(fn) {
+      const s = getSession();
+      if (!s) return;
+      const users = getUsers();
+      const idx = users.findIndex(x => x.phone === s.user.phone);
+      if (idx !== -1) {
+        fn(users[idx]); s.user = users[idx]; saveUsers(users);
+        localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+        syncUserRegistrationToFirebase(users[idx]);
+        renderPartnerDashboard(s.user);
+      }
+    }
+
+    function togglePartnerAvailability() { updatePartnerInStorage(u => { u.available = u.available === false ? true : false; }); }
+
+    function openPartnerModal(field) {
+      activePartnerField = field;
+      const u = getSession()?.user || {};
+      const map = { rate: u.ratePerKm || "", ton: u.capacityTon || "", chassis: u.chassis || "", nid: u.nid || "" };
+      document.getElementById("pmTitle").textContent = t("p_" + (field === "rate" ? "rate" : field === "ton" ? "ton" : field === "chassis" ? "chassis" : "nid"));
+      document.getElementById("pmInput").value = map[field] || "";
+      document.getElementById("partnerModal").classList.add("open");
+    }
+
+    function savePartnerField(e) {
+      e.preventDefault();
+      const val = document.getElementById("pmInput").value.trim();
+      updatePartnerInStorage(u => { u[activePartnerField === "rate" ? "ratePerKm" : activePartnerField === "ton" ? "capacityTon" : activePartnerField] = val; });
+      closeModal("partnerModal");
+    }
+
+    function switchPartnerTab(tab) {
+      ["home","jobs","settings"].forEach(n => {
+        document.getElementById("pview-" + n).classList.toggle("active", n === tab);
+        const nav = document.getElementById("pnav-" + n);
+        if (nav) nav.classList.toggle("active", n === tab);
+      });
+      if (tab === "jobs") renderPartnerJobs();
+    }
+
+    function renderPartnerJobs() {
+      const myPhone = getSession()?.user?.phone;
+      const orders = getOrders().filter(o => !o.targetPartnerPhone || o.targetPartnerPhone === myPhone);
+      document.getElementById("partnerBellCount").textContent = orders.filter(o => o.status === "pending").length;
+      const el = document.getElementById("partnerJobsList");
+      if (!orders.length) { el.innerHTML = `<div class="empty-box">No orders yet.</div>`; return; }
+      el.innerHTML = orders.map(o => `
+        <div class="order-card ${o.status === 'confirmed' ? 'confirmed' : ''}">
+          <div class="order-top-row"><div class="order-cat-title">${o.cat}</div><span class="status-badge ${o.status === 'confirmed' ? 'confirmed' : 'pending'}">${o.status}</span></div>
+          <div class="order-meta">${o.name} (${o.phone || ""})</div>
+          <div class="order-route">📍 ${o.from} → ${o.to}</div>
+          ${(o.photos && o.photos.length) ? `<div class="order-photos-grid">${o.photos.map(src => `<img src="${src}" class="order-photo-thumb" />`).join("")}</div>` : ""}
+          ${o.status === 'pending' ? `<button class="auth-submit-btn" style="margin-top:8px;" onclick="acceptJob('${o.id}')">Accept ✓</button>` : `<button class="live-loc-btn" onclick="openLiveTracker('${o.id}','partner')">🗺️ Live GPS</button>`}
+        </div>
+      `).join("");
+    }
+
+    function acceptJob(id) {
+      const orders = getOrders();
+      const o = orders.find(x => x.id === id);
+      if (!o) return;
+      o.status = "confirmed";
+      o.scheduledTime = getSession()?.user?.name || "Partner";
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+      syncOrderToFirebase(o);
+      renderPartnerJobs();
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371, toRad = d => d * Math.PI / 180;
+      const a = Math.sin(toRad(lat2-lat1)/2)**2 + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(toRad(lon2-lon1)/2)**2;
+      return +(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))).toFixed(1);
+    }
+
+    function lookupCoords(addr) {
+      const txt = (addr || "").toLowerCase();
+      for (const [k, v] of Object.entries(AREA_COORDS)) { if (txt.includes(k.toLowerCase())) return v; }
+      return [23.705, 90.514];
+    }
+
+    function getPartnerAvgRating(p) {
+      const cnt = Number(p.ratingCount || 0);
+      if (!cnt) return "0.0";
+      return (Number(p.ratingSum || 0) / cnt).toFixed(1);
+    }
+
+    function ratePartner(phone, stars) {
+      const users = getUsers();
+      const p = users.find(u => u.type === "workers" && u.phone === phone);
+      if (!p) return;
+      p.ratingSum = Number(p.ratingSum || 0) + stars;
+      p.ratingCount = Number(p.ratingCount || 0) + 1;
+      saveUsers(users);
+      syncUserRegistrationToFirebase(p);
+      renderNearbyVehicles();
+      toast(`★ ${stars} / 5`);
+    }
+
+    function openLocationPermissionPrompt() {
+      const s = getSession();
+      if (!s?.user?.phone) return;
+      pendingLocApproved = Boolean(s.user.locationPermissionGranted);
+      pendingGpsApproved = Boolean(s.user.gpsPermissionGranted);
+      updatePermBadges();
+      document.getElementById("locPermModal").classList.add("open");
+    }
+
+    function updatePermBadges() {
+      const b1 = document.getElementById("permLocBadge");
+      const b2 = document.getElementById("permGpsBadge");
+      if (b1) { b1.textContent = pendingLocApproved ? "Approved ✓" : "Pending"; b1.className = "perm-badge" + (pendingLocApproved ? " ok" : ""); }
+      if (b2) { b2.textContent = pendingGpsApproved ? "Approved ✓" : "Pending"; b2.className = "perm-badge" + (pendingGpsApproved ? " ok" : ""); }
+    }
+
+    function requestLocationAndGpsPermissions() {
+      pendingLocApproved = true;
+      updatePermBadges();
+      if (!navigator.geolocation) {
+        pendingGpsApproved = true;
+        finalizePermissionApproval(23.705, 90.514, 50);
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          pendingGpsApproved = true;
+          updatePermBadges();
+          finalizePermissionApproval(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+        },
+        () => {
+          toast("GPS permission fallback applied.");
+          pendingGpsApproved = true;
+          updatePermBadges();
+          const s = getSession();
+          const [lat, lng] = lookupCoords(s?.user?.address || s?.user?.location || "কাঁচপুর");
+          finalizePermissionApproval(lat, lng, 100);
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    function finalizePermissionApproval(lat, lng, accuracy) {
+      const s = getSession();
+      if (!s?.user?.phone) return;
+      s.user.locationPermissionGranted = true;
+      s.user.gpsPermissionGranted = true;
+      s.user.lat = lat;
+      s.user.lng = lng;
+      s.user.gpsAccuracy = accuracy;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      const users = getUsers();
+      const idx = users.findIndex(u => u.phone === s.user.phone);
+      if (idx !== -1) { users[idx] = { ...users[idx], ...s.user }; saveUsers(users); }
+      rtdbPatch(`users/${sanitizePhoneKey(s.user.phone)}`, {
+        locationPermissionGranted: true, gpsPermissionGranted: true,
+        lat, lng, gpsAccuracy: accuracy, updatedAt: Date.now()
+      });
+      rtdbPut(`live_locations/${sanitizePhoneKey(s.user.phone)}`, {
+        phone: s.user.phone, name: s.user.name, role: s.user.type,
+        lat, lng, accuracy, updatedAt: Date.now()
+      });
+      document.getElementById("locPermModal").classList.remove("open");
+      updateProfileGpsLabels();
+      startLiveLocationSharing();
+      refreshPartnersLiveMap();
+      toast("Location & GPS synced with partners ✓");
+    }
+
+    function startLiveLocationSharing() {
+      const s = getSession();
+      if (!s?.user?.phone || !navigator.geolocation) return;
+      if (gpsWatchId !== null) navigator.geolocation.clearWatch(gpsWatchId);
+      gpsWatchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          const cur = getSession();
+          if (!cur?.user?.phone) return;
+          const { latitude: lat, longitude: lng, accuracy } = pos.coords;
+          cur.user.lat = lat; cur.user.lng = lng; cur.user.gpsAccuracy = accuracy;
+          localStorage.setItem(SESSION_KEY, JSON.stringify(cur));
+          updateProfileGpsLabels();
+          rtdbPut(`live_locations/${sanitizePhoneKey(cur.user.phone)}`, {
+            phone: cur.user.phone, name: cur.user.name, role: cur.user.type,
+            lat, lng, accuracy, updatedAt: Date.now()
+          });
+        },
+        () => {},
+        { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 }
+      );
+    }
+
+    function refreshPartnersLiveMap() {
+      const el = document.getElementById("partnersDirectoryMap");
+      if (!el || typeof L === "undefined") return;
+      if (!partnersMap) {
+        partnersMap = L.map("partnersDirectoryMap").setView([23.705, 90.514], 12);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(partnersMap);
+        partnersMarkersLayer = L.layerGroup().addTo(partnersMap);
+      } else {
+        partnersMap.invalidateSize();
+      }
+      partnersMarkersLayer.clearLayers();
+      const s = getSession();
+      const partners = getUsers().filter(u => u.type === "workers");
+      const bounds = [];
+      partners.forEach(p => {
+        const [lat, lng] = (p.lat && p.lng) ? [p.lat, p.lng] : lookupCoords(p.location);
+        bounds.push([lat, lng]);
+        L.marker([lat, lng]).addTo(partnersMarkersLayer).bindPopup(`<b>${p.name}</b><br/>${p.location || ""}`);
+      });
+      if (s?.user?.lat && s?.user?.lng) {
+        bounds.push([s.user.lat, s.user.lng]);
+        L.circleMarker([s.user.lat, s.user.lng], { radius: 8, color: "#dc2626", fillColor: "#ef4444", fillOpacity: 0.9 })
+          .addTo(partnersMarkersLayer).bindPopup("আপনার লাইভ লোকেশন");
+      }
+      if (bounds.length) partnersMap.fitBounds(bounds, { padding: [24, 24], maxZoom: 14 });
+    }
+
+    function renderNearbyVehicles() {
+      const s = getSession();
+      const [uLat, uLng] = lookupCoords(s?.user?.address || "কাঁচপুর");
+      const q = (document.getElementById("nearbySearch")?.value || "").trim().toLowerCase();
+      const list = getUsers()
+        .filter(u => u.type === "workers")
+        .map((p, i) => {
+          const [pLat, pLng] = (p.lat && p.lng) ? [p.lat, p.lng] : lookupCoords(p.location);
+          return { ...p, id: p.id || `PRT-${101 + i}`, distKm: haversineKm(uLat, uLng, pLat, pLng) };
+        })
+        .sort((a, b) => a.distKm - b.distKm)
+        .filter(p => !q || (p.name || "").toLowerCase().includes(q) || (p.location || "").toLowerCase().includes(q) || (p.id || "").toLowerCase().includes(q));
+
+      const el = document.getElementById("nearbyList");
+      if (!el) return;
+      el.innerHTML = list.map((p, idx) => {
+        const avg = getPartnerAvgRating(p);
+        return `
+          <div class="partner-select-card" onclick="openPartnerOrderModal('${p.phone}')">
+            <div class="veh-top">
+              <div class="veh-name">${idx + 1}. ${p.avatarEmoji || "🚚"} <span class="clickable-name">${p.name}</span> <span style="font-size:11.5px;color:#475569;">(${p.id})</span></div>
+              <span class="partner-dist-badge">📏 ${p.distKm} km</span>
+            </div>
+            <div class="veh-stats">
+              <span class="veh-chip">${p.available === false ? "● BUSY" : "● FREE"}</span>
+              <span class="veh-chip">📍 ${p.location || "-"}</span>
+              <span class="veh-chip">📞 ${p.phone}</span>
+              <span class="veh-chip">⚖️ ${p.capacityTon || 2} TON</span>
+              <span class="veh-chip">💰 ৳${p.ratePerKm || 100}/km</span>
+              <span class="veh-chip">★ ${avg} (${p.ratingCount || 0})</span>
+            </div>
+            <div class="rating-box" onclick="event.stopPropagation()">
+              <div style="font-size:12px;font-weight:800;color:#92400e;">5★ Rating:</div>
+              <div class="star-row">
+                ${[1,2,3,4,5].map(st => `<button type="button" class="star-btn ${Math.round(Number(avg)) >= st ? 'active' : ''}" onclick="ratePartner('${p.phone}', ${st})">★</button>`).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openPartnerOrderModal(phone) {
+      const p = getUsers().find(u => u.type === "workers" && u.phone === phone);
+      if (!p) return;
+      selectedPartnerForOrder = p;
+      poPhotosData = [];
+      document.getElementById("poPhotosPreview").innerHTML = "";
+      document.getElementById("poTitle").textContent = `${p.name} (${p.id || "PRT"})`;
+      document.getElementById("poPartnerInfo").innerHTML = `
+        <div><strong>${p.name}</strong> • ID: ${p.id || "PRT"} • 📞 ${p.phone}</div>
+        <div>📍 ${p.location || "-"} • 🚚 ${p.vehicleNo || "-"} • 💰 ৳${p.ratePerKm || 100}/km • ★ ${getPartnerAvgRating(p)}</div>
+      `;
+      const s = getSession();
+      if (s?.user) {
+        poCustomerName.value = s.user.name || "";
+        poCustomerPhone.value = s.user.phone || "";
+        poFrom.value = s.user.address || "";
+      }
+      document.getElementById("partnerOrderModal").classList.add("open");
+    }
+
+    async function handleOrderPhotosChange(ev, mode) {
+      const files = Array.from(ev.target.files || []).slice(0, 5);
+      const encoded = await Promise.all(files.map(f => compressImageFileToDataUrl(f, 520, 0.65)));
+      if (mode === "po") {
+        poPhotosData = encoded;
+        document.getElementById("poPhotosPreview").innerHTML = encoded.map(src => `<img src="${src}" class="order-photo-thumb" />`).join("");
+      } else {
+        customPhotosData = encoded;
+        document.getElementById("cPhotosPreview").innerHTML = encoded.map(src => `<img src="${src}" class="order-photo-thumb" />`).join("");
+      }
+    }
+
+    function submitPartnerDirectOrder(e) {
+      e.preventDefault();
+      if (!selectedPartnerForOrder) return;
+      addOrder({
+        cat: `${selectedPartnerForOrder.name}: ${poItems.value.trim()}`,
+        targetPartnerPhone: selectedPartnerForOrder.phone,
+        targetPartnerName: selectedPartnerForOrder.name,
+        scheduledDate: poDate.value,
+        name: poCustomerName.value.trim(),
+        phone: poCustomerPhone.value.trim(),
+        from: poFrom.value.trim(),
+        to: poTo.value.trim(),
+        photos: poPhotosData.slice()
+      });
+      e.target.reset();
+      poPhotosData = [];
+      closeModal("partnerOrderModal");
+      switchTab("orders");
+    }
+
+    function saveCustom(e) {
+      e.preventDefault();
+      addOrder({
+        cat: cNote.value.trim(),
+        name: cContact.value.trim(),
+        phone: "",
+        from: cFrom.value.trim(),
+        to: cTo.value.trim(),
+        photos: customPhotosData.slice()
+      });
+      e.target.reset();
+      customPhotosData = [];
+      document.getElementById("cPhotosPreview").innerHTML = "";
+      closeModal("customModal");
+      switchTab("orders");
+    }
+
+    function addOrder(o) {
+      const a = getOrders();
+      const created = { id: "ORD-" + Date.now().toString().slice(-6), ...o, status: "pending", scheduledTime: "" };
+      a.unshift(created);
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(a));
+      syncOrderToFirebase(created);
+      renderOrders();
+    }
+
+    function renderOrders() {
+      const a = getOrders();
+      const el = document.getElementById("ordersList");
+      if (!el) return;
+      if (!a.length) { el.innerHTML = `<div class="empty-box">No orders yet.</div>`; return; }
+      el.innerHTML = a.map(o => `
+        <div class="order-card ${o.status === 'confirmed' ? 'confirmed' : ''}">
+          <div class="order-top-row"><div class="order-cat-title">${o.cat}</div><span class="status-badge ${o.status === 'confirmed' ? 'confirmed' : 'pending'}">${o.status}</span></div>
+          <div class="order-meta">${o.name} ${o.phone ? `(${o.phone})` : ""}</div>
+          <div class="order-route">📍 ${o.from} → ${o.to}</div>
+          ${(o.photos && o.photos.length) ? `<div class="order-photos-grid">${o.photos.map(src => `<img src="${src}" class="order-photo-thumb" />`).join("")}</div>` : ""}
+          ${o.status === 'confirmed' ? `<div class="schedule-box">🚚 ${o.targetPartnerName || o.scheduledTime}</div><button class="live-loc-btn" onclick="openLiveTracker('${o.id}','basic')">📍 Live GPS</button>` : `<div class="pending-note">Pending confirmation</div>`}
+        </div>
+      `).join("");
+    }
+
+    function renderProfile(session) {
+      updateProfileGpsLabels();
+      const u = session.user;
+      updateAvatarDisplays("basic", u.photoUrl || "", u.avatarEmoji || "👤");
+      renderPresetPickers("basic", u.avatarEmoji || "👤");
+      document.getElementById("profileInfo").innerHTML = `<div><strong>${u.name}</strong> • ID: <code>${u.id || "USR"}</code></div><div>${u.phone} • ${u.address || ""}</div>`;
+    }
+
+    function openUrgentNoteModal() {
+      const m = getCmsMedia();
+      const note = m.companyUrgentNote || m.companyNotice || m.urgentNotice || m.adminNote || "নিরাপদ ও সাশ্রয়ী শিফটিং সেবায় A H Moving সর্বদা আপনার পাশে। যেকোনো জরুরি প্রয়োজনে আমাদের সাপোর্টে যোগাযোগ করুন।";
+      document.getElementById("urgentNoteModalBody").textContent = note;
+      document.getElementById("urgentNoteModal").classList.add("open");
+    }
+
+    function switchCompanyNoteMode(mode) {
+      const isInbox = mode === "inbox";
+      document.getElementById("cnBtnInbox").classList.toggle("active", isInbox);
+      document.getElementById("cnBtnProblem").classList.toggle("active", !isInbox);
+      document.getElementById("cnInboxSection").style.display = isInbox ? "block" : "none";
+      document.getElementById("cnProblemSection").style.display = isInbox ? "none" : "block";
+      if (isInbox) renderCompanyInboxMessages();
+    }
+
+    async function renderCompanyInboxMessages() {
+      const s = getSession();
+      const phoneKey = sanitizePhoneKey(s?.user?.phone || "guest");
+      const box = document.getElementById("msgHistoryBox");
+      if (!box) return;
+      const [broadcasts, directMsgs] = await Promise.all([
+        rtdbGet("company_messages/broadcast"),
+        rtdbGet(`company_messages/users/${phoneKey}`)
+      ]);
+      const items = [];
+      if (broadcasts && typeof broadcasts === "object") Object.values(broadcasts).forEach(x => x && items.push(x));
+      if (directMsgs && typeof directMsgs === "object") Object.values(directMsgs).forEach(x => x && items.push(x));
+      items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      box.innerHTML = items.length
+        ? items.map(m => `<div style="padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:13.5px;"><div style="font-weight:700;color:#02183d;">${m.text || m.message || ""}</div><small style="color:#64748b;">${m.time || ""}</small></div>`).join("")
+        : `<div style="color:#64748b;font-size:13.5px;font-weight:700;">কোম্পানি থেকে এখনো কোনো নতুন মেসেজ আসেনি।</div>`;
+    }
+
+    async function submitProblemToSubAdmin(e) {
+      e.preventDefault();
+      const s = getSession();
+      const detail = document.getElementById("problemDetailInput").value.trim();
+      if (!detail) return;
+      const ticketId = "PROB-" + Date.now().toString().slice(-6);
+      const payload = {
+        id: ticketId, userId: s?.user?.id || "", userName: s?.user?.name || "Customer",
+        userPhone: s?.user?.phone || "", userRole: s?.user?.type || "basic",
+        userAddress: s?.user?.address || s?.user?.location || "",
+        problem: detail, status: "new", createdAt: Date.now(), time: new Date().toLocaleString()
+      };
+      await rtdbPut(`sub_admin_problems/${ticketId}`, payload);
+      await rtdbPut(`support_tickets/${ticketId}`, payload);
+      document.getElementById("problemDetailInput").value = "";
+      toast("আপনার প্রবলেম সাবমিট হয়েছে ✓");
+      switchCompanyNoteMode("inbox");
+    }
+
+    function updateProfileGpsLabels() {
+      const s = getSession();
+      const ok = Boolean(s?.user?.locationPermissionGranted && s?.user?.gpsPermissionGranted);
+      const txt = ok
+        ? `GPS চালু আছে (${Number(s.user.lat || 0).toFixed(4)}, ${Number(s.user.lng || 0).toFixed(4)})`
+        : "পার্টনাররা যেন দ্রুত আপনার লোকেশন দেখে আসতে পারে";
+      const el1 = document.getElementById("profileGpsStatusText");
+      const el2 = document.getElementById("partnerGpsStatusText");
+      if (el1) el1.textContent = txt;
+      if (el2) el2.textContent = txt;
+    }
+
+    function openMessageModal(channel) {
+      activeMsgChannel = channel;
+      const isCompanyNote = channel === "admin_note";
+      document.getElementById("msgModalTitle").textContent = isCompanyNote ? "কোম্পানি নোট" : t(channel);
+      document.getElementById("companyNoteChoiceBar").style.display = isCompanyNote ? "grid" : "none";
+      document.getElementById("standardMsgForm").style.display = isCompanyNote ? "none" : "block";
+      if (isCompanyNote) {
+        switchCompanyNoteMode("inbox");
+      } else {
+        document.getElementById("cnInboxSection").style.display = "block";
+        document.getElementById("cnProblemSection").style.display = "none";
+        renderMessageHistory();
+      }
+      document.getElementById("msgModal").classList.add("open");
+    }
+
+    function renderMessageHistory() {
+      const s = getSession();
+      const key = "ah_moving_msgs_" + sanitizePhoneKey(s?.user?.phone || "guest");
+      const all = JSON.parse(localStorage.getItem(key) || "[]").filter(m => m.channel === activeMsgChannel);
+      document.getElementById("msgHistoryBox").innerHTML = all.length
+        ? all.map(m => `<div style="padding:6px 0;border-bottom:1px solid #e2e8f0;font-size:13px;"><div>${m.text}</div><small style="color:#64748b;">${m.time}</small></div>`).join("")
+        : `<div style="color:#64748b;font-size:13px;">No messages yet.</div>`;
+    }
+
+    function sendProfileMessage(e) {
+      e.preventDefault();
+      const s = getSession();
+      if (!s?.user?.phone) return;
+      const txt = msgInput.value.trim();
+      if (!txt) return;
+      const key = "ah_moving_msgs_" + sanitizePhoneKey(s.user.phone);
+      const all = JSON.parse(localStorage.getItem(key) || "[]");
+      const item = { id: "MSG-" + Date.now(), phone: s.user.phone, name: s.user.name, role: s.user.type, channel: activeMsgChannel, text: txt, time: new Date().toLocaleString() };
+      all.unshift(item);
+      localStorage.setItem(key, JSON.stringify(all));
+      rtdbPut(`messages/${sanitizePhoneKey(s.user.phone)}/${item.id}`, item);
+      msgInput.value = "";
+      renderMessageHistory();
+      toast("Sent!");
+    }
+
+    function openPasswordModal() {
+      oldPassInput.value = "";
+      newPassInput.value = "";
+      confirmPassInput.value = "";
+      togglePassVis.checked = false;
+      togglePasswordVisibility();
+      document.getElementById("passModal").classList.add("open");
+    }
+
+    function togglePasswordVisibility() {
+      const type = togglePassVis.checked ? "text" : "password";
+      oldPassInput.type = type;
+      newPassInput.type = type;
+      confirmPassInput.type = type;
+    }
+
+    function handleChangePassword(e) {
+      e.preventDefault();
+      const s = getSession();
+      if (!s?.user?.phone) return;
+      if (oldPassInput.value !== s.user.password) { toast(t("pass_wrong")); return; }
+      if (newPassInput.value !== confirmPassInput.value) { toast(t("pass_mismatch")); return; }
+      const users = getUsers();
+      const idx = users.findIndex(u => u.phone === s.user.phone);
+      s.user.password = newPassInput.value;
+      if (idx !== -1) { users[idx].password = newPassInput.value; saveUsers(users); }
+      localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      rtdbPatch(`users/${sanitizePhoneKey(s.user.phone)}`, { password: newPassInput.value, updatedAt: Date.now() });
+      e.target.reset();
+      closeModal("passModal");
+      toast(t("pass_updated"));
+    }
+
+    function renderPackageGrids() {
+      const m = getCmsMedia();
+      document.getElementById("homeGrid").innerHTML = PACKAGES.map(p => `
+        <button class="pkg-card" onclick="switchTab('nearby')">
+          ${m["pkg_"+p.id] ? `<img src="${m["pkg_"+p.id]}" class="pkg-icon-img" />` : "🚚"}
+          <span class="pkg-card-label">${p.line1}<br/>${p.line2}</span>
+        </button>
+      `).join("");
+      document.getElementById("allPkgList").innerHTML = PACKAGES.map(p => `
+        <div class="pkg-row-card"><div><strong>${p.title}</strong><div style="font-size:12px;color:#64748b;">৳ ${p.base}</div></div><button class="btn-navy-pill" onclick="switchTab('nearby')">Book</button></div>
+      `).join("");
+    }
+
+    function switchTab(tab) {
+      ["home","nearby","packages","orders","profile"].forEach(n => {
+        document.getElementById("view-" + n).classList.toggle("active", n === tab);
+        const nav = document.getElementById("nav-" + n);
+        if (nav) nav.classList.toggle("active", n === tab);
+      });
+      if (tab === "nearby") { renderNearbyVehicles(); setTimeout(refreshPartnersLiveMap, 120); }
+      if (tab === "orders") renderOrders();
+    }
+
+    function openCustom() { customModal.classList.add("open"); }
+    function openCalc() { calcSel.innerHTML = PACKAGES.map(p => `<option value="${p.id}">${p.title}</option>`).join(""); calcFare(); calcModal.classList.add("open"); }
+    function calcFare() { const p = PACKAGES.find(x => x.id === calcSel.value) || PACKAGES[0]; calcOut.textContent = "৳ " + (p.base + Math.max(1, Number(calcKm.value||1))*p.perKm).toLocaleString(); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function bgClose(e, id) { if (e.target.id === id) closeModal(id); }
+
+    function openCommunitySite() { window.open("https://bdahmoving.com", "_blank"); }
+
+    function applyCompanyNotices() {
+      const m = getCmsMedia();
+      const notice = m.companyNotice || m.urgentNotice || m.adminNote || "নিরাপদ ও সাশ্রয়ী শিফটিং সেবায় A H Moving সর্বদা আপনার পাশে। যেকোনো জরুরি প্রয়োজনে আমাদের সাপোর্টে যোগাযোগ করুন।";
+      const el1 = document.getElementById("companyNoticeText");
+      const el2 = document.getElementById("partnerCompanyNoticeText");
+      if (el1) el1.textContent = notice;
+      if (el2) el2.textContent = notice;
+    }
+
+    function openWA() { window.open(`https://wa.me/${WA_NUMBER}`, "_blank"); }
+    function openNotif() { toast("A H Moving"); }
+    function toast(m) { const el = document.getElementById("toast"); if (!el) return; el.textContent = m; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2600); }
+
+    let osmMap = null, activeTrackerOrderId = null, lastExternalMapsUrl = "";
+    function openPartnerLiveMapModal() { const o = getOrders()[0]; if (o) openLiveTracker(o.id, "partner"); else toast("No active order"); }
+    function openLiveTracker(orderId) {
+      activeTrackerOrderId = orderId;
+      document.getElementById("liveTrackerModal").classList.add("open");
+      setTimeout(() => {
+        if (!osmMap && typeof L !== "undefined") {
+          osmMap = L.map("osmTrackerMap").setView([23.705, 90.514], 14);
+          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(osmMap);
+          L.marker([23.705, 90.514]).addTo(osmMap);
+        } else if (osmMap) osmMap.invalidateSize();
+      }, 150);
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+          const { latitude: lat, longitude: lng, accuracy } = pos.coords;
+          lastExternalMapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+          document.getElementById("ltAccuracyPill").textContent = `±${Math.round(accuracy)}m`;
+          document.getElementById("ltLastUpdate").textContent = new Date().toLocaleTimeString();
+          document.getElementById("ltRouteInfo").textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+          if (osmMap) osmMap.setView([lat, lng], 15);
+        });
+      }
+    }
+    function refreshLiveTrackerNow() { if (activeTrackerOrderId) openLiveTracker(activeTrackerOrderId); }
+    function openExternalGoogleMaps() { if (lastExternalMapsUrl) window.open(lastExternalMapsUrl, "_blank"); }
+    function closeLiveTracker() { activeTrackerOrderId = null; closeModal("liveTrackerModal"); }
+
+    initAuthDoubleTicks();
+    ensureSeedPartners();
+    renderPackageGrids();
+    applyCmsMediaToUI();
+    setLanguage(currentLang);
+    checkSession();
+    pullFirebaseState();
+    setInterval(pullFirebaseState, 5000);
+    setInterval(updateLiveClock, 30000);
+  </script>
+</body>
+</html>
