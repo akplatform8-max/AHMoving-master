@@ -96,8 +96,6 @@
     .auth-shield { position: absolute; right: -3px; bottom: -2px; width: 26px; height: 28px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35)); }
     .auth-header-text { flex: 1; min-width: 0; }
     .auth-brand-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 900; font-style: italic; line-height: 1.05; margin: 0; letter-spacing: -0.5px; text-shadow: 0 3px 6px rgba(0, 0, 0, 0.35); }
-    .auth-brand-title .ah { color: #ffffff; }
-    .auth-brand-title .moving { color: #ffcf12; }
     .auth-hero-desc { margin: 3px 0 0; font-size: 12.5px; font-weight: 700; color: #f1f5f9; line-height: 1.25; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
     .auth-bell-btn { position: relative; background: none; border: none; padding: 4px; cursor: pointer; flex-shrink: 0; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)); }
     .auth-bell-count { position: absolute; top: 0; right: -2px; background: #ef4444; color: #ffffff; font-size: 11px; font-weight: 800; min-width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid #ffffff; }
@@ -124,7 +122,7 @@
     .auth-form-card { position: relative; background: linear-gradient(180deg, #fffdf4 0%, #fff4cc 100%); border: 2px solid #ffcf12; border-radius: 24px; padding: 18px 15px 24px; box-shadow: 0 12px 26px rgba(2, 20, 51, 0.16); margin-top: 6px; overflow: hidden; }
     .auth-form-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(90deg, #021433 0%, #ffcf12 50%, #021433 100%); }
     .selected-label { font-size: 13px; font-weight: 800; color: #02183d; background: rgba(255, 207, 18, 0.35); border: 1px solid #f5b800; border-radius: 10px; padding: 6px 12px; margin: 0 0 12px; display: inline-block; }
-    .auth-field { margin-bottom: 10px; }
+    .auth-field { margin-bottom: 10px; position: relative; }
     .auth-input { width: 100%; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 11px 14px; font-size: 14px; font-family: inherit; font-weight: 600; color: #02183d; background: #ffffff; outline: none; }
     .auth-submit-btn { width: 100%; background: linear-gradient(180deg, #0f3573 0%, #021433 100%); color: #ffcf12; border: 2px solid #ffcf12; border-radius: 999px; padding: 13px; font-size: 15.5px; font-weight: 800; font-family: inherit; cursor: pointer; margin-top: 6px; box-shadow: 0 8px 18px rgba(2, 20, 51, 0.35); }
     .auth-note { text-align: center; font-size: 11.5px; color: #334155; font-weight: 700; margin: 10px 0 0; }
@@ -160,8 +158,6 @@
     .topbar { position: sticky; top: 0; z-index: 40; background: #ffffff; padding: 8px 14px 6px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #eceef2; }
     .brand-wrap { display: flex; align-items: center; gap: 6px; cursor: pointer; }
     .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 900; display: flex; align-items: baseline; gap: 5px; }
-    .brand-name .ah { color: var(--navy); }
-    .brand-name .moving { color: var(--orange); }
     .brand-tag { font-size: 11.5px; font-weight: 700; font-style: italic; color: #111c30; }
     .bell-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #eef0f4; background: #f9fafb; display: grid; place-items: center; cursor: pointer; position: relative; color: var(--navy); }
     .bell-dot { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
@@ -303,7 +299,6 @@
       transform: scale(0.985);
     }
 
-    .auth-field { position: relative; }
     .auth-field.field-filled .auth-input { border-color: #f59e0b; padding-right: 56px; box-shadow: 0 0 0 2px rgba(255, 207, 18, 0.28); }
     .gold-double-tick { position: absolute; right: 12px; top: 50%; transform: translateY(-50%) scale(0.8); opacity: 0; pointer-events: none; font-size: 13.5px; font-weight: 900; letter-spacing: -2px; color: #b45309; background: linear-gradient(180deg, #fffbeb 0%, #fef08a 100%); border: 1.5px solid #f59e0b; border-radius: 999px; padding: 1px 7px; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.32); transition: all 0.2s ease; }
     .auth-field.field-filled .gold-double-tick { opacity: 1; transform: translateY(-50%) scale(1); }
@@ -335,26 +330,17 @@
     .quick-action-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .quick-chip-btn { background: #ffffff; border: 1.5px solid #dbeafe; border-radius: 14px; padding: 10px 8px; font-size: 12px; font-weight: 800; color: var(--navy); cursor: pointer; font-family: inherit; box-shadow: 0 3px 10px rgba(2, 20, 51, 0.06); }
     .sync-status-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #dcfce7; color: #166534; }
-  
-    /* Shared Top Slider Banners (Basic Panel, Partner Panel, Website) */
+
     .shared-slider-wrap {
       position: relative; border-radius: 20px; overflow: hidden;
       background: linear-gradient(135deg, #061c42 0%, #0d3270 100%);
       border: 2px solid var(--gold); margin-bottom: 12px;
       box-shadow: 0 8px 20px rgba(2, 20, 51, 0.16);
     }
-    .shared-slider-track {
-      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
-      scroll-behavior: smooth; scrollbar-width: none;
-    }
+    .shared-slider-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
     .shared-slider-track::-webkit-scrollbar { display: none; }
-    .shared-slide {
-      min-width: 100%; scroll-snap-align: start; position: relative;
-      min-height: 158px; display: flex; align-items: center;
-    }
-    .shared-slide img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
-    }
+    .shared-slide { min-width: 100%; scroll-snap-align: start; position: relative; min-height: 158px; display: flex; align-items: center; }
+    .shared-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
     .shared-slide-overlay {
       position: relative; z-index: 2; width: 100%; min-height: 158px;
       padding: 16px 14px 28px; display: flex; flex-direction: column; justify-content: center;
@@ -363,18 +349,10 @@
     }
     .shared-slide-title { margin: 0 0 4px; font-size: 19px; font-weight: 900; color: #ffcf12; }
     .shared-slide-sub { margin: 0; font-size: 12.5px; font-weight: 700; color: #f8fafc; }
-    .shared-slider-dots {
-      position: absolute; left: 0; right: 0; bottom: 8px; z-index: 5;
-      display: flex; justify-content: center; gap: 6px;
-    }
-    .shared-slider-dot {
-      width: 8px; height: 8px; border-radius: 999px; border: none;
-      background: rgba(255,255,255,0.45); cursor: pointer; padding: 0;
-    }
+    .shared-slider-dots { position: absolute; left: 0; right: 0; bottom: 8px; z-index: 5; display: flex; justify-content: center; gap: 6px; }
+    .shared-slider-dot { width: 8px; height: 8px; border-radius: 999px; border: none; background: rgba(255,255,255,0.45); cursor: pointer; padding: 0; }
     .shared-slider-dot.active { width: 20px; background: #ffcf12; }
 
-  
-    /* Unique Unified Brand Header across Auth, Basic User, and Partner Panels */
     .unique-brand-pill {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 4px 12px 4px 6px; border-radius: 999px;
@@ -399,10 +377,6 @@
       background: linear-gradient(90deg, #0c2347 0%, #ff5719 70%, #eab308 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .shared-slide-empty-img {
-      width: 100%; height: 158px; object-fit: cover; display: block;
-    }
-
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -439,7 +413,7 @@
             <div class="unique-brand-pill"><span class="unique-brand-icon" data-cms-brand-icon>🚚</span><h1 class="auth-brand-title unique-brand-text" data-cms-brand-name>A H Moving</h1></div>
             <p class="auth-hero-desc" data-i18n="hero_desc">সহজ, নিরাপদ এবং নির্ভরযোগ্যভাবে বাসা পরিবহন করুন!</p>
           </div>
-          <button class="auth-bell-btn" onclick="toast(t('no_notif'))">
+          <button type="button" class="auth-bell-btn" onclick="toast(t('no_notif'))">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="url(#goldWaveGrad)"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.83V3.5a1.5 1.5 0 0 0-3 0v.67A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>
             <span class="auth-bell-count">0</span>
           </button>
@@ -457,8 +431,8 @@
         </div>
 
         <div class="auth-mode-tabs">
-          <button id="tabRegBtn" class="auth-mode-tab active" onclick="setAuthMode('register')" data-i18n="tab_signup">সাইন আপ</button>
-          <button id="tabLogBtn" class="auth-mode-tab" onclick="setAuthMode('login')" data-i18n="tab_login">লগইন করুন</button>
+          <button type="button" id="tabRegBtn" class="auth-mode-tab active" onclick="setAuthMode('register')" data-i18n="tab_signup">সাইন আপ</button>
+          <button type="button" id="tabLogBtn" class="auth-mode-tab" onclick="setAuthMode('login')" data-i18n="tab_login">লগইন করুন</button>
         </div>
 
         <div id="registerSection">
@@ -520,10 +494,10 @@
       </div>
 
       <nav class="auth-floating-nav">
-        <button class="auth-nav-item active" onclick="setAuthMode('register')"><span>🏠</span><span data-i18n="nav_home">হোম</span></button>
-        <button class="auth-nav-item" onclick="setAuthMode('login')"><span>☰</span><span data-i18n="tab_login">লগইন</span></button>
-        <button class="auth-nav-item" onclick="selectCategory('workers'); setAuthMode('register')"><span>🚚</span><span data-i18n="role_partner">পার্টনার</span></button>
-        <button class="auth-nav-item" onclick="openWA()"><span>💬</span><span data-i18n="support">সাপোর্ট</span></button>
+        <button type="button" class="auth-nav-item active" onclick="setAuthMode('register')"><span>🏠</span><span data-i18n="nav_home">হোম</span></button>
+        <button type="button" class="auth-nav-item" onclick="setAuthMode('login')"><span>☰</span><span data-i18n="tab_login">লগইন</span></button>
+        <button type="button" class="auth-nav-item" onclick="selectCategory('workers'); setAuthMode('register')"><span>🚚</span><span data-i18n="role_partner">পার্টনার</span></button>
+        <button type="button" class="auth-nav-item" onclick="openWA()"><span>💬</span><span data-i18n="support">সাপোর্ট</span></button>
       </nav>
     </div>
 
@@ -544,7 +518,7 @@
             <div id="partnerHdrName" style="font-size:14px;font-weight:800;color:#fff;"></div>
             <div style="font-size:11.5px;font-weight:700;color:#ffcf12;" data-i18n="role_partner">সার্ভিস পার্টনার</div>
           </div>
-          <button class="auth-bell-btn" onclick="switchPartnerTab('jobs')">
+          <button type="button" class="auth-bell-btn" onclick="switchPartnerTab('jobs')">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="url(#goldWaveGrad)"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.83V3.5a1.5 1.5 0 0 0-3 0v.67A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>
             <span id="partnerBellCount" class="auth-bell-count">0</span>
           </button>
@@ -570,7 +544,7 @@
             <div style="font-size:13.5px;font-weight:800;color:#ffcf12;" data-i18n="vehicle_status">আমার গাড়ির স্ট্যাটাস</div>
             <div id="availSubText" style="font-size:11.5px;color:#e2e8f0;font-weight:600;"></div>
           </div>
-          <button id="availToggleBtn" class="avail-pill-btn free" onclick="togglePartnerAvailability()">● FREE</button>
+          <button type="button" id="availToggleBtn" class="avail-pill-btn free" onclick="togglePartnerAvailability()">● FREE</button>
         </div>
 
         <div class="partner-grid">
@@ -645,16 +619,16 @@
         </div>
 
         <div class="card-box">
-          <button class="profile-action-btn" onclick="openMessageModal('admin_note')">
+          <button type="button" class="profile-action-btn" onclick="openMessageModal('admin_note')">
             <span>📝 <span data-i18n="admin_note">কোম্পানির নোট</span></span><span>→</span>
           </button>
-          <button class="profile-action-btn" onclick="openMessageModal('admin_msg')">
+          <button type="button" class="profile-action-btn" onclick="openMessageModal('admin_msg')">
             <span>📢 <span data-i18n="admin_msg">অ্যাডমিন মেসেজ</span></span><span>→</span>
           </button>
-          <button class="profile-action-btn" onclick="openMessageModal('subadmin_msg')">
+          <button type="button" class="profile-action-btn" onclick="openMessageModal('subadmin_msg')">
             <span>✉️ <span data-i18n="subadmin_msg">সাব অ্যাডমিন মেসেজ</span></span><span>→</span>
           </button>
-          <button class="profile-action-btn" onclick="openPasswordModal()">
+          <button type="button" class="profile-action-btn" onclick="openPasswordModal()">
             <span>🔑 <span data-i18n="change_password">পাসওয়ার্ড পরিবর্তন করুন</span></span><span>→</span>
           </button>
         </div>
@@ -675,14 +649,14 @@
         </div>
 
         <div id="partnerProfileBox" class="card-box"></div>
-        <button class="btn-logout" onclick="logoutUser()" data-i18n="logout">লগ আউট করুন</button>
+        <button type="button" class="btn-logout" onclick="logoutUser()" data-i18n="logout">লগ আউট করুন</button>
       </div>
 
       <nav class="auth-floating-nav">
-        <button id="pnav-home" class="auth-nav-item active" onclick="switchPartnerTab('home')"><span>🏠</span><span data-i18n="nav_home">হোম</span></button>
-        <button id="pnav-jobs" class="auth-nav-item" onclick="switchPartnerTab('jobs')"><span>☰</span><span data-i18n="p_orders">আমার অর্ডার</span></button>
-        <button id="pnav-history" class="auth-nav-item" onclick="switchPartnerTab('jobs')"><span>🕘</span><span data-i18n="history">ইতিহাস</span></button>
-        <button id="pnav-settings" class="auth-nav-item" onclick="switchPartnerTab('settings')"><span>⚙</span><span data-i18n="settings">সেটিংস</span></button>
+        <button type="button" id="pnav-home" class="auth-nav-item active" onclick="switchPartnerTab('home')"><span>🏠</span><span data-i18n="nav_home">হোম</span></button>
+        <button type="button" id="pnav-jobs" class="auth-nav-item" onclick="switchPartnerTab('jobs')"><span>☰</span><span data-i18n="p_orders">আমার অর্ডার</span></button>
+        <button type="button" id="pnav-history" class="auth-nav-item" onclick="switchPartnerTab('jobs')"><span>🕘</span><span data-i18n="history">ইতিহাস</span></button>
+        <button type="button" id="pnav-settings" class="auth-nav-item" onclick="switchPartnerTab('settings')"><span>⚙</span><span data-i18n="settings">সেটিংস</span></button>
       </nav>
     </div>
 
@@ -696,7 +670,7 @@
             <span class="brand-tag">Move Smart, Live Better</span>
           </div>
         </div>
-        <button class="bell-btn" onclick="openNotif()">
+        <button type="button" class="bell-btn" onclick="openNotif()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.83V3.5a1.5 1.5 0 0 0-3 0v.67A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>
           <span class="bell-dot"></span>
         </button>
@@ -721,12 +695,12 @@
             <div style="font-size:16px;font-weight:800;color:#ffcf12;" data-i18n="nearby_banner_title">📍 কাছাকাছি সার্ভিস পার্টনার তালিকা</div>
             <div style="font-size:12px;color:#e2e8f0;font-weight:600;" data-i18n="nearby_banner_desc">দূরত্ব, ঠিকানা ও প্রোফাইল আইডি অনুযায়ী সিরিয়ালে দেখুন</div>
           </div>
-          <button class="nearby-btn" onclick="switchTab('nearby')" data-i18n="see_list">দেখুন →</button>
+          <button type="button" class="nearby-btn" onclick="switchTab('nearby')" data-i18n="see_list">দেখুন →</button>
         </section>
 
         <div class="pkg-header">
           <h2 class="pkg-header-title" data-i18n="packages_title">আমাদের প্যাকেজ সমূহ</h2>
-          <button class="pkg-see-all" onclick="switchTab('packages')" data-i18n="see_all">সবগুলো দেখুন →</button>
+          <button type="button" class="pkg-see-all" onclick="switchTab('packages')" data-i18n="see_all">সবগুলো দেখুন →</button>
         </div>
         <div id="homeGrid" class="pkg-grid"></div>
 
@@ -736,7 +710,7 @@
           <div>
             <h3 class="banner-title" data-i18n="custom_order">📍 কাস্টম অর্ডার</h3>
             <p class="banner-desc" data-i18n="custom_desc">মালামালের ছবি তুলে ও ঠিকানা দিয়ে অর্ডার করুন</p>
-            <button class="btn-navy-pill" onclick="openCustom()" data-i18n="continue_btn">কন্টিনিউ করুন →</button>
+            <button type="button" class="btn-navy-pill" onclick="openCustom()" data-i18n="continue_btn">কন্টিনিউ করুন →</button>
           </div>
           <div id="customBannerMedia"></div>
         </section>
@@ -748,7 +722,7 @@
           <div>
             <h3 class="banner-title" data-i18n="calc_title">দূরত্ব অনুযায়ী ভাড়া</h3>
             <p class="banner-desc" data-i18n="calc_desc">আনুমানিক ভাড়া ক্যালকুলেট করুন</p>
-            <button class="btn-navy-pill" onclick="openCalc()" data-i18n="calc_btn">ক্যালকুলেট করুন →</button>
+            <button type="button" class="btn-navy-pill" onclick="openCalc()" data-i18n="calc_btn">ক্যালকুলেট করুন →</button>
           </div>
         </section>
 
@@ -758,7 +732,7 @@
           <div>
             <h3 class="banner-title" data-i18n="direct_contact">সরাসরি যোগাযোগ</h3>
             <p class="banner-desc" data-i18n="wa_desc">WhatsApp-এ যোগাযোগ করুন</p>
-            <button class="btn-wa-pill" onclick="openWA()">WhatsApp</button>
+            <button type="button" class="btn-wa-pill" onclick="openWA()">WhatsApp</button>
           </div>
         </section>
 
@@ -776,7 +750,7 @@
       <section id="view-nearby" class="view">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
           <h2 class="sec-title" style="margin:0;" data-i18n="partner_directory">📍 সার্ভিস পার্টনার তালিকা</h2>
-          <button class="btn-navy-pill" style="padding:6px 12px;font-size:12px;" onclick="switchTab('home')">← <span data-i18n="nav_home">হোম</span></button>
+          <button type="button" class="btn-navy-pill" style="padding:6px 12px;font-size:12px;" onclick="switchTab('home')">← <span data-i18n="nav_home">হোম</span></button>
         </div>
         <div class="fg">
           <input id="nearbySearch" class="fi" type="text" data-ph="ph_search_area" placeholder="এলাকা, নাম বা ID দিয়ে খুঁজুন..." oninput="renderNearbyVehicles()" />
@@ -830,13 +804,13 @@
         </div>
 
         <div class="card-box">
-          <button class="profile-action-btn" onclick="openMessageModal('admin_note')">
+          <button type="button" class="profile-action-btn" onclick="openMessageModal('admin_note')">
             <span>📝 <span data-i18n="admin_note">কোম্পানির নোট</span></span><span>→</span>
           </button>
-          <button class="profile-action-btn" onclick="openUrgentNoteModal()">
+          <button type="button" class="profile-action-btn" onclick="openUrgentNoteModal()">
             <span>🚨 <span data-i18n="urgent_msg">কোম্পানির জরুরি বার্তা</span></span><span>→</span>
           </button>
-          <button class="profile-action-btn" onclick="openPasswordModal()">
+          <button type="button" class="profile-action-btn" onclick="openPasswordModal()">
             <span>🔑 <span data-i18n="change_password">পাসওয়ার্ড পরিবর্তন করুন</span></span><span>→</span>
           </button>
         </div>
@@ -857,15 +831,15 @@
         </div>
 
         <div id="profileInfo" class="card-box"></div>
-        <button class="btn-logout" onclick="logoutUser()" data-i18n="logout">লগ আউট করুন</button>
+        <button type="button" class="btn-logout" onclick="logoutUser()" data-i18n="logout">লগ আউট করুন</button>
       </section>
 
       <nav class="bottom-bar">
-        <button id="nav-home" class="nav-item active" onclick="switchTab('home')"><span id="navHomeIcon">🏠</span><span data-i18n="nav_home">Home</span></button>
-        <button id="nav-nearby" class="nav-item" onclick="switchTab('nearby')"><span id="navNearbyIcon">📍</span><span data-i18n="nav_nearby">পার্টনার</span></button>
-        <div class="nav-center-slot"><button class="nav-fab" onclick="switchTab('nearby')"><span id="fabIconSlot">🚚</span></button></div>
-        <button id="nav-orders" class="nav-item" onclick="switchTab('orders')"><span id="navOrdersIcon">📋</span><span data-i18n="my_orders">অর্ডার</span></button>
-        <button id="nav-profile" class="nav-item" onclick="switchTab('profile')"><span id="navProfileIcon">👤</span><span data-i18n="profile">প্রোফাইল</span></button>
+        <button type="button" id="nav-home" class="nav-item active" onclick="switchTab('home')"><span id="navHomeIcon">🏠</span><span data-i18n="nav_home">Home</span></button>
+        <button type="button" id="nav-nearby" class="nav-item" onclick="switchTab('nearby')"><span id="navNearbyIcon">📍</span><span data-i18n="nav_nearby">পার্টনার</span></button>
+        <div class="nav-center-slot"><button type="button" class="nav-fab" onclick="switchTab('nearby')"><span id="fabIconSlot">🚚</span></button></div>
+        <button type="button" id="nav-orders" class="nav-item" onclick="switchTab('orders')"><span id="navOrdersIcon">📋</span><span data-i18n="my_orders">অর্ডার</span></button>
+        <button type="button" id="nav-profile" class="nav-item" onclick="switchTab('profile')"><span id="navProfileIcon">👤</span><span data-i18n="profile">প্রোফাইল</span></button>
       </nav>
     </div>
   </div>
@@ -895,7 +869,7 @@
   <!-- PARTNER FIELD MODAL -->
   <div id="partnerModal" class="modal-bg" onclick="bgClose(event,'partnerModal')">
     <div class="modal-panel">
-      <div class="modal-top"><h3 id="pmTitle" class="modal-h"></h3><button class="modal-x" onclick="closeModal('partnerModal')">×</button></div>
+      <div class="modal-top"><h3 id="pmTitle" class="modal-h"></h3><button type="button" class="modal-x" onclick="closeModal('partnerModal')">×</button></div>
       <form onsubmit="savePartnerField(event)">
         <div class="fg"><label id="pmLabel" class="fl"></label><input id="pmInput" class="fi" required /></div>
         <button class="auth-submit-btn" type="submit" data-i18n="save">সেভ করুন ✓</button>
@@ -906,7 +880,7 @@
   <!-- PARTNER DETAILS & DIRECT ORDER MODAL -->
   <div id="partnerOrderModal" class="modal-bg" onclick="bgClose(event,'partnerOrderModal')">
     <div class="modal-panel">
-      <div class="modal-top"><h3 id="poTitle" class="modal-h"></h3><button class="modal-x" onclick="closeModal('partnerOrderModal')">×</button></div>
+      <div class="modal-top"><h3 id="poTitle" class="modal-h"></h3><button type="button" class="modal-x" onclick="closeModal('partnerOrderModal')">×</button></div>
       <div id="poPartnerInfo" class="partner-detail-banner"></div>
       <form onsubmit="submitPartnerDirectOrder(event)">
         <div class="fg"><label class="fl" data-i18n="ph_name">আপনার নাম</label><input id="poCustomerName" class="fi" required /></div>
@@ -928,7 +902,7 @@
   <!-- CUSTOM ORDER MODAL -->
   <div id="customModal" class="modal-bg" onclick="bgClose(event,'customModal')">
     <div class="modal-panel">
-      <div class="modal-top"><h3 class="modal-h" data-i18n="custom_order">কাস্টম অর্ডার</h3><button class="modal-x" onclick="closeModal('customModal')">×</button></div>
+      <div class="modal-top"><h3 class="modal-h" data-i18n="custom_order">কাস্টম অর্ডার</h3><button type="button" class="modal-x" onclick="closeModal('customModal')">×</button></div>
       <form onsubmit="saveCustom(event)">
         <div class="fg"><label class="fl" data-i18n="ph_name">নাম ও মোবাইল</label><input id="cContact" class="fi" required /></div>
         <div class="fg"><label class="fl" data-i18n="from_label">বর্তমান ঠিকানা</label><input id="cFrom" class="fi" required /></div>
@@ -947,18 +921,18 @@
   <!-- CALCULATOR MODAL -->
   <div id="calcModal" class="modal-bg" onclick="bgClose(event,'calcModal')">
     <div class="modal-panel">
-      <div class="modal-top"><h3 class="modal-h" data-i18n="calc_title">ভাড়া ক্যালকুলেটর</h3><button class="modal-x" onclick="closeModal('calcModal')">×</button></div>
+      <div class="modal-top"><h3 class="modal-h" data-i18n="calc_title">ভাড়া ক্যালকুলেটর</h3><button type="button" class="modal-x" onclick="closeModal('calcModal')">×</button></div>
       <div class="fg"><label class="fl">Package</label><select id="calcSel" class="fs" onchange="calcFare()"></select></div>
       <div class="fg"><label class="fl">KM</label><input id="calcKm" class="fi" type="number" min="1" value="10" oninput="calcFare()" /></div>
       <div class="card-box" style="background:#f8fafc;"><div id="calcOut" style="font-size:24px;font-weight:900;color:var(--navy);">৳ 2,500</div></div>
-      <button class="btn-orange-full" onclick="closeModal('calcModal'); switchTab('nearby');" data-i18n="book_now">বুক করুন →</button>
+      <button type="button" class="btn-orange-full" onclick="closeModal('calcModal'); switchTab('nearby');" data-i18n="book_now">বুক করুন →</button>
     </div>
   </div>
 
   <!-- COMPANY NOTE MODAL -->
   <div id="msgModal" class="modal-bg" onclick="bgClose(event,'msgModal')">
     <div class="modal-panel">
-      <div class="modal-top"><h3 id="msgModalTitle" class="modal-h">কোম্পানি নোট</h3><button class="modal-x" onclick="closeModal('msgModal')">×</button></div>
+      <div class="modal-top"><h3 id="msgModalTitle" class="modal-h">কোম্পানি নোট</h3><button type="button" class="modal-x" onclick="closeModal('msgModal')">×</button></div>
       <div id="companyNoteChoiceBar" class="cn-choice-grid" style="display:none;">
         <button type="button" id="cnBtnInbox" class="cn-choice-btn active" onclick="switchCompanyNoteMode('inbox')"><span>📩</span><span>কোম্পানির মেসেজ দেখুন</span></button>
         <button type="button" id="cnBtnProblem" class="cn-choice-btn" onclick="switchCompanyNoteMode('problem')"><span>🛠️</span><span>আপনার প্রবলেম বলুন</span></button>
@@ -981,17 +955,17 @@
   <!-- READ-ONLY COMPANY URGENT NOTE MODAL -->
   <div id="urgentNoteModal" class="modal-bg" onclick="bgClose(event,'urgentNoteModal')">
     <div class="modal-panel">
-      <div class="modal-top"><h3 class="modal-h">📌 কোম্পানি জরুরি নোট</h3><button class="modal-x" onclick="closeModal('urgentNoteModal')">×</button></div>
+      <div class="modal-top"><h3 class="modal-h">📌 কোম্পানি জরুরি নোট</h3><button type="button" class="modal-x" onclick="closeModal('urgentNoteModal')">×</button></div>
       <div id="urgentNoteModalBody" class="cn-readonly-box"></div>
     </div>
   </div>
 
-  <!-- PASSWORD CHANGE MODAL (with current, new, confirm + show/hide) -->
+  <!-- PASSWORD CHANGE MODAL -->
   <div id="passModal" class="modal-bg" onclick="bgClose(event,'passModal')">
     <div class="modal-panel">
       <div class="modal-top">
         <h3 class="modal-h" data-i18n="change_password">পাসওয়ার্ড পরিবর্তন করুন</h3>
-        <button class="modal-x" onclick="closeModal('passModal')">×</button>
+        <button type="button" class="modal-x" onclick="closeModal('passModal')">×</button>
       </div>
       <form onsubmit="handleChangePassword(event)">
         <div class="fg">
@@ -1018,7 +992,7 @@
   <!-- LIVE TRACKER MODAL -->
   <div id="liveTrackerModal" class="modal-bg" onclick="bgClose(event,'liveTrackerModal')">
     <div class="modal-panel">
-      <div class="modal-top"><h3 id="ltTitle" class="modal-h">🗺️ লাইভ ট্র্যাকার</h3><button class="modal-x" onclick="closeLiveTracker()">×</button></div>
+      <div class="modal-top"><h3 id="ltTitle" class="modal-h">🗺️ লাইভ ট্র্যাকার</h3><button type="button" class="modal-x" onclick="closeLiveTracker()">×</button></div>
       <div id="ltSubtitle" style="font-size:12.5px;font-weight:700;color:#334155;margin-bottom:8px;"></div>
       <div class="tracker-stats-grid">
         <div class="tracker-stat-box"><div class="tracker-stat-lbl">Distance</div><div id="ltDist" class="tracker-stat-val">--</div></div>
@@ -1050,6 +1024,41 @@
     const LANG_KEY = "ah_moving_lang_v1";
     const WA_NUMBER = "8801700000000";
     const PRESET_AVATARS = ["👤", "🚚", "👷", "🧑‍💼", "🧔", "👩", "🦸", "📦", "🛡️", "⭐"];
+    const MAX_STORED_ORDERS = 120;
+    const MAX_STORED_USERS = 200;
+
+    // Crash-safe global guards
+    window.addEventListener("error", (ev) => {
+      try { console.warn("AHM Guard caught error:", ev?.message || ev); } catch (_) {}
+    });
+    window.addEventListener("unhandledrejection", (ev) => {
+      try { console.warn("AHM Guard caught promise rejection:", ev?.reason || ev); } catch (_) {}
+    });
+
+    function escapeHtml(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isSafeUrl(url) {
+      if (!url || typeof url !== "string") return false;
+      const s = url.trim();
+      return /^https:\/\//i.test(s) || /^http:\/\//i.test(s) || /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(s);
+    }
+
+    function safeJsonParse(raw, fallback) {
+      try {
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
 
     const I18N = {
       bn: {
@@ -1172,16 +1181,19 @@
     let partnersMap = null;
     let partnersMarkersLayer = null;
     let gpsWatchId = null;
+    let isPullingFirebase = false;
+    let lastCmsSignature = "";
 
     function markBtnRed(ev) {
-      const btn = ev.target.closest("button, .cat-card-3d, .p-card, .pkg-card");
+      const target = ev?.target;
+      if (!target || typeof target.closest !== "function") return;
+      const btn = target.closest("button, .cat-card-3d, .p-card, .pkg-card");
       if (!btn) return;
       btn.classList.add("btn-red-active");
       clearTimeout(btn._redTimer);
       btn._redTimer = setTimeout(() => btn.classList.remove("btn-red-active"), 600);
     }
     document.addEventListener("pointerdown", markBtnRed, true);
-    document.addEventListener("click", markBtnRed, true);
 
     function initAuthDoubleTicks() {
       document.querySelectorAll("#authScreen .auth-field").forEach(field => {
@@ -1204,7 +1216,7 @@
 
     function setLanguage(lang) {
       currentLang = I18N[lang] ? lang : "bn";
-      localStorage.setItem(LANG_KEY, currentLang);
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch (_) {}
       document.documentElement.lang = currentLang;
       document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
       document.querySelectorAll(".lang-pill").forEach(el => el.classList.toggle("active", el.dataset.lang === currentLang));
@@ -1244,11 +1256,22 @@
       { id:"office_pkg", title:"অফিস শিফটিং প্যাকেজ", line1:"অফিস শিফটিং", line2:"প্যাকেজ", base:7500, perKm:160 }
     ];
 
-    function getUsers() { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
-    function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
-    function getSession() { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }
-    const getOrders = () => JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
-    function getCmsMedia() { try { return JSON.parse(localStorage.getItem(CMS_KEY) || "{}"); } catch(e) { return {}; } }
+    function getUsers() { return safeJsonParse(localStorage.getItem(USERS_KEY), []); }
+    function saveUsers(u) {
+      try {
+        const trimmed = Array.isArray(u) ? u.slice(-MAX_STORED_USERS) : [];
+        localStorage.setItem(USERS_KEY, JSON.stringify(trimmed));
+      } catch (_) {}
+    }
+    function getSession() { return safeJsonParse(localStorage.getItem(SESSION_KEY), null); }
+    function getOrders() { return safeJsonParse(localStorage.getItem(ORDERS_KEY), []); }
+    function saveOrders(list) {
+      try {
+        const trimmed = Array.isArray(list) ? list.slice(0, MAX_STORED_ORDERS) : [];
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(trimmed));
+      } catch (_) {}
+    }
+    function getCmsMedia() { return safeJsonParse(localStorage.getItem(CMS_KEY), {}); }
 
     function ensureSeedPartners() {
       const users = getUsers();
@@ -1261,9 +1284,27 @@
     }
 
     function sanitizePhoneKey(phone) { return String(phone || "unknown").replace(/[^0-9a-zA-Z_-]/g, "_"); }
-    async function rtdbPut(path, data) { try { const r = await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data) }); return r.ok; } catch(e){ return false; } }
-    async function rtdbPatch(path, data) { try { const r = await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data) }); return r.ok; } catch(e){ return false; } }
-    async function rtdbGet(path) { try { const r = await fetch(`${FIREBASE_DB_URL}/${path}.json`); return r.ok ? await r.json() : null; } catch(e){ return null; } }
+    async function rtdbFetch(path, method = "GET", data = null) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
+      try {
+        const opts = { method, signal: controller.signal };
+        if (data !== null) {
+          opts.headers = { "Content-Type": "application/json" };
+          opts.body = JSON.stringify(data);
+        }
+        const r = await fetch(`${FIREBASE_DB_URL}/${path}.json`, opts);
+        if (!r.ok) return null;
+        return method === "GET" ? await r.json() : true;
+      } catch (_) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    const rtdbPut = (path, data) => rtdbFetch(path, "PUT", data);
+    const rtdbPatch = (path, data) => rtdbFetch(path, "PATCH", data);
+    const rtdbGet = (path) => rtdbFetch(path, "GET", null);
 
     function syncUserRegistrationToFirebase(user) {
       if (!user?.phone) return;
@@ -1275,16 +1316,19 @@
 
     function syncOrderToFirebase(order) {
       if (!order?.id) return;
-      rtdbPut(`orders/${order.id}`, { ...order, updatedAt: Date.now() });
+      const safeOrder = { ...order, photos: Array.isArray(order.photos) ? order.photos.slice(0, 3) : [], updatedAt: Date.now() };
+      rtdbPut(`orders/${order.id}`, safeOrder);
     }
 
     async function pullFirebaseState() {
+      if (isPullingFirebase) return;
+      isPullingFirebase = true;
       try {
         const [regData, usersData, ordersData, cmsData, webBanners] = await Promise.all([
           rtdbGet("registrations"), rtdbGet("users"), rtdbGet("orders"), rtdbGet("cms_media"), rtdbGet("website_banners")
         ]);
         const mergedMap = new Map();
-        getUsers().forEach(u => { if (u.phone) mergedMap.set(u.phone, u); });
+        getUsers().forEach(u => { if (u?.phone) mergedMap.set(u.phone, u); });
         Object.values({ ...(usersData || {}), ...(regData || {}) }).forEach(ru => {
           if (!ru?.phone) return;
           const prev = mergedMap.get(ru.phone) || {};
@@ -1295,19 +1339,26 @@
         if (ordersData && typeof ordersData === "object") {
           const orderMap = new Map(getOrders().map(o => [o.id, o]));
           Object.values(ordersData).forEach(ro => { if (ro?.id) orderMap.set(ro.id, { ...(orderMap.get(ro.id) || {}), ...ro }); });
-          localStorage.setItem(ORDERS_KEY, JSON.stringify(Array.from(orderMap.values())));
+          saveOrders(Array.from(orderMap.values()));
         }
         if (cmsData && typeof cmsData === "object") {
           const bannerList = Array.isArray(webBanners?.banners) ? webBanners.banners : (cmsData.topBanners || []);
-          localStorage.setItem(CMS_KEY, JSON.stringify({ ...getCmsMedia(), ...cmsData, ...(bannerList.length ? { topBanners: bannerList } : {}) }));
-          applyCmsMediaToUI();
+          const mergedCms = { ...getCmsMedia(), ...cmsData, ...(bannerList.length ? { topBanners: bannerList } : {}) };
+          const sig = JSON.stringify({ siteName: mergedCms.siteName, bannersCount: (mergedCms.topBanners || []).length, updatedAt: mergedCms.updatedAt || "" });
+          try { localStorage.setItem(CMS_KEY, JSON.stringify(mergedCms)); } catch (_) {}
+          if (sig !== lastCmsSignature) {
+            lastCmsSignature = sig;
+            applyCmsMediaToUI(false);
+          }
         }
         const s = getSession();
         if (s?.user?.phone && mergedMap.has(s.user.phone)) {
           s.user = { ...s.user, ...mergedMap.get(s.user.phone) };
-          localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+          try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (_) {}
         }
-      } catch(e) {}
+      } finally {
+        isPullingFirebase = false;
+      }
     }
 
     function setFullCoverSlot(imgId, scrimId, cardId, url) {
@@ -1315,12 +1366,13 @@
       const scrim = document.getElementById(scrimId);
       const card = document.getElementById(cardId);
       if (!img || !card) return;
-      if (url) {
+      if (isSafeUrl(url)) {
         img.src = url;
         img.style.display = "block";
         if (scrim) scrim.style.display = "block";
         card.classList.add("has-cms-cover");
       } else {
+        img.removeAttribute("src");
         img.style.display = "none";
         if (scrim) scrim.style.display = "none";
         card.classList.remove("has-cms-cover");
@@ -1330,38 +1382,16 @@
     let heroCarouselTimer = null;
     let heroSlideIdx = 0;
 
-    function getCmsBannersList(m) {
-      const list = [];
-      if (Array.isArray(m.topBanners)) {
-        m.topBanners.slice(0, 12).forEach(item => {
-          if (!item) return;
-          if (typeof item === "string" && item.trim()) list.push({ imageUrl: item.trim() });
-          else if (item.imageUrl || item.url) list.push({
-            imageUrl: item.imageUrl || item.url,
-            title: item.title || "",
-            subtitle: item.subtitle || ""
-          });
-        });
-      }
-      for (let i = 1; i <= 12; i++) {
-        const u = m["heroBanner" + i] || m["banner" + i] || "";
-        if (u && !list.some(x => x.imageUrl === u)) list.push({ imageUrl: u });
-      }
-      const fallbackCover = m.heroCoverUrl || m.basicHeroCoverUrl || m.basicHeroUrl || "";
-      if (!list.length && fallbackCover) list.push({ imageUrl: fallbackCover });
-      return list;
-    }
-
     function renderHeroCarousel(banners) {
       const track = document.getElementById("heroCarouselTrack");
       const dots = document.getElementById("heroCarouselDots");
       if (!track || !dots) return;
-      const slides = banners.length ? banners : [{ title: t("hero_title"), subtitle: t("hero_sub"), imageUrl: "", isDefault: true }];
+      const slides = banners.length ? banners.slice(0, 8) : [{ title: t("hero_title"), subtitle: t("hero_sub"), imageUrl: "", isDefault: true }];
       track.innerHTML = slides.map((s, idx) => {
-        if (s.imageUrl && !s.isDefault) {
-          return `<div class="hero-slide-item has-full-img"><img src="${s.imageUrl}" class="hero-slide-full-img" alt="Banner ${idx + 1}" /><div class="hero-slide-overlay"><div style="max-width:74%;"><h1 class="hero-title" style="color:#fff;">${s.title || t("hero_title")}</h1><p class="hero-sub" style="color:#f8fafc;">${s.subtitle || t("hero_sub")}</p><button class="hero-btn" onclick="switchTab('nearby')">${t("book_now")}</button></div></div></div>`;
+        if (isSafeUrl(s.imageUrl) && !s.isDefault) {
+          return `<div class="hero-slide-item has-full-img"><img src="${escapeHtml(s.imageUrl)}" class="hero-slide-full-img" alt="Banner ${idx + 1}" /><div class="hero-slide-overlay"><div style="max-width:74%;"><h1 class="hero-title" style="color:#fff;">${escapeHtml(s.title || t("hero_title"))}</h1><p class="hero-sub" style="color:#f8fafc;">${escapeHtml(s.subtitle || t("hero_sub"))}</p><button type="button" class="hero-btn" onclick="switchTab('nearby')">${escapeHtml(t("book_now"))}</button></div></div></div>`;
         }
-        return `<div class="hero-slide-item"><div style="flex:1.15;z-index:2;"><h1 class="hero-title">${s.title || t("hero_title")}</h1><p class="hero-sub">${s.subtitle || t("hero_sub")}</p><button class="hero-btn" onclick="switchTab('nearby')">${t("book_now")}</button></div><div id="basicHeroArtSlot"></div></div>`;
+        return `<div class="hero-slide-item"><div style="flex:1.15;z-index:2;"><h1 class="hero-title">${escapeHtml(s.title || t("hero_title"))}</h1><p class="hero-sub">${escapeHtml(s.subtitle || t("hero_sub"))}</p><button type="button" class="hero-btn" onclick="switchTab('nearby')">${escapeHtml(t("book_now"))}</button></div><div id="basicHeroArtSlot"></div></div>`;
       }).join("");
       dots.innerHTML = slides.length > 1 ? slides.map((_, idx) => `<button type="button" class="hero-dot ${idx === heroSlideIdx ? 'active' : ''}" onclick="goToHeroSlide(${idx})"></button>`).join("") : "";
       if (heroCarouselTimer) clearInterval(heroCarouselTimer);
@@ -1385,26 +1415,27 @@
       const list = [];
       const pushBanner = (item) => {
         if (!item) return;
-        if (typeof item === "string" && item.trim()) {
+        if (typeof item === "string" && isSafeUrl(item.trim())) {
           list.push({ imageUrl: item.trim(), title: "", subtitle: "", linkUrl: "https://bdahmoving.com" });
         } else if (typeof item === "object") {
           const url = item.imageUrl || item.url || item.img || "";
-          if (!url) return;
+          if (!isSafeUrl(url)) return;
+          const href = item.linkUrl || item.href || "https://bdahmoving.com";
           list.push({
             imageUrl: url,
             title: item.title || "",
             subtitle: item.subtitle || "",
-            linkUrl: item.linkUrl || item.href || "https://bdahmoving.com"
+            linkUrl: /^https:\/\//i.test(href) ? href : "https://bdahmoving.com"
           });
         }
       };
 
-      if (Array.isArray(m.topBanners)) m.topBanners.slice(0, 12).forEach(pushBanner);
-      if (Array.isArray(m.sliderBanners)) m.sliderBanners.slice(0, 12).forEach(pushBanner);
+      if (Array.isArray(m.topBanners)) m.topBanners.slice(0, 8).forEach(pushBanner);
+      if (Array.isArray(m.sliderBanners)) m.sliderBanners.slice(0, 8).forEach(pushBanner);
       if (m.topSlider && typeof m.topSlider === "object") {
-        Object.values(m.topSlider).forEach(pushBanner);
+        Object.values(m.topSlider).slice(0, 8).forEach(pushBanner);
       }
-      for (let i = 1; i <= 12; i++) {
+      for (let i = 1; i <= 8; i++) {
         const u = m["heroBanner" + i] || m["banner" + i] || m["sliderBanner" + i] || "";
         if (u && !list.some(x => x.imageUrl === u)) pushBanner(u);
       }
@@ -1419,7 +1450,7 @@
       const dots = document.getElementById("partnerSliderDots");
       if (!wrap || !track || !dots) return;
 
-      const slides = banners.length ? banners : [];
+      const slides = banners.length ? banners.slice(0, 8) : [];
       if (!slides.length) {
         wrap.style.display = "none";
         track.innerHTML = "";
@@ -1430,11 +1461,11 @@
       wrap.style.display = "block";
 
       track.innerHTML = slides.map((s, idx) => `
-        <div class="shared-slide" onclick="${s.linkUrl ? `window.open('${s.linkUrl}','_blank')` : ''}">
-          ${s.imageUrl ? `<img src="${s.imageUrl}" alt="Partner Banner ${idx + 1}" />` : ""}
+        <div class="shared-slide" onclick="window.open('${escapeHtml(s.linkUrl || 'https://bdahmoving.com')}','_blank','noopener,noreferrer')">
+          ${isSafeUrl(s.imageUrl) ? `<img src="${escapeHtml(s.imageUrl)}" alt="Partner Banner ${idx + 1}" />` : ""}
           <div class="shared-slide-overlay">
-            ${s.title ? `<h3 class="shared-slide-title">${s.title}</h3>` : ""}
-            ${s.subtitle ? `<p class="shared-slide-sub">${s.subtitle}</p>` : ""}
+            ${s.title ? `<h3 class="shared-slide-title">${escapeHtml(s.title)}</h3>` : ""}
+            ${s.subtitle ? `<p class="shared-slide-sub">${escapeHtml(s.subtitle)}</p>` : ""}
           </div>
         </div>
       `).join("");
@@ -1463,20 +1494,12 @@
     const ahBannerChannel = (typeof BroadcastChannel !== "undefined") ? new BroadcastChannel("ah_moving_slider_sync") : null;
 
     function publishSliderToAllTargets(banners) {
-      const payload = {
-        banners,
-        updatedAt: Date.now(),
-        source: "ah-moving-customize-panel"
-      };
-      try { localStorage.setItem("ah_moving_website_banners_v1", JSON.stringify(payload)); } catch(e) {}
+      const payload = { banners, updatedAt: Date.now(), source: "ah-moving-customize-panel" };
+      try { localStorage.setItem("ah_moving_website_banners_v1", JSON.stringify(payload)); } catch (_) {}
       if (ahBannerChannel) {
-        try { ahBannerChannel.postMessage({ type: "AH_MOVING_SLIDER_UPDATE", payload }); } catch(e) {}
+        try { ahBannerChannel.postMessage({ type: "AH_MOVING_SLIDER_UPDATE", payload }); } catch (_) {}
       }
-      try {
-        window.parent?.postMessage({ type: "AH_MOVING_SLIDER_UPDATE", payload }, "*");
-      } catch(e) {}
-      rtdbPut("website_banners", payload);
-      rtdbPut("shared_slider_banners", payload);
+      try { window.parent?.postMessage({ type: "AH_MOVING_SLIDER_UPDATE", payload }, "*"); } catch (_) {}
     }
 
     if (ahBannerChannel) {
@@ -1484,25 +1507,25 @@
         const d = ev?.data;
         if (d?.type === "AH_MOVING_SLIDER_UPDATE" && Array.isArray(d.payload?.banners)) {
           const merged = { ...getCmsMedia(), topBanners: d.payload.banners };
-          localStorage.setItem(CMS_KEY, JSON.stringify(merged));
+          try { localStorage.setItem(CMS_KEY, JSON.stringify(merged)); } catch (_) {}
           renderHeroCarousel(d.payload.banners);
           renderPartnerTopSlider(d.payload.banners);
         }
       };
     }
 
-    function applyCmsMediaToUI() {
+    function applyCmsMediaToUI(shouldPublish = true) {
       const m = getCmsMedia();
       const siteName = (m.siteName || m.brandName || m.websiteName || "A H Moving").trim();
       document.title = `${siteName} - Move Smart, Live Better`;
       document.querySelectorAll("[data-cms-brand-name]").forEach(el => { el.textContent = siteName; });
 
       const iconUrl = m.logoUrl || m.brandIconUrl || m.siteIconUrl || "";
-      if (iconUrl) {
+      if (isSafeUrl(iconUrl)) {
         const top = document.getElementById("topbarLogoSlot");
-        if (top) top.innerHTML = `<img src="${iconUrl}" class="cms-top-logo" alt="Logo" />`;
+        if (top) top.innerHTML = `<img src="${escapeHtml(iconUrl)}" class="cms-top-logo" alt="Logo" />`;
         document.querySelectorAll("[data-cms-brand-icon]").forEach(el => {
-          el.innerHTML = `<img src="${iconUrl}" alt="Brand Icon" />`;
+          el.innerHTML = `<img src="${escapeHtml(iconUrl)}" alt="Brand Icon" />`;
         });
       }
 
@@ -1525,7 +1548,7 @@
       const unifiedBanners = normalizeTopBanners(m);
       renderHeroCarousel(unifiedBanners);
       renderPartnerTopSlider(unifiedBanners);
-      publishSliderToAllTargets(unifiedBanners);
+      if (shouldPublish) publishSliderToAllTargets(unifiedBanners);
       renderPackageGrids();
       applyCompanyNotices();
     }
@@ -1535,15 +1558,15 @@
       if (!d || typeof d !== "object") return;
       if (d.type === "AH_MOVING_CMS_SYNC" && d.payload) {
         const merged = { ...getCmsMedia(), ...d.payload };
-        localStorage.setItem(CMS_KEY, JSON.stringify(merged));
+        try { localStorage.setItem(CMS_KEY, JSON.stringify(merged)); } catch (_) {}
         rtdbPut("cms_media", merged);
-        applyCmsMediaToUI();
+        applyCmsMediaToUI(false);
       }
       if (d.type === "AH_MOVING_SLIDER_UPDATE" && Array.isArray(d.payload?.banners)) {
         const merged = { ...getCmsMedia(), topBanners: d.payload.banners };
-        localStorage.setItem(CMS_KEY, JSON.stringify(merged));
+        try { localStorage.setItem(CMS_KEY, JSON.stringify(merged)); } catch (_) {}
         rtdbPut("cms_media", merged);
-        applyCmsMediaToUI();
+        applyCmsMediaToUI(false);
       }
     });
 
@@ -1566,7 +1589,7 @@
 
     function startSession(user) {
       const session = { user, loginAt: Date.now(), expiresAt: Date.now() + THREE_DAYS_MS };
-      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (_) {}
       showScreenForUser(session);
       const u = session.user;
       if (u?.locationPermissionGranted && u?.gpsPermissionGranted) {
@@ -1593,6 +1616,7 @@
       saveUsers(users);
       syncUserRegistrationToFirebase(newUser);
       e.target.reset();
+      initAuthDoubleTicks();
       startSession(newUser);
     }
 
@@ -1605,8 +1629,8 @@
     }
 
     function logoutUser() {
-      if (gpsWatchId !== null) { navigator.geolocation.clearWatch(gpsWatchId); gpsWatchId = null; }
-      localStorage.removeItem(SESSION_KEY);
+      if (gpsWatchId !== null && navigator.geolocation) { navigator.geolocation.clearWatch(gpsWatchId); gpsWatchId = null; }
+      try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
       document.getElementById("appScreen").classList.remove("active");
       document.getElementById("partnerScreen").classList.remove("active");
       document.getElementById("authScreen").classList.add("active");
@@ -1649,7 +1673,7 @@
       const id = role === "workers" ? "partnerPresetGrid" : "basicPresetGrid";
       const el = document.getElementById(id);
       if (!el) return;
-      el.innerHTML = PRESET_AVATARS.map(em => `<button type="button" class="preset-btn ${currentEmoji === em ? 'selected' : ''}" onclick="selectPresetAvatar('${role}','${em}')">${em}</button>`).join("");
+      el.innerHTML = PRESET_AVATARS.map(em => `<button type="button" class="preset-btn ${currentEmoji === em ? 'selected' : ''}" onclick="selectPresetAvatar('${role}','${escapeHtml(em)}')">${escapeHtml(em)}</button>`).join("");
     }
 
     function selectPresetAvatar(role, emoji) {
@@ -1660,30 +1684,34 @@
       delete s.user.photoUrl;
       s.user.avatarEmoji = emoji;
       if (idx !== -1) { delete users[idx].photoUrl; users[idx].avatarEmoji = emoji; saveUsers(users); }
-      localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (_) {}
       rtdbPatch(`users/${sanitizePhoneKey(s.user.phone)}`, { photoUrl: "", avatarEmoji: emoji, updatedAt: Date.now() });
       updateAvatarDisplays(role, "", emoji);
       renderPresetPickers(role, emoji);
       toast("Avatar updated!");
     }
 
-    function compressImageFileToDataUrl(file, maxSize = 360, quality = 0.72) {
-      return new Promise((resolve, reject) => {
+    function compressImageFileToDataUrl(file, maxSize = 320, quality = 0.65) {
+      return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
-            const c = document.createElement("canvas");
-            c.width = Math.max(1, Math.round(img.width * scale));
-            c.height = Math.max(1, Math.round(img.height * scale));
-            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-            resolve(c.toDataURL("image/jpeg", quality));
+            try {
+              const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
+              const c = document.createElement("canvas");
+              c.width = Math.max(1, Math.round(img.width * scale));
+              c.height = Math.max(1, Math.round(img.height * scale));
+              c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+              resolve(c.toDataURL("image/jpeg", quality));
+            } catch (_) {
+              resolve("");
+            }
           };
-          img.onerror = reject;
+          img.onerror = () => resolve("");
           img.src = reader.result;
         };
-        reader.onerror = reject;
+        reader.onerror = () => resolve("");
         reader.readAsDataURL(file);
       });
     }
@@ -1691,9 +1719,9 @@
     function updateAvatarDisplays(role, photoUrl, emoji) {
       const circle = document.getElementById(role === "workers" ? "partnerProfileAvatar" : "basicProfileAvatar");
       const header = document.getElementById(role === "workers" ? "partnerAvatarInner" : "authAvatarInner");
-      if (photoUrl) {
-        if (circle) circle.innerHTML = `<img src="${photoUrl}" alt="Avatar" />`;
-        if (header) header.innerHTML = `<img src="${photoUrl}" class="cms-avatar-img" alt="Avatar" />`;
+      if (isSafeUrl(photoUrl)) {
+        if (circle) circle.innerHTML = `<img src="${escapeHtml(photoUrl)}" alt="Avatar" />`;
+        if (header) header.innerHTML = `<img src="${escapeHtml(photoUrl)}" class="cms-avatar-img" alt="Avatar" />`;
       } else {
         const em = emoji || (role === "workers" ? "🚚" : "👤");
         if (circle) circle.textContent = em;
@@ -1705,13 +1733,14 @@
       const file = ev.target.files?.[0];
       if (!file) return;
       const dataUrl = await compressImageFileToDataUrl(file);
+      if (!dataUrl) { toast("Image load failed"); return; }
       const s = getSession();
       if (!s?.user?.phone) return;
       const users = getUsers();
       const idx = users.findIndex(u => u.phone === s.user.phone);
       s.user.photoUrl = dataUrl;
       if (idx !== -1) { users[idx].photoUrl = dataUrl; saveUsers(users); }
-      localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (_) {}
       rtdbPatch(`users/${sanitizePhoneKey(s.user.phone)}`, { photoUrl: dataUrl, updatedAt: Date.now() });
       updateAvatarDisplays(role, dataUrl, s.user.avatarEmoji);
       ev.target.value = "";
@@ -1725,7 +1754,7 @@
       const idx = users.findIndex(u => u.phone === s.user.phone);
       delete s.user.photoUrl;
       if (idx !== -1) { delete users[idx].photoUrl; saveUsers(users); }
-      localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (_) {}
       rtdbPatch(`users/${sanitizePhoneKey(s.user.phone)}`, { photoUrl: "", updatedAt: Date.now() });
       updateAvatarDisplays(role, "", s.user.avatarEmoji);
     }
@@ -1744,7 +1773,7 @@
       btn.className = "avail-pill-btn " + (isFree ? "free" : "busy");
       btn.textContent = isFree ? t("free_text") : t("busy_text");
       document.getElementById("availSubText").textContent = isFree ? "নতুন অর্ডার গ্রহণের জন্য প্রস্তুত" : "বর্তমানে ট্রিপে আছেন";
-      document.getElementById("partnerProfileBox").innerHTML = `<div><strong>${u.name}</strong> • ID: <code>${u.id || "PRT"}</code></div><div>${u.phone} • ${u.location || ""}</div>`;
+      document.getElementById("partnerProfileBox").innerHTML = `<div><strong>${escapeHtml(u.name)}</strong> • ID: <code>${escapeHtml(u.id || "PRT")}</code></div><div>${escapeHtml(u.phone)} • ${escapeHtml(u.location || "")}</div>`;
     }
 
     function updatePartnerInStorage(fn) {
@@ -1754,7 +1783,7 @@
       const idx = users.findIndex(x => x.phone === s.user.phone);
       if (idx !== -1) {
         fn(users[idx]); s.user = users[idx]; saveUsers(users);
-        localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+        try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (_) {}
         syncUserRegistrationToFirebase(users[idx]);
         renderPartnerDashboard(s.user);
       }
@@ -1795,11 +1824,11 @@
       if (!orders.length) { el.innerHTML = `<div class="empty-box">No orders yet.</div>`; return; }
       el.innerHTML = orders.map(o => `
         <div class="order-card ${o.status === 'confirmed' ? 'confirmed' : ''}">
-          <div class="order-top-row"><div class="order-cat-title">${o.cat}</div><span class="status-badge ${o.status === 'confirmed' ? 'confirmed' : 'pending'}">${o.status}</span></div>
-          <div class="order-meta">${o.name} (${o.phone || ""})</div>
-          <div class="order-route">📍 ${o.from} → ${o.to}</div>
-          ${(o.photos && o.photos.length) ? `<div class="order-photos-grid">${o.photos.map(src => `<img src="${src}" class="order-photo-thumb" />`).join("")}</div>` : ""}
-          ${o.status === 'pending' ? `<button class="auth-submit-btn" style="margin-top:8px;" onclick="acceptJob('${o.id}')">Accept ✓</button>` : `<button class="live-loc-btn" onclick="openLiveTracker('${o.id}','partner')">🗺️ Live GPS</button>`}
+          <div class="order-top-row"><div class="order-cat-title">${escapeHtml(o.cat)}</div><span class="status-badge ${o.status === 'confirmed' ? 'confirmed' : 'pending'}">${escapeHtml(o.status)}</span></div>
+          <div class="order-meta">${escapeHtml(o.name)} (${escapeHtml(o.phone || "")})</div>
+          <div class="order-route">📍 ${escapeHtml(o.from)} → ${escapeHtml(o.to)}</div>
+          ${(o.photos && o.photos.length) ? `<div class="order-photos-grid">${o.photos.filter(isSafeUrl).map(src => `<img src="${escapeHtml(src)}" class="order-photo-thumb" />`).join("")}</div>` : ""}
+          ${o.status === 'pending' ? `<button type="button" class="auth-submit-btn" style="margin-top:8px;" onclick="acceptJob('${escapeHtml(o.id)}')">Accept ✓</button>` : `<button type="button" class="live-loc-btn" onclick="openLiveTracker('${escapeHtml(o.id)}','partner')">🗺️ Live GPS</button>`}
         </div>
       `).join("");
     }
@@ -1810,7 +1839,7 @@
       if (!o) return;
       o.status = "confirmed";
       o.scheduledTime = getSession()?.user?.name || "Partner";
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+      saveOrders(orders);
       syncOrderToFirebase(o);
       renderPartnerJobs();
     }
@@ -1895,7 +1924,7 @@
       s.user.lat = lat;
       s.user.lng = lng;
       s.user.gpsAccuracy = accuracy;
-      localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (_) {}
       const users = getUsers();
       const idx = users.findIndex(u => u.phone === s.user.phone);
       if (idx !== -1) { users[idx] = { ...users[idx], ...s.user }; saveUsers(users); }
@@ -1924,7 +1953,7 @@
           if (!cur?.user?.phone) return;
           const { latitude: lat, longitude: lng, accuracy } = pos.coords;
           cur.user.lat = lat; cur.user.lng = lng; cur.user.gpsAccuracy = accuracy;
-          localStorage.setItem(SESSION_KEY, JSON.stringify(cur));
+          try { localStorage.setItem(SESSION_KEY, JSON.stringify(cur)); } catch (_) {}
           updateProfileGpsLabels();
           rtdbPut(`live_locations/${sanitizePhoneKey(cur.user.phone)}`, {
             phone: cur.user.phone, name: cur.user.name, role: cur.user.type,
@@ -1953,7 +1982,7 @@
       partners.forEach(p => {
         const [lat, lng] = (p.lat && p.lng) ? [p.lat, p.lng] : lookupCoords(p.location);
         bounds.push([lat, lng]);
-        L.marker([lat, lng]).addTo(partnersMarkersLayer).bindPopup(`<b>${p.name}</b><br/>${p.location || ""}`);
+        L.marker([lat, lng]).addTo(partnersMarkersLayer).bindPopup(`<b>${escapeHtml(p.name)}</b><br/>${escapeHtml(p.location || "")}`);
       });
       if (s?.user?.lat && s?.user?.lng) {
         bounds.push([s.user.lat, s.user.lng]);
@@ -1981,23 +2010,23 @@
       el.innerHTML = list.map((p, idx) => {
         const avg = getPartnerAvgRating(p);
         return `
-          <div class="partner-select-card" onclick="openPartnerOrderModal('${p.phone}')">
+          <div class="partner-select-card" onclick="openPartnerOrderModal('${escapeHtml(p.phone)}')">
             <div class="veh-top">
-              <div class="veh-name">${idx + 1}. ${p.avatarEmoji || "🚚"} <span class="clickable-name">${p.name}</span> <span style="font-size:11.5px;color:#475569;">(${p.id})</span></div>
+              <div class="veh-name">${idx + 1}. ${escapeHtml(p.avatarEmoji || "🚚")} <span class="clickable-name">${escapeHtml(p.name)}</span> <span style="font-size:11.5px;color:#475569;">(${escapeHtml(p.id)})</span></div>
               <span class="partner-dist-badge">📏 ${p.distKm} km</span>
             </div>
             <div class="veh-stats">
               <span class="veh-chip">${p.available === false ? "● BUSY" : "● FREE"}</span>
-              <span class="veh-chip">📍 ${p.location || "-"}</span>
-              <span class="veh-chip">📞 ${p.phone}</span>
-              <span class="veh-chip">⚖️ ${p.capacityTon || 2} TON</span>
-              <span class="veh-chip">💰 ৳${p.ratePerKm || 100}/km</span>
+              <span class="veh-chip">📍 ${escapeHtml(p.location || "-")}</span>
+              <span class="veh-chip">📞 ${escapeHtml(p.phone)}</span>
+              <span class="veh-chip">⚖️ ${escapeHtml(p.capacityTon || 2)} TON</span>
+              <span class="veh-chip">💰 ৳${escapeHtml(p.ratePerKm || 100)}/km</span>
               <span class="veh-chip">★ ${avg} (${p.ratingCount || 0})</span>
             </div>
             <div class="rating-box" onclick="event.stopPropagation()">
               <div style="font-size:12px;font-weight:800;color:#92400e;">5★ Rating:</div>
               <div class="star-row">
-                ${[1,2,3,4,5].map(st => `<button type="button" class="star-btn ${Math.round(Number(avg)) >= st ? 'active' : ''}" onclick="ratePartner('${p.phone}', ${st})">★</button>`).join("")}
+                ${[1,2,3,4,5].map(st => `<button type="button" class="star-btn ${Math.round(Number(avg)) >= st ? 'active' : ''}" onclick="ratePartner('${escapeHtml(p.phone)}', ${st})">★</button>`).join("")}
               </div>
             </div>
           </div>
@@ -2013,8 +2042,8 @@
       document.getElementById("poPhotosPreview").innerHTML = "";
       document.getElementById("poTitle").textContent = `${p.name} (${p.id || "PRT"})`;
       document.getElementById("poPartnerInfo").innerHTML = `
-        <div><strong>${p.name}</strong> • ID: ${p.id || "PRT"} • 📞 ${p.phone}</div>
-        <div>📍 ${p.location || "-"} • 🚚 ${p.vehicleNo || "-"} • 💰 ৳${p.ratePerKm || 100}/km • ★ ${getPartnerAvgRating(p)}</div>
+        <div><strong>${escapeHtml(p.name)}</strong> • ID: ${escapeHtml(p.id || "PRT")} • 📞 ${escapeHtml(p.phone)}</div>
+        <div>📍 ${escapeHtml(p.location || "-")} • 🚚 ${escapeHtml(p.vehicleNo || "-")} • 💰 ৳${escapeHtml(p.ratePerKm || 100)}/km • ★ ${getPartnerAvgRating(p)}</div>
       `;
       const s = getSession();
       if (s?.user) {
@@ -2026,14 +2055,14 @@
     }
 
     async function handleOrderPhotosChange(ev, mode) {
-      const files = Array.from(ev.target.files || []).slice(0, 5);
-      const encoded = await Promise.all(files.map(f => compressImageFileToDataUrl(f, 520, 0.65)));
+      const files = Array.from(ev.target.files || []).slice(0, 3);
+      const encoded = (await Promise.all(files.map(f => compressImageFileToDataUrl(f, 400, 0.58)))).filter(Boolean);
       if (mode === "po") {
         poPhotosData = encoded;
-        document.getElementById("poPhotosPreview").innerHTML = encoded.map(src => `<img src="${src}" class="order-photo-thumb" />`).join("");
+        document.getElementById("poPhotosPreview").innerHTML = encoded.map(src => `<img src="${escapeHtml(src)}" class="order-photo-thumb" />`).join("");
       } else {
         customPhotosData = encoded;
-        document.getElementById("cPhotosPreview").innerHTML = encoded.map(src => `<img src="${src}" class="order-photo-thumb" />`).join("");
+        document.getElementById("cPhotosPreview").innerHTML = encoded.map(src => `<img src="${escapeHtml(src)}" class="order-photo-thumb" />`).join("");
       }
     }
 
@@ -2078,7 +2107,7 @@
       const a = getOrders();
       const created = { id: "ORD-" + Date.now().toString().slice(-6), ...o, status: "pending", scheduledTime: "" };
       a.unshift(created);
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(a));
+      saveOrders(a);
       syncOrderToFirebase(created);
       renderOrders();
     }
@@ -2090,11 +2119,11 @@
       if (!a.length) { el.innerHTML = `<div class="empty-box">No orders yet.</div>`; return; }
       el.innerHTML = a.map(o => `
         <div class="order-card ${o.status === 'confirmed' ? 'confirmed' : ''}">
-          <div class="order-top-row"><div class="order-cat-title">${o.cat}</div><span class="status-badge ${o.status === 'confirmed' ? 'confirmed' : 'pending'}">${o.status}</span></div>
-          <div class="order-meta">${o.name} ${o.phone ? `(${o.phone})` : ""}</div>
-          <div class="order-route">📍 ${o.from} → ${o.to}</div>
-          ${(o.photos && o.photos.length) ? `<div class="order-photos-grid">${o.photos.map(src => `<img src="${src}" class="order-photo-thumb" />`).join("")}</div>` : ""}
-          ${o.status === 'confirmed' ? `<div class="schedule-box">🚚 ${o.targetPartnerName || o.scheduledTime}</div><button class="live-loc-btn" onclick="openLiveTracker('${o.id}','basic')">📍 Live GPS</button>` : `<div class="pending-note">Pending confirmation</div>`}
+          <div class="order-top-row"><div class="order-cat-title">${escapeHtml(o.cat)}</div><span class="status-badge ${o.status === 'confirmed' ? 'confirmed' : 'pending'}">${escapeHtml(o.status)}</span></div>
+          <div class="order-meta">${escapeHtml(o.name)} ${o.phone ? `(${escapeHtml(o.phone)})` : ""}</div>
+          <div class="order-route">📍 ${escapeHtml(o.from)} → ${escapeHtml(o.to)}</div>
+          ${(o.photos && o.photos.length) ? `<div class="order-photos-grid">${o.photos.filter(isSafeUrl).map(src => `<img src="${escapeHtml(src)}" class="order-photo-thumb" />`).join("")}</div>` : ""}
+          ${o.status === 'confirmed' ? `<div class="schedule-box">🚚 ${escapeHtml(o.targetPartnerName || o.scheduledTime)}</div><button type="button" class="live-loc-btn" onclick="openLiveTracker('${escapeHtml(o.id)}','basic')">📍 Live GPS</button>` : `<div class="pending-note">Pending confirmation</div>`}
         </div>
       `).join("");
     }
@@ -2104,7 +2133,7 @@
       const u = session.user;
       updateAvatarDisplays("basic", u.photoUrl || "", u.avatarEmoji || "👤");
       renderPresetPickers("basic", u.avatarEmoji || "👤");
-      document.getElementById("profileInfo").innerHTML = `<div><strong>${u.name}</strong> • ID: <code>${u.id || "USR"}</code></div><div>${u.phone} • ${u.address || ""}</div>`;
+      document.getElementById("profileInfo").innerHTML = `<div><strong>${escapeHtml(u.name)}</strong> • ID: <code>${escapeHtml(u.id || "USR")}</code></div><div>${escapeHtml(u.phone)} • ${escapeHtml(u.address || "")}</div>`;
     }
 
     function openUrgentNoteModal() {
@@ -2137,7 +2166,7 @@
       if (directMsgs && typeof directMsgs === "object") Object.values(directMsgs).forEach(x => x && items.push(x));
       items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       box.innerHTML = items.length
-        ? items.map(m => `<div style="padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:13.5px;"><div style="font-weight:700;color:#02183d;">${m.text || m.message || ""}</div><small style="color:#64748b;">${m.time || ""}</small></div>`).join("")
+        ? items.map(m => `<div style="padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:13.5px;"><div style="font-weight:700;color:#02183d;">${escapeHtml(m.text || m.message || "")}</div><small style="color:#64748b;">${escapeHtml(m.time || "")}</small></div>`).join("")
         : `<div style="color:#64748b;font-size:13.5px;font-weight:700;">কোম্পানি থেকে এখনো কোনো নতুন মেসেজ আসেনি।</div>`;
     }
 
@@ -2191,9 +2220,9 @@
     function renderMessageHistory() {
       const s = getSession();
       const key = "ah_moving_msgs_" + sanitizePhoneKey(s?.user?.phone || "guest");
-      const all = JSON.parse(localStorage.getItem(key) || "[]").filter(m => m.channel === activeMsgChannel);
+      const all = safeJsonParse(localStorage.getItem(key), []).filter(m => m.channel === activeMsgChannel);
       document.getElementById("msgHistoryBox").innerHTML = all.length
-        ? all.map(m => `<div style="padding:6px 0;border-bottom:1px solid #e2e8f0;font-size:13px;"><div>${m.text}</div><small style="color:#64748b;">${m.time}</small></div>`).join("")
+        ? all.map(m => `<div style="padding:6px 0;border-bottom:1px solid #e2e8f0;font-size:13px;"><div>${escapeHtml(m.text)}</div><small style="color:#64748b;">${escapeHtml(m.time)}</small></div>`).join("")
         : `<div style="color:#64748b;font-size:13px;">No messages yet.</div>`;
     }
 
@@ -2204,10 +2233,10 @@
       const txt = msgInput.value.trim();
       if (!txt) return;
       const key = "ah_moving_msgs_" + sanitizePhoneKey(s.user.phone);
-      const all = JSON.parse(localStorage.getItem(key) || "[]");
+      const all = safeJsonParse(localStorage.getItem(key), []);
       const item = { id: "MSG-" + Date.now(), phone: s.user.phone, name: s.user.name, role: s.user.type, channel: activeMsgChannel, text: txt, time: new Date().toLocaleString() };
       all.unshift(item);
-      localStorage.setItem(key, JSON.stringify(all));
+      try { localStorage.setItem(key, JSON.stringify(all.slice(0, 80))); } catch (_) {}
       rtdbPut(`messages/${sanitizePhoneKey(s.user.phone)}/${item.id}`, item);
       msgInput.value = "";
       renderMessageHistory();
@@ -2240,7 +2269,7 @@
       const idx = users.findIndex(u => u.phone === s.user.phone);
       s.user.password = newPassInput.value;
       if (idx !== -1) { users[idx].password = newPassInput.value; saveUsers(users); }
-      localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (_) {}
       rtdbPatch(`users/${sanitizePhoneKey(s.user.phone)}`, { password: newPassInput.value, updatedAt: Date.now() });
       e.target.reset();
       closeModal("passModal");
@@ -2250,13 +2279,13 @@
     function renderPackageGrids() {
       const m = getCmsMedia();
       document.getElementById("homeGrid").innerHTML = PACKAGES.map(p => `
-        <button class="pkg-card" onclick="switchTab('nearby')">
-          ${m["pkg_"+p.id] ? `<img src="${m["pkg_"+p.id]}" class="pkg-icon-img" />` : "🚚"}
-          <span class="pkg-card-label">${p.line1}<br/>${p.line2}</span>
+        <button type="button" class="pkg-card" onclick="switchTab('nearby')">
+          ${isSafeUrl(m["pkg_"+p.id]) ? `<img src="${escapeHtml(m["pkg_"+p.id])}" class="pkg-icon-img" alt="${escapeHtml(p.title)}" />` : "🚚"}
+          <span class="pkg-card-label">${escapeHtml(p.line1)}<br/>${escapeHtml(p.line2)}</span>
         </button>
       `).join("");
       document.getElementById("allPkgList").innerHTML = PACKAGES.map(p => `
-        <div class="pkg-row-card"><div><strong>${p.title}</strong><div style="font-size:12px;color:#64748b;">৳ ${p.base}</div></div><button class="btn-navy-pill" onclick="switchTab('nearby')">Book</button></div>
+        <div class="pkg-row-card"><div><strong>${escapeHtml(p.title)}</strong><div style="font-size:12px;color:#64748b;">৳ ${p.base}</div></div><button type="button" class="btn-navy-pill" onclick="switchTab('nearby')">Book</button></div>
       `).join("");
     }
 
@@ -2271,12 +2300,12 @@
     }
 
     function openCustom() { customModal.classList.add("open"); }
-    function openCalc() { calcSel.innerHTML = PACKAGES.map(p => `<option value="${p.id}">${p.title}</option>`).join(""); calcFare(); calcModal.classList.add("open"); }
+    function openCalc() { calcSel.innerHTML = PACKAGES.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)}</option>`).join(""); calcFare(); calcModal.classList.add("open"); }
     function calcFare() { const p = PACKAGES.find(x => x.id === calcSel.value) || PACKAGES[0]; calcOut.textContent = "৳ " + (p.base + Math.max(1, Number(calcKm.value||1))*p.perKm).toLocaleString(); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function bgClose(e, id) { if (e.target.id === id) closeModal(id); }
 
-    function openCommunitySite() { window.open("https://bdahmoving.com", "_blank"); }
+    function openCommunitySite() { window.open("https://bdahmoving.com", "_blank", "noopener,noreferrer"); }
 
     function applyCompanyNotices() {
       const m = getCmsMedia();
@@ -2287,9 +2316,9 @@
       if (el2) el2.textContent = notice;
     }
 
-    function openWA() { window.open(`https://wa.me/${WA_NUMBER}`, "_blank"); }
+    function openWA() { window.open(`https://wa.me/${WA_NUMBER}`, "_blank", "noopener,noreferrer"); }
     function openNotif() { toast("A H Moving"); }
-    function toast(m) { const el = document.getElementById("toast"); if (!el) return; el.textContent = m; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2600); }
+    function toast(m) { const el = document.getElementById("toast"); if (!el) return; el.textContent = m; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
 
     let osmMap = null, activeTrackerOrderId = null, lastExternalMapsUrl = "";
     function openPartnerLiveMapModal() { const o = getOrders()[0]; if (o) openLiveTracker(o.id, "partner"); else toast("No active order"); }
@@ -2315,17 +2344,17 @@
       }
     }
     function refreshLiveTrackerNow() { if (activeTrackerOrderId) openLiveTracker(activeTrackerOrderId); }
-    function openExternalGoogleMaps() { if (lastExternalMapsUrl) window.open(lastExternalMapsUrl, "_blank"); }
+    function openExternalGoogleMaps() { if (lastExternalMapsUrl) window.open(lastExternalMapsUrl, "_blank", "noopener,noreferrer"); }
     function closeLiveTracker() { activeTrackerOrderId = null; closeModal("liveTrackerModal"); }
 
     initAuthDoubleTicks();
     ensureSeedPartners();
     renderPackageGrids();
-    applyCmsMediaToUI();
+    applyCmsMediaToUI(false);
     setLanguage(currentLang);
     checkSession();
     pullFirebaseState();
-    setInterval(pullFirebaseState, 5000);
+    setInterval(pullFirebaseState, 20000);
     setInterval(updateLiveClock, 30000);
   </script>
 </body>
