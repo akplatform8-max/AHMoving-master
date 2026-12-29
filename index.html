@@ -128,7 +128,8 @@
     .auth-note { text-align: center; font-size: 11.5px; color: #334155; font-weight: 700; margin: 10px 0 0; }
 
     .auth-floating-nav { position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); width: calc(100% - 16px); max-width: 464px; background: linear-gradient(180deg, #0a2a61 0%, #02122d 100%); border: 2.5px solid #ffcf12; border-radius: 40px 40px 26px 26px; padding: 10px 8px 8px; display: grid; grid-template-columns: repeat(4, 1fr); z-index: 40; box-shadow: 0 10px 24px rgba(2, 20, 51, 0.5); }
-    .auth-nav-item { background: none; border: none; border-right: 1px solid rgba(255, 255, 255, 0.3); color: #f8fafc; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer; }
+    .auth-floating-nav.five-col { grid-template-columns: repeat(5, 1fr); }
+    .auth-nav-item { background: none; border: none; border-right: 1px solid rgba(255, 255, 255, 0.3); color: #f8fafc; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; font-family: inherit; cursor: pointer; padding: 2px 1px; }
     .auth-nav-item:last-child { border-right: none; }
     .auth-nav-item.active { color: #ffcf12; }
 
@@ -234,10 +235,11 @@
     .profile-action-btn { width: 100%; text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 13px; padding: 12px 14px; font-size: 14.5px; font-weight: 800; color: var(--navy); cursor: pointer; font-family: inherit; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
 
     .bottom-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; border-top: 1px solid #e6e8ec; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 5px 4px 7px; z-index: 50; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.07); }
-    .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #6b7280; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #6b7280; font-size: 10.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
     .nav-item.active { color: var(--orange); }
-    .nav-center-slot { display: flex; justify-content: center; }
-    .nav-fab { width: 64px; height: 64px; border-radius: 50%; background: var(--orange); border: 4px solid #fff; box-shadow: 0 6px 18px rgba(255, 87, 25, 0.42); display: grid; place-items: center; cursor: pointer; transform: translateY(-20px); }
+    .nav-center-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .nav-fab { width: 58px; height: 58px; border-radius: 50%; background: var(--orange); border: 4px solid #fff; box-shadow: 0 6px 18px rgba(255, 87, 25, 0.42); display: grid; place-items: center; cursor: pointer; transform: translateY(-22px); }
+    .nav-fab-label { margin-top: -19px; font-size: 10.5px; font-weight: 800; color: var(--navy); line-height: 1.1; }
 
     .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 80; display: none; align-items: flex-end; justify-content: center; }
     .modal-bg.open { display: flex; }
@@ -250,6 +252,14 @@
     .fi, .fs, .ft { width: 100%; border: 1px solid #cbd5e1; border-radius: 11px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
     .btn-orange-full { width: 100%; background: var(--orange); color: #fff; border: none; border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
     .btn-logout { width: 100%; background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 12px; padding: 12px; font-size: 14.5px; font-weight: 700; cursor: pointer; margin-top: 8px; font-family: inherit; }
+
+    .rules-hero-card { background: linear-gradient(135deg, #021433 0%, #0d3270 100%); border: 2px solid var(--gold); border-radius: 18px; padding: 15px; color: #ffffff; margin-bottom: 12px; }
+    .rules-badge { display: inline-block; background: var(--gold); color: #021433; font-size: 11.5px; font-weight: 900; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
+    .rules-section { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 15px; padding: 13px 14px; margin-bottom: 10px; }
+    .rules-section-title { margin: 0 0 8px; font-size: 14.5px; font-weight: 900; color: var(--navy); }
+    .rules-list { margin: 0; padding-left: 18px; color: #1e293b; font-size: 13.5px; font-weight: 600; line-height: 1.55; }
+    .rules-list li { margin-bottom: 5px; }
+    .rules-footer-card { background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 15px; padding: 13px 14px; text-align: center; color: #78350f; font-weight: 800; font-size: 13px; line-height: 1.5; }
 
     .toast { position: fixed; top: 66px; left: 50%; transform: translateX(-50%) translateY(-10px); background: var(--navy-deep); color: #ffcf12; border: 1.5px solid #ffcf12; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 120; opacity: 0; pointer-events: none; transition: all 0.25s ease; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -377,6 +387,15 @@
       background: linear-gradient(90deg, #0c2347 0%, #ff5719 70%, #eab308 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
+
+    .fin-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn-refund-req { background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%); color: #be123c; border: 1.5px solid #fda4af; border-radius: 12px; padding: 10px 10px; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer; text-align: center; }
+    .btn-pay-now { background: linear-gradient(180deg, #0f3573 0%, #021433 100%); color: #ffcf12; border: 1.5px solid #ffcf12; border-radius: 12px; padding: 10px 10px; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer; text-align: center; }
+    .btn-money-req { background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%); color: #78350f; border: 1.5px solid #f59e0b; border-radius: 12px; padding: 10px 10px; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer; text-align: center; }
+    .company-pay-card { background: linear-gradient(135deg, #021433 0%, #0c2347 100%); border: 2px solid #ffcf12; border-radius: 16px; padding: 14px; color: #fff; margin-bottom: 12px; }
+    .pay-num-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,207,18,0.35); border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 13.5px; font-weight: 800; }
+    .pay-copy-btn { background: #ffcf12; color: #021433; border: none; border-radius: 8px; padding: 4px 10px; font-size: 11.5px; font-weight: 900; cursor: pointer; font-family: inherit; }
+
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -536,7 +555,7 @@
             <div id="liveClock" class="time-clock">12:00 PM</div>
             <div id="liveDate" class="time-date"></div>
           </div>
-          <div id="partnerTimeMediaSlot"><span class="sync-status-pill">● RTDB Synced</span></div>
+          <div id="partnerTimeMediaSlot"><span class="sync-status-pill">● Sub-Admin RTDB Synced</span></div>
         </div>
 
         <div class="avail-toggle-card">
@@ -631,10 +650,13 @@
           <button type="button" class="profile-action-btn" onclick="openPasswordModal()">
             <span>🔑 <span data-i18n="change_password">পাসওয়ার্ড পরিবর্তন করুন</span></span><span>→</span>
           </button>
+          <button type="button" class="profile-action-btn" onclick="openPartnerReceivePayModal()">
+            <span>💳 পেমেন্ট গ্রহণ (বিকাশ, নগদ, রকেট, উপায়)</span><span>→</span>
+          </button>
         </div>
 
         <div class="company-notice-card">
-          <span class="company-notice-badge">📌 কোম্পানির জরুরি বার্তা</span>
+          <span class="company-notice-badge">📌 কোম্পানির জরুরি বার্তা (সাব অ্যাডমিন লাইভ)</span>
           <div id="partnerCompanyNoticeText" style="font-size:13.5px;font-weight:700;line-height:1.5;">নিরাপদ ও সাশ্রয়ী শিফটিং সেবায় A H Moving সর্বদা আপনার পাশে। যেকোনো জরুরি প্রয়োজনে আমাদের সাপোর্টে যোগাযোগ করুন।</div>
         </div>
 
@@ -652,9 +674,10 @@
         <button type="button" class="btn-logout" onclick="logoutUser()" data-i18n="logout">লগ আউট করুন</button>
       </div>
 
-      <nav class="auth-floating-nav">
+      <nav class="auth-floating-nav five-col">
         <button type="button" id="pnav-home" class="auth-nav-item active" onclick="switchPartnerTab('home')"><span>🏠</span><span data-i18n="nav_home">হোম</span></button>
-        <button type="button" id="pnav-jobs" class="auth-nav-item" onclick="switchPartnerTab('jobs')"><span>☰</span><span data-i18n="p_orders">আমার অর্ডার</span></button>
+        <button type="button" id="pnav-jobs" class="auth-nav-item" onclick="switchPartnerTab('jobs')"><span>☰</span><span data-i18n="p_orders">অর্ডার</span></button>
+        <button type="button" id="pnav-rules" class="auth-nav-item" onclick="openRoleRulesModal('workers')"><span>📜</span><span data-i18n="rules_btn">নিয়ম</span></button>
         <button type="button" id="pnav-history" class="auth-nav-item" onclick="switchPartnerTab('jobs')"><span>🕘</span><span data-i18n="history">ইতিহাস</span></button>
         <button type="button" id="pnav-settings" class="auth-nav-item" onclick="switchPartnerTab('settings')"><span>⚙</span><span data-i18n="settings">সেটিংস</span></button>
       </nav>
@@ -816,7 +839,7 @@
         </div>
 
         <div class="company-notice-card">
-          <span class="company-notice-badge">📌 কোম্পানির জরুরি বার্তা</span>
+          <span class="company-notice-badge">📌 কোম্পানির জরুরি বার্তা (সাব অ্যাডমিন লাইভ)</span>
           <div id="companyNoticeText" style="font-size:13.5px;font-weight:700;line-height:1.5;">নিরাপদ ও সাশ্রয়ী শিফটিং সেবায় A H Moving সর্বদা আপনার পাশে। যেকোনো জরুরি প্রয়োজনে আমাদের সাপোর্টে যোগাযোগ করুন।</div>
         </div>
 
@@ -837,10 +860,25 @@
       <nav class="bottom-bar">
         <button type="button" id="nav-home" class="nav-item active" onclick="switchTab('home')"><span id="navHomeIcon">🏠</span><span data-i18n="nav_home">Home</span></button>
         <button type="button" id="nav-nearby" class="nav-item" onclick="switchTab('nearby')"><span id="navNearbyIcon">📍</span><span data-i18n="nav_nearby">পার্টনার</span></button>
-        <div class="nav-center-slot"><button type="button" class="nav-fab" onclick="switchTab('nearby')"><span id="fabIconSlot">🚚</span></button></div>
+        <div class="nav-center-slot">
+          <button type="button" class="nav-fab" onclick="openRoleRulesModal('basic')" aria-label="নিয়ম"><span>🚚</span></button>
+          <span class="nav-fab-label" data-i18n="rules_btn">নিয়ম</span>
+        </div>
         <button type="button" id="nav-orders" class="nav-item" onclick="switchTab('orders')"><span id="navOrdersIcon">📋</span><span data-i18n="my_orders">অর্ডার</span></button>
         <button type="button" id="nav-profile" class="nav-item" onclick="switchTab('profile')"><span id="navProfileIcon">👤</span><span data-i18n="profile">প্রোফাইল</span></button>
       </nav>
+    </div>
+  </div>
+
+  <!-- ROLE-LOCKED RULES & GUIDELINES MODAL -->
+  <div id="roleRulesModal" class="modal-bg" onclick="bgClose(event,'roleRulesModal')">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 id="roleRulesTitle" class="modal-h">📜 নিয়ম ও গাইডলাইনস</h3>
+        <button type="button" class="modal-x" onclick="closeModal('roleRulesModal')">×</button>
+      </div>
+      <div id="roleRulesBody"></div>
+      <button type="button" class="auth-submit-btn" style="margin-top:12px;" onclick="closeModal('roleRulesModal')">বুঝেছি ✓</button>
     </div>
   </div>
 
@@ -1014,6 +1052,107 @@
     </div>
   </div>
 
+
+  <!-- BASIC USER: REFUND MONEY REQUEST MODAL -->
+  <div id="refundModal" class="modal-bg" onclick="bgClose(event,'refundModal')">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 class="modal-h">↩️ রিফান্ড মানি রিকোয়েস্ট (সাব অ্যাডমিন)</h3>
+        <button type="button" class="modal-x" onclick="closeModal('refundModal')">×</button>
+      </div>
+      <form onsubmit="submitRefundRequest(event)">
+        <div class="fg">
+          <label class="fl">অর্ডার আইডি (ঐচ্ছিক)</label>
+          <input id="refOrderId" class="fi" type="text" readonly />
+        </div>
+        <div class="fg">
+          <label class="fl">কত টাকা পেমেন্ট করেছিলেন?</label>
+          <input id="refAmount" class="fi" type="number" min="1" placeholder="যেমন: 2500" required />
+        </div>
+        <div class="fg">
+          <label class="fl">কী কারণে অর্ডার ক্যানসেল করেছেন?</label>
+          <textarea id="refReason" class="ft" rows="3" placeholder="ক্যানসেল করার কারণ লিখুন..." required></textarea>
+        </div>
+        <div class="fg">
+          <label class="fl">পেমেন্ট মাধ্যম</label>
+          <select id="refMethod" class="fs">
+            <option value="bKash">বিকাশ (bKash)</option>
+            <option value="Nagad">নগদ (Nagad)</option>
+            <option value="Rocket">রকেট (Rocket)</option>
+            <option value="Upay">উপায় (Upay)</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="fl">আপনার বিকাশ / নগদ নম্বর</label>
+          <input id="refAccountNumber" class="fi" type="tel" placeholder="01XXXXXXXXX" required />
+        </div>
+        <button type="submit" class="btn-orange-full">সাব অ্যাডমিনে মানি রিকোয়েস্ট পাঠান →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BASIC USER: COMPANY PAYMENT MODAL -->
+  <div id="companyPaymentModal" class="modal-bg" onclick="bgClose(event,'companyPaymentModal')">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 class="modal-h">💳 সাব অ্যাডমিনের পেমেন্ট নম্বর</h3>
+        <button type="button" class="modal-x" onclick="closeModal('companyPaymentModal')">×</button>
+      </div>
+      <div class="company-pay-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="font-size:13px;color:#ffcf12;font-weight:800;">সাব অ্যাডমিনের নির্ধারিত পেমেন্ট মাধ্যমসমূহ</div>
+          <span id="subAdminPaySyncBadge" class="sync-status-pill">● Live</span>
+        </div>
+        <div id="subAdminPayNumbersList">
+          <div class="pay-num-row"><span>বিকাশ (bKash): 01700-000111</span><button type="button" class="pay-copy-btn" onclick="copyPayNum('01700000111')">কপি</button></div>
+          <div class="pay-num-row"><span>নগদ (Nagad): 01700-000222</span><button type="button" class="pay-copy-btn" onclick="copyPayNum('01700000222')">কপি</button></div>
+          <div class="pay-num-row"><span>রকেট (Rocket): 01700-000333</span><button type="button" class="pay-copy-btn" onclick="copyPayNum('01700000333')">কপি</button></div>
+          <div class="pay-num-row"><span>উপায় (Upay): 01700-000444</span><button type="button" class="pay-copy-btn" onclick="copyPayNum('01700000444')">কপি</button></div>
+        </div>
+      </div>
+      <form onsubmit="submitBasicPaymentProof(event)">
+        <div class="fg"><label class="fl">অর্ডার আইডি</label><input id="payOrderId" class="fi" type="text" readonly /></div>
+        <div class="fg"><label class="fl">পেমেন্টের পরিমাণ (৳)</label><input id="payAmount" class="fi" type="number" min="1" required /></div>
+        <div class="fg"><label class="fl">Transaction ID / প্রেরকের নম্বর</label><input id="payTrx" class="fi" type="text" placeholder="TRX / 01XXXXXXXXX" required /></div>
+        <button type="submit" class="auth-submit-btn">পেমেন্ট কনফার্মেশন সাব অ্যাডমিনে পাঠান ✓</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PARTNER: PAYMENT RECEIVE NUMBERS MODAL (bKash, Nagad, Rocket, Upay) -->
+  <div id="partnerReceivePayModal" class="modal-bg" onclick="bgClose(event,'partnerReceivePayModal')">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 class="modal-h">💳 পেমেন্ট গ্রহণ (নম্বর সেভ)</h3>
+        <button type="button" class="modal-x" onclick="closeModal('partnerReceivePayModal')">×</button>
+      </div>
+      <form onsubmit="savePartnerPaymentNumbers(event)">
+        <div class="fg"><label class="fl">বিকাশ (bKash) নম্বর</label><input id="pPayBkash" class="fi" type="tel" placeholder="01XXXXXXXXX" /></div>
+        <div class="fg"><label class="fl">নগদ (Nagad) নম্বর</label><input id="pPayNagad" class="fi" type="tel" placeholder="01XXXXXXXXX" /></div>
+        <div class="fg"><label class="fl">রকেট (Rocket) নম্বর</label><input id="pPayRocket" class="fi" type="tel" placeholder="01XXXXXXXXX" /></div>
+        <div class="fg"><label class="fl">উপায় (Upay) নম্বর</label><input id="pPayUpay" class="fi" type="tel" placeholder="01XXXXXXXXX" /></div>
+        <button type="submit" class="auth-submit-btn">নম্বরগুলো সেভ করুন ✓</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PARTNER: ORDER MONEY REQUEST MODAL -->
+  <div id="partnerMoneyReqModal" class="modal-bg" onclick="bgClose(event,'partnerMoneyReqModal')">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 class="modal-h">💰 মানি রিকোয়েস্ট পাঠান (সাব অ্যাডমিন)</h3>
+        <button type="button" class="modal-x" onclick="closeModal('partnerMoneyReqModal')">×</button>
+      </div>
+      <form onsubmit="submitPartnerMoneyRequest(event)">
+        <div class="fg"><label class="fl">অর্ডার আইডি</label><input id="pmrOrderId" class="fi" type="text" readonly /></div>
+        <div class="fg"><label class="fl">কত টাকা ভাড়ায় কাজটি করেছেন? (৳)</label><input id="pmrFare" class="fi" type="number" min="1" placeholder="যেমন: 4500" required /></div>
+        <div class="fg"><label class="fl">গ্রহণের মাধ্যম</label><select id="pmrMethod" class="fs"><option value="bKash">বিকাশ</option><option value="Nagad">নগদ</option><option value="Rocket">রকেট</option><option value="Upay">উপায়</option></select></div>
+        <div class="fg"><label class="fl">নোট / মন্তব্য (ঐচ্ছিক)</label><textarea id="pmrNote" class="ft" rows="2" placeholder="অর্ডার সম্পন্ন সংক্রান্ত তথ্য..."></textarea></div>
+        <button type="submit" class="btn-orange-full">সাব অ্যাডমিনে মানি রিকোয়েস্ট পাঠান →</button>
+      </form>
+    </div>
+  </div>
+
   <script>
     const FIREBASE_DB_URL = "https://ahmoving-39703-default-rtdb.firebaseio.com";
     const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
@@ -1022,12 +1161,105 @@
     const ORDERS_KEY = "ah_moving_orders_v4";
     const CMS_KEY = "ah_moving_cms_media_v6";
     const LANG_KEY = "ah_moving_lang_v1";
+    const SUBADMIN_PAY_KEY = "ah_moving_subadmin_pay_numbers_v1";
     const WA_NUMBER = "8801700000000";
     const PRESET_AVATARS = ["👤", "🚚", "👷", "🧑‍💼", "🧔", "👩", "🦸", "📦", "🛡️", "⭐"];
     const MAX_STORED_ORDERS = 120;
     const MAX_STORED_USERS = 200;
 
-    // Crash-safe global guards
+    const ROLE_RULES = {
+      basic: {
+        badge: "BASIC USER • RULES & GUIDELINES",
+        heading: "Welcome to AH Moving",
+        intro: "বাসা-বাড়ি স্থানান্তরের খরচ ও ঝামেলা কমাতে AH Moving-এর নিরাপদ এবং বিশ্বস্ত সার্ভিস ব্যবহার করুন। আপনার গন্তব্যে পৌঁছান নিশ্চিন্তে, আর আপনার মূল্যবান আসবাবপত্র থাকুক নিরাপদে।",
+        sections: [
+          {
+            title: "01. Payment Policy – পেমেন্ট সংক্রান্ত নিয়ম",
+            items: [
+              "সকল প্রকার পেমেন্ট অবশ্যই AH Moving অ্যাপের মাধ্যমে অ্যাডমিনের কাছে সম্পন্ন করবেন।",
+              "সরাসরি হাতে কাউকে পেমেন্ট করবেন না।",
+              "কোনো অবস্থাতেই ড্রাইভারকে সরাসরি টাকা প্রদান করবেন না।",
+              "পেমেন্টের প্রমাণ ও লেনদেনের তথ্য সংরক্ষণ করুন।"
+            ]
+          },
+          {
+            title: "02. Order Cancellation & Money Refund – অর্ডার বাতিল ও টাকা ফেরত",
+            items: [
+              "কোনো কারণে অর্ডার বাতিল করতে হলে অ্যাপের Return Order বাটনে চাপ দিন।",
+              "এরপর Request Money Refund অপশনের মাধ্যমে টাকা ফেরতের আবেদন করুন।",
+              "আপনার আবেদন যাচাই করে নিয়ম অনুযায়ী পেমেন্ট ফেরত দেওয়া হবে।",
+              "টাকা ফেরতের জন্য ড্রাইভারের সঙ্গে সরাসরি লেনদেন করবেন না।"
+            ]
+          },
+          {
+            title: "03. Driver Rating & Review – ড্রাইভারের মূল্যায়ন",
+            items: [
+              "সার্ভিস সম্পন্ন হওয়ার পর ড্রাইভারের আচরণ, দায়িত্বশীলতা ও কাজের মান বিবেচনা করে রেটিং দিন।",
+              "আপনার অভিজ্ঞতা অনুযায়ী সঠিক রিভিউ প্রদান করুন।",
+              "কোনো সমস্যা বা অসদাচরণ দেখা দিলে অ্যাডমিনকে জানান।"
+            ]
+          }
+        ],
+        footer: "YOUR SAFETY IS OUR PRIORITY<br/>Thank you for choosing AH Moving. Move safely, travel confidently!"
+      },
+      workers: {
+        badge: "SERVICE PARTNER • RULES & GUIDELINES",
+        heading: "Welcome to AH Moving",
+        intro: "আপনি AH Moving পরিবারের একজন সম্মানিত সার্ভিস পার্টনার। আপনার দায়িত্বশীলতা, সততা ও পেশাদারিত্বের মাধ্যমে কাস্টমারদের নিরাপদ এবং উন্নতমানের পরিবহন সেবা প্রদান করুন। কাস্টমারের বিশ্বাস অর্জন করুন এবং AH Moving-এর সুনাম বজায় রাখুন।",
+        sections: [
+          {
+            title: "01. Order Management – অর্ডার পরিচালনা",
+            items: [
+              "নিয়মিত আপনার অ্যাপের Order List চেক করুন।",
+              "নতুন অর্ডার পাওয়ার পর দ্রুত অর্ডারটি যাচাই করে কনফার্ম করুন।",
+              "অর্ডার কনফার্ম করার পর নির্ধারিত সময়ে কাস্টমারের কাছে পৌঁছান।",
+              "দায়িত্বের সঙ্গে কাস্টমারের স্থানান্তরের কাজ সম্পন্ন করুন।",
+              "অযথা কোনো অর্ডার গ্রহণ করে ফেলে রাখবেন না।"
+            ]
+          },
+          {
+            title: "02. Safe Driving & Customer Belongings – নিরাপদ ড্রাইভিং ও মালামালের সুরক্ষা",
+            items: [
+              "সবসময় ট্রাফিক আইন মেনে নিরাপদে গাড়ি চালান।",
+              "নিজের নিরাপত্তা, কাস্টমারের নিরাপত্তা এবং অন্যদের নিরাপত্তা নিশ্চিত করুন।",
+              "কাস্টমারের আসবাবপত্র ও মূল্যবান জিনিসপত্র অত্যন্ত যত্নসহকারে পরিবহন করুন।",
+              "কোনো মালামাল যেন হারিয়ে না যায়, ভেঙে না যায় বা ক্ষতিগ্রস্ত না হয়, সেদিকে বিশেষ খেয়াল রাখুন।",
+              "কাস্টমারের কোনো জিনিস নিজের অনুমতি ছাড়া ব্যবহার বা সরিয়ে রাখবেন না।"
+            ]
+          },
+          {
+            title: "03. Order Completion & Rating – অর্ডার সম্পন্ন ও রেটিং",
+            items: [
+              "কাস্টমারের কাজ সম্পূর্ণ হওয়ার পর অ্যাপে অর্ডারটি দ্রুত Complete / Confirm করুন।",
+              "কাস্টমারের কাছ থেকে সার্ভিসের রেটিং ও রিভিউ গ্রহণ করুন।",
+              "অর্ডার সম্পন্ন হওয়ার তথ্য সঠিকভাবে অ্যাপে আপডেট করুন।"
+            ]
+          },
+          {
+            title: "04. Payment & Add Money Account – পেমেন্ট ও টাকা গ্রহণের নিয়ম",
+            items: [
+              "অর্ডার সম্পন্ন হওয়ার পর অ্যাপের Add Money অপশনে গিয়ে নিজের পেমেন্ট নম্বর যুক্ত করুন।",
+              "আপনার সচল বিকাশ, নগদ অথবা রকেট নম্বর অ্যাপে সংরক্ষণ করুন।",
+              "নম্বরটি অবশ্যই আপনার নিজের অথবা আপনার অনুমোদিত পেমেন্ট অ্যাকাউন্টের হতে হবে।",
+              "অর্ডার সম্পন্ন, কনফার্ম এবং প্রয়োজনীয় যাচাই শেষ হওয়ার পর কোম্পানির নিয়ম অনুযায়ী নির্ধারিত পেমেন্ট ওই সংরক্ষিত নম্বরে পাঠানো হবে।",
+              "পেমেন্টের জন্য সঠিক নম্বর ও অ্যাকাউন্টের তথ্য প্রদান করা আপনার দায়িত্ব।"
+            ]
+          },
+          {
+            title: "05. Strict Payment Policy – কঠোর পেমেন্ট নীতিমালা",
+            items: [
+              "কোনো অবস্থাতেই কাস্টমারের কাছ থেকে সরাসরি হাতে টাকা গ্রহণ করা যাবে না।",
+              "কাস্টমারের কাছ থেকে কোনো ধরনের অতিরিক্ত অগ্রিম টাকা দাবি বা গ্রহণ করা সম্পূর্ণ নিষিদ্ধ।",
+              "কোম্পানির নির্ধারিত পেমেন্ট পদ্ধতির বাইরে কোনো আর্থিক লেনদেন করা যাবে না।",
+              "কাস্টমারের সঙ্গে অতিরিক্ত টাকা, ব্যক্তিগত চুক্তি বা অনুমোদনহীন লেনদেন করা যাবে না।",
+              "কোম্পানির নিয়ম ভঙ্গ করলে কর্তৃপক্ষ প্রয়োজনীয় ব্যবস্থা গ্রহণ করতে পারবে।"
+            ]
+          }
+        ],
+        footer: "YOUR RESPONSIBILITY, OUR TRUST<br/>Drive Safely • Serve Honestly • Protect Every Belonging<br/>Thank you for being a valued Service Partner of AH Moving. Your responsibility builds our trust!"
+      }
+    };
+
     window.addEventListener("error", (ev) => {
       try { console.warn("AHM Guard caught error:", ev?.message || ev); } catch (_) {}
     });
@@ -1075,16 +1307,17 @@
         btn_start: "চলুন, শুরু করি →", btn_partner_reg: "Service Partner রেজিস্ট্রেশন →",
         session_note: "নিরাপত্তার স্বার্থে প্রতি ৩ দিন পর পর অটোমেটিক লগ আউট হবে।",
         login_title: "🔐 লগইন করুন", nav_home: "হোম", nav_nearby: "পার্টনার", support: "সাপোর্ট",
+        rules_btn: "নিয়ম",
         current_time: "বর্তমান সময়", vehicle_status: "আমার গাড়ির স্ট্যাটাস", free_text: "● ফ্রি আছি", busy_text: "● ব্যস্ত আছি",
         p_rate: "কিমি অনুযায়ী ভাড়া", p_ton: "গাড়ির আয়তন (TON)", p_chassis: "চ্যাসিস নাম্বার", p_gps: "লাইভ জিপিএস লোকেশন",
-        p_nid: "এনআইডি ভেরিফিকেশন", p_orders: "আমার অর্ডার", verify: "ভেরিফিকেশন →", view_orders: "অর্ডার দেখুন →",
+        p_nid: "এনআইডি ভেরিফিকেশন", p_orders: "অর্ডার", verify: "ভেরিফিকেশন →", view_orders: "অর্ডার দেখুন →",
         customer_orders: "কাস্টমার অর্ডার সমূহ", profile_settings: "প্রোফাইল ও সেটিংস",
         profile_photo: "প্রোফাইল ছবি", photo_or_preset: "নিজের ছবি দিন অথবা নিচের ইমোজি বেছে নিন",
         upload_photo: "📷 ছবি আপলোড", remove_photo: "ছবি মুছুন",
         admin_note: "কোম্পানির নোট", admin_msg: "অ্যাডমিন মেসেজ", subadmin_msg: "সাব অ্যাডমিন মেসেজ", urgent_msg: "কোম্পানির জরুরি বার্তা",
         change_password: "পাসওয়ার্ড পরিবর্তন করুন", old_pass: "বর্তমান পাসওয়ার্ড", new_pass: "নতুন পাসওয়ার্ড",
         show_password: "পাসওয়ার্ড দেখুন", pass_mismatch: "নতুন ও কনফার্ম পাসওয়ার্ড মিলছে না!", pass_wrong: "বর্তমান পাসওয়ার্ড সঠিক নয়!", pass_updated: "পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে ✓",
-        logout: "লগ আউট করুন", history: "ইতিহাস", settings: "সেটিংস", profile: "প্রোফাইল", my_orders: "আমার অর্ডার",
+        logout: "লগ আউট করুন", history: "ইতিহাস", settings: "সেটিংস", profile: "প্রোফাইল", my_orders: "অর্ডার",
         hero_title: "বাসা পরিবর্তন এখন হচ্ছে আরও সহজ!", hero_sub: "ট্রাক, লেবারসহ সম্পূর্ণ মুভিং সার্ভিস এখন আপনার পাশে",
         book_now: "বুক করুন এখনই →", nearby_banner_title: "📍 কাছাকাছি সার্ভিস পার্টনার তালিকা",
         nearby_banner_desc: "দূরত্ব, ঠিকানা ও প্রোফাইল আইডি অনুযায়ী সিরিয়ালে দেখুন", see_list: "দেখুন →",
@@ -1110,16 +1343,17 @@
         btn_start: "Let's Start →", btn_partner_reg: "Service Partner Registration →",
         session_note: "For security, you will be auto-logged out every 3 days.",
         login_title: "🔐 Login", nav_home: "Home", nav_nearby: "Partners", support: "Support",
+        rules_btn: "Rules",
         current_time: "Current Time", vehicle_status: "My Vehicle Status", free_text: "● FREE", busy_text: "● BUSY",
         p_rate: "Rate per KM", p_ton: "Capacity (TON)", p_chassis: "Chassis Number", p_gps: "Live GPS Location",
-        p_nid: "NID Verification", p_orders: "My Orders", verify: "Verify →", view_orders: "View Orders →",
+        p_nid: "NID Verification", p_orders: "Orders", verify: "Verify →", view_orders: "View Orders →",
         customer_orders: "Customer Orders", profile_settings: "Profile & Settings",
         profile_photo: "Profile Photo", photo_or_preset: "Upload your photo or choose an emoji below",
         upload_photo: "📷 Upload Photo", remove_photo: "Remove Photo",
         admin_note: "Admin Note", admin_msg: "Admin Message", subadmin_msg: "Sub-Admin Message", urgent_msg: "Urgent Message",
         change_password: "Change Password", old_pass: "Current Password", new_pass: "New Password",
         show_password: "Show Password", pass_mismatch: "Passwords do not match!", pass_wrong: "Wrong current password!", pass_updated: "Password updated ✓",
-        logout: "Logout", history: "History", settings: "Settings", profile: "Profile", my_orders: "My Orders",
+        logout: "Logout", history: "History", settings: "Settings", profile: "Profile", my_orders: "Orders",
         hero_title: "Home Moving Just Got Easier!", hero_sub: "Complete moving service with trucks & labor",
         book_now: "Book Now →", nearby_banner_title: "📍 Nearby Service Partners",
         nearby_banner_desc: "Sorted by distance, address & profile ID", see_list: "View →",
@@ -1145,6 +1379,7 @@
         btn_start: "هيا نبدأ ←", btn_partner_reg: "تسجيل شريك الخدمة ←",
         session_note: "للأمان، سيتم تسجيل الخروج تلقائيًا كل 3 أيام.",
         login_title: "🔐 تسجيل الدخول", nav_home: "الرئيسية", nav_nearby: "الشركاء", support: "الدعم",
+        rules_btn: "القواعد",
         current_time: "الوقت الحالي", vehicle_status: "حالة مركبتي", free_text: "● متاح", busy_text: "● مشغول",
         p_rate: "الأجرة لكل كم", p_ton: "السعة (طن)", p_chassis: "رقم الشاسيه", p_gps: "موقع GPS المباشر",
         p_nid: "التحقق من الهوية", p_orders: "طلباتي", verify: "تحقق ←", view_orders: "عرض الطلبات ←",
@@ -1183,6 +1418,44 @@
     let gpsWatchId = null;
     let isPullingFirebase = false;
     let lastCmsSignature = "";
+
+    const DEFAULT_SUBADMIN_PAY_NUMBERS = {
+      bKash: "01700-000111",
+      Nagad: "01700-000222",
+      Rocket: "01700-000333",
+      Upay: "01700-000444"
+    };
+    let activeSubAdminPayNumbers = safeJsonParse(localStorage.getItem(SUBADMIN_PAY_KEY), DEFAULT_SUBADMIN_PAY_NUMBERS);
+
+    function openRoleRulesModal(requestedRole) {
+      const sessionRole = getSession()?.user?.type;
+      const role = sessionRole === "workers" ? "workers" : (sessionRole === "basic" ? "basic" : (requestedRole === "workers" ? "workers" : "basic"));
+      const data = ROLE_RULES[role] || ROLE_RULES.basic;
+
+      document.getElementById("roleRulesTitle").textContent =
+        role === "workers" ? "📜 সার্ভিস পার্টনার নিয়ম ও গাইডলাইনস" : "📜 Basic User নিয়ম ও গাইডলাইনস";
+
+      const sectionsHtml = data.sections.map(sec => `
+        <div class="rules-section">
+          <h4 class="rules-section-title">${escapeHtml(sec.title)}</h4>
+          <ul class="rules-list">
+            ${sec.items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+
+      document.getElementById("roleRulesBody").innerHTML = `
+        <div class="rules-hero-card">
+          <span class="rules-badge">${escapeHtml(data.badge)}</span>
+          <div style="font-size:17px;font-weight:900;color:#ffcf12;margin-bottom:4px;">${escapeHtml(data.heading)}</div>
+          <div style="font-size:13px;line-height:1.55;color:#f8fafc;font-weight:600;">${escapeHtml(data.intro)}</div>
+        </div>
+        <div style="font-size:12px;font-weight:900;color:var(--orange);letter-spacing:0.5px;margin:0 0 8px;">SPECIAL ANNOUNCEMENT</div>
+        ${sectionsHtml}
+        <div class="rules-footer-card">${data.footer}</div>
+      `;
+      document.getElementById("roleRulesModal").classList.add("open");
+    }
 
     function markBtnRed(ev) {
       const target = ev?.target;
@@ -1306,6 +1579,41 @@
     const rtdbPatch = (path, data) => rtdbFetch(path, "PATCH", data);
     const rtdbGet = (path) => rtdbFetch(path, "GET", null);
 
+    function extractPaymentNumbers(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const src = raw.numbers || raw.paymentNumbers || raw;
+      const pick = (keys, fallback) => {
+        for (const k of keys) {
+          if (src[k] && String(src[k]).trim()) return String(src[k]).trim();
+        }
+        return fallback;
+      };
+      return {
+        bKash: pick(["bKash", "bkash", "BKASH"], DEFAULT_SUBADMIN_PAY_NUMBERS.bKash),
+        Nagad: pick(["Nagad", "nagad", "NAGAD"], DEFAULT_SUBADMIN_PAY_NUMBERS.Nagad),
+        Rocket: pick(["Rocket", "rocket", "ROCKET"], DEFAULT_SUBADMIN_PAY_NUMBERS.Rocket),
+        Upay: pick(["Upay", "upay", "UPAY"], DEFAULT_SUBADMIN_PAY_NUMBERS.Upay)
+      };
+    }
+
+    function renderSubAdminPayNumbersUI(nums) {
+      const merged = { ...DEFAULT_SUBADMIN_PAY_NUMBERS, ...(nums || {}) };
+      activeSubAdminPayNumbers = merged;
+      try { localStorage.setItem(SUBADMIN_PAY_KEY, JSON.stringify(merged)); } catch (_) {}
+      const container = document.getElementById("subAdminPayNumbersList");
+      if (!container) return;
+      const rows = [
+        { label: "বিকাশ (bKash)", num: merged.bKash },
+        { label: "নগদ (Nagad)", num: merged.Nagad },
+        { label: "রকেট (Rocket)", num: merged.Rocket },
+        { label: "উপায় (Upay)", num: merged.Upay }
+      ];
+      container.innerHTML = rows.map(r => {
+        const clean = String(r.num || "").replace(/[^0-9+]/g, "");
+        return `<div class="pay-num-row"><span>${escapeHtml(r.label)}: ${escapeHtml(r.num)}</span><button type="button" class="pay-copy-btn" onclick="copyPayNum('${escapeHtml(clean)}')">কপি</button></div>`;
+      }).join("");
+    }
+
     function syncUserRegistrationToFirebase(user) {
       if (!user?.phone) return;
       const key = sanitizePhoneKey(user.phone);
@@ -1318,15 +1626,28 @@
       if (!order?.id) return;
       const safeOrder = { ...order, photos: Array.isArray(order.photos) ? order.photos.slice(0, 3) : [], updatedAt: Date.now() };
       rtdbPut(`orders/${order.id}`, safeOrder);
+      rtdbPut(`subadmin_orders/${order.id}`, safeOrder);
     }
 
     async function pullFirebaseState() {
       if (isPullingFirebase) return;
       isPullingFirebase = true;
       try {
-        const [regData, usersData, ordersData, cmsData, webBanners] = await Promise.all([
-          rtdbGet("registrations"), rtdbGet("users"), rtdbGet("orders"), rtdbGet("cms_media"), rtdbGet("website_banners")
+        const [
+          regData, usersData, ordersData, cmsData, webBanners,
+          subPay1, subPay2, subPay3, subUpdates
+        ] = await Promise.all([
+          rtdbGet("registrations"),
+          rtdbGet("users"),
+          rtdbGet("orders"),
+          rtdbGet("cms_media"),
+          rtdbGet("website_banners"),
+          rtdbGet("subadmin_payment_numbers"),
+          rtdbGet("payment_numbers"),
+          rtdbGet("admin_payment_numbers"),
+          rtdbGet("subadmin_updates")
         ]);
+
         const mergedMap = new Map();
         getUsers().forEach(u => { if (u?.phone) mergedMap.set(u.phone, u); });
         Object.values({ ...(usersData || {}), ...(regData || {}) }).forEach(ru => {
@@ -1341,16 +1662,38 @@
           Object.values(ordersData).forEach(ro => { if (ro?.id) orderMap.set(ro.id, { ...(orderMap.get(ro.id) || {}), ...ro }); });
           saveOrders(Array.from(orderMap.values()));
         }
+
+        const parsedPay = extractPaymentNumbers(subPay1) || extractPaymentNumbers(subPay2) || extractPaymentNumbers(subPay3) || extractPaymentNumbers(cmsData);
+        if (parsedPay) renderSubAdminPayNumbersUI(parsedPay);
+
         if (cmsData && typeof cmsData === "object") {
           const bannerList = Array.isArray(webBanners?.banners) ? webBanners.banners : (cmsData.topBanners || []);
           const mergedCms = { ...getCmsMedia(), ...cmsData, ...(bannerList.length ? { topBanners: bannerList } : {}) };
-          const sig = JSON.stringify({ siteName: mergedCms.siteName, bannersCount: (mergedCms.topBanners || []).length, updatedAt: mergedCms.updatedAt || "" });
+          if (subUpdates && typeof subUpdates === "object") {
+            if (subUpdates.companyNotice) mergedCms.companyNotice = subUpdates.companyNotice;
+            if (subUpdates.companyUrgentNote) mergedCms.companyUrgentNote = subUpdates.companyUrgentNote;
+            if (subUpdates.urgentNotice) mergedCms.urgentNotice = subUpdates.urgentNotice;
+            if (subUpdates.adminNote) mergedCms.adminNote = subUpdates.adminNote;
+          }
+          const sig = JSON.stringify({
+            siteName: mergedCms.siteName,
+            bannersCount: (mergedCms.topBanners || []).length,
+            updatedAt: mergedCms.updatedAt || "",
+            notice: mergedCms.companyNotice || "",
+            urgent: mergedCms.companyUrgentNote || "",
+            pay: JSON.stringify(activeSubAdminPayNumbers)
+          });
           try { localStorage.setItem(CMS_KEY, JSON.stringify(mergedCms)); } catch (_) {}
           if (sig !== lastCmsSignature) {
             lastCmsSignature = sig;
             applyCmsMediaToUI(false);
           }
+        } else if (subUpdates && typeof subUpdates === "object") {
+          const mergedCms = { ...getCmsMedia(), ...subUpdates };
+          try { localStorage.setItem(CMS_KEY, JSON.stringify(mergedCms)); } catch (_) {}
+          applyCompanyNotices();
         }
+
         const s = getSession();
         if (s?.user?.phone && mergedMap.has(s.user.phone)) {
           s.user = { ...s.user, ...mergedMap.get(s.user.phone) };
@@ -1542,6 +1885,9 @@
         });
       }
 
+      const parsedPay = extractPaymentNumbers(m);
+      if (parsedPay) renderSubAdminPayNumbersUI(parsedPay);
+
       setFullCoverSlot("cmsCoverCustom", "cmsScrimCustom", "bannerCustomCard", m.customCoverUrl || m.customBannerUrl || m.customOrderUrl || "");
       setFullCoverSlot("cmsCoverCalc", "cmsScrimCalc", "bannerCalcCard", m.calcCoverUrl || m.calcBannerUrl || m.calculatorUrl || "");
       setFullCoverSlot("cmsCoverWa", "cmsScrimWa", "bannerWaCard", m.waCoverUrl || m.waBannerUrl || m.whatsappUrl || "");
@@ -1567,6 +1913,10 @@
         try { localStorage.setItem(CMS_KEY, JSON.stringify(merged)); } catch (_) {}
         rtdbPut("cms_media", merged);
         applyCmsMediaToUI(false);
+      }
+      if (d.type === "AH_MOVING_SUBADMIN_PAY_SYNC" && d.payload) {
+        const parsed = extractPaymentNumbers(d.payload);
+        if (parsed) renderSubAdminPayNumbersUI(parsed);
       }
     });
 
@@ -1828,7 +2178,12 @@
           <div class="order-meta">${escapeHtml(o.name)} (${escapeHtml(o.phone || "")})</div>
           <div class="order-route">📍 ${escapeHtml(o.from)} → ${escapeHtml(o.to)}</div>
           ${(o.photos && o.photos.length) ? `<div class="order-photos-grid">${o.photos.filter(isSafeUrl).map(src => `<img src="${escapeHtml(src)}" class="order-photo-thumb" />`).join("")}</div>` : ""}
-          ${o.status === 'pending' ? `<button type="button" class="auth-submit-btn" style="margin-top:8px;" onclick="acceptJob('${escapeHtml(o.id)}')">Accept ✓</button>` : `<button type="button" class="live-loc-btn" onclick="openLiveTracker('${escapeHtml(o.id)}','partner')">🗺️ Live GPS</button>`}
+          ${o.status === 'pending'
+  ? `<button type="button" class="auth-submit-btn" style="margin-top:8px;" onclick="acceptJob('${escapeHtml(o.id)}')">Accept ✓</button>`
+  : `<div class="fin-action-row">
+       <button type="button" class="live-loc-btn" style="margin-top:0;" onclick="openLiveTracker('${escapeHtml(o.id)}','partner')">🗺️ Live GPS</button>
+       <button type="button" class="btn-money-req" onclick="openPartnerMoneyReqModal('${escapeHtml(o.id)}')">💰 মানি রিকোয়েস্ট</button>
+     </div>`}
         </div>
       `).join("");
     }
@@ -2124,6 +2479,10 @@
           <div class="order-route">📍 ${escapeHtml(o.from)} → ${escapeHtml(o.to)}</div>
           ${(o.photos && o.photos.length) ? `<div class="order-photos-grid">${o.photos.filter(isSafeUrl).map(src => `<img src="${escapeHtml(src)}" class="order-photo-thumb" />`).join("")}</div>` : ""}
           ${o.status === 'confirmed' ? `<div class="schedule-box">🚚 ${escapeHtml(o.targetPartnerName || o.scheduledTime)}</div><button type="button" class="live-loc-btn" onclick="openLiveTracker('${escapeHtml(o.id)}','basic')">📍 Live GPS</button>` : `<div class="pending-note">Pending confirmation</div>`}
+          <div class="fin-action-row">
+            <button type="button" class="btn-refund-req" onclick="openRefundModal('${escapeHtml(o.id)}')">↩️ রিফান্ড মানি</button>
+            <button type="button" class="btn-pay-now" onclick="openCompanyPaymentModal('${escapeHtml(o.id)}')">💳 পেমেন্ট</button>
+          </div>
         </div>
       `).join("");
     }
@@ -2157,17 +2516,19 @@
       const phoneKey = sanitizePhoneKey(s?.user?.phone || "guest");
       const box = document.getElementById("msgHistoryBox");
       if (!box) return;
-      const [broadcasts, directMsgs] = await Promise.all([
+      const [broadcasts, directMsgs, subMsgs] = await Promise.all([
         rtdbGet("company_messages/broadcast"),
-        rtdbGet(`company_messages/users/${phoneKey}`)
+        rtdbGet(`company_messages/users/${phoneKey}`),
+        rtdbGet("company_messages/subadmin")
       ]);
       const items = [];
-      if (broadcasts && typeof broadcasts === "object") Object.values(broadcasts).forEach(x => x && items.push(x));
-      if (directMsgs && typeof directMsgs === "object") Object.values(directMsgs).forEach(x => x && items.push(x));
+      if (broadcasts && typeof broadcasts === "object") Object.values(broadcasts).forEach(x => x && items.push({ ...x, _src: "কোম্পানি" }));
+      if (subMsgs && typeof subMsgs === "object") Object.values(subMsgs).forEach(x => x && items.push({ ...x, _src: "সাব অ্যাডমিন" }));
+      if (directMsgs && typeof directMsgs === "object") Object.values(directMsgs).forEach(x => x && items.push({ ...x, _src: "সরাসরি" }));
       items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       box.innerHTML = items.length
-        ? items.map(m => `<div style="padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:13.5px;"><div style="font-weight:700;color:#02183d;">${escapeHtml(m.text || m.message || "")}</div><small style="color:#64748b;">${escapeHtml(m.time || "")}</small></div>`).join("")
-        : `<div style="color:#64748b;font-size:13.5px;font-weight:700;">কোম্পানি থেকে এখনো কোনো নতুন মেসেজ আসেনি।</div>`;
+        ? items.map(m => `<div style="padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:13.5px;"><div style="font-size:11px;font-weight:800;color:#0f4c81;margin-bottom:2px;">[${escapeHtml(m._src || "আপডেট")}]</div><div style="font-weight:700;color:#02183d;">${escapeHtml(m.text || m.message || "")}</div><small style="color:#64748b;">${escapeHtml(m.time || "")}</small></div>`).join("")
+        : `<div style="color:#64748b;font-size:13.5px;font-weight:700;">কোম্পানি বা সাব অ্যাডমিন থেকে এখনো কোনো নতুন মেসেজ আসেনি।</div>`;
     }
 
     async function submitProblemToSubAdmin(e) {
@@ -2183,9 +2544,10 @@
         problem: detail, status: "new", createdAt: Date.now(), time: new Date().toLocaleString()
       };
       await rtdbPut(`sub_admin_problems/${ticketId}`, payload);
+      await rtdbPut(`subadmin_problems/${ticketId}`, payload);
       await rtdbPut(`support_tickets/${ticketId}`, payload);
       document.getElementById("problemDetailInput").value = "";
-      toast("আপনার প্রবলেম সাবমিট হয়েছে ✓");
+      toast("আপনার প্রবলেম সাব অ্যাডমিনে সাবমিট হয়েছে ✓");
       switchCompanyNoteMode("inbox");
     }
 
@@ -2238,6 +2600,9 @@
       all.unshift(item);
       try { localStorage.setItem(key, JSON.stringify(all.slice(0, 80))); } catch (_) {}
       rtdbPut(`messages/${sanitizePhoneKey(s.user.phone)}/${item.id}`, item);
+      if (activeMsgChannel === "subadmin_msg") {
+        rtdbPut(`subadmin_inbox/${item.id}`, item);
+      }
       msgInput.value = "";
       renderMessageHistory();
       toast("Sent!");
@@ -2309,7 +2674,7 @@
 
     function applyCompanyNotices() {
       const m = getCmsMedia();
-      const notice = m.companyNotice || m.urgentNotice || m.adminNote || "নিরাপদ ও সাশ্রয়ী শিফটিং সেবায় A H Moving সর্বদা আপনার পাশে। যেকোনো জরুরি প্রয়োজনে আমাদের সাপোর্টে যোগাযোগ করুন।";
+      const notice = m.companyUrgentNote || m.companyNotice || m.urgentNotice || m.adminNote || "নিরাপদ ও সাশ্রয়ী শিফটিং সেবায় A H Moving সর্বদা আপনার পাশে। যেকোনো জরুরি প্রয়োজনে আমাদের সাপোর্টে যোগাযোগ করুন।";
       const el1 = document.getElementById("companyNoticeText");
       const el2 = document.getElementById("partnerCompanyNoticeText");
       if (el1) el1.textContent = notice;
@@ -2347,6 +2712,7 @@
     function openExternalGoogleMaps() { if (lastExternalMapsUrl) window.open(lastExternalMapsUrl, "_blank", "noopener,noreferrer"); }
     function closeLiveTracker() { activeTrackerOrderId = null; closeModal("liveTrackerModal"); }
 
+    renderSubAdminPayNumbersUI(activeSubAdminPayNumbers);
     initAuthDoubleTicks();
     ensureSeedPartners();
     renderPackageGrids();
@@ -2354,8 +2720,155 @@
     setLanguage(currentLang);
     checkSession();
     pullFirebaseState();
-    setInterval(pullFirebaseState, 20000);
+    setInterval(pullFirebaseState, 15000);
     setInterval(updateLiveClock, 30000);
+
+    function copyPayNum(num) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).catch(() => {});
+      }
+      toast("নম্বর কপি হয়েছে: " + num);
+    }
+
+    function openRefundModal(orderId) {
+      document.getElementById("refOrderId").value = orderId || "";
+      document.getElementById("refAmount").value = "";
+      document.getElementById("refReason").value = "";
+      const s = getSession();
+      document.getElementById("refAccountNumber").value = s?.user?.phone || "";
+      document.getElementById("refundModal").classList.add("open");
+    }
+
+    async function submitRefundRequest(e) {
+      e.preventDefault();
+      const s = getSession();
+      const orderId = document.getElementById("refOrderId").value.trim();
+      const amount = Number(document.getElementById("refAmount").value || 0);
+      const reason = document.getElementById("refReason").value.trim();
+      const method = document.getElementById("refMethod").value;
+      const accountNumber = document.getElementById("refAccountNumber").value.trim();
+      const reqId = "REF-" + Date.now().toString().slice(-6);
+      const payload = {
+        id: reqId, orderId, amount, reason, method, accountNumber,
+        userName: s?.user?.name || "Basic User",
+        userPhone: s?.user?.phone || "",
+        targetPanel: "subadmin",
+        status: "pending_refund", createdAt: Date.now(), time: new Date().toLocaleString()
+      };
+      await Promise.all([
+        rtdbPut(`refund_requests/${reqId}`, payload),
+        rtdbPut(`subadmin_refund_requests/${reqId}`, payload)
+      ]);
+      if (orderId) {
+        const orders = getOrders();
+        const o = orders.find(x => x.id === orderId);
+        if (o) { o.status = "refund_requested"; o.refundRequest = payload; saveOrders(orders); syncOrderToFirebase(o); renderOrders(); }
+      }
+      e.target.reset();
+      closeModal("refundModal");
+      toast("রিফান্ড মানি রিকোয়েস্ট সাব অ্যাডমিনে পাঠানো হয়েছে ✓");
+    }
+
+    async function openCompanyPaymentModal(orderId) {
+      document.getElementById("payOrderId").value = orderId || "";
+      document.getElementById("payAmount").value = "";
+      document.getElementById("payTrx").value = "";
+      renderSubAdminPayNumbersUI(activeSubAdminPayNumbers);
+      document.getElementById("companyPaymentModal").classList.add("open");
+      const [p1, p2, p3] = await Promise.all([
+        rtdbGet("subadmin_payment_numbers"),
+        rtdbGet("payment_numbers"),
+        rtdbGet("admin_payment_numbers")
+      ]);
+      const fresh = extractPaymentNumbers(p1) || extractPaymentNumbers(p2) || extractPaymentNumbers(p3);
+      if (fresh) renderSubAdminPayNumbersUI(fresh);
+    }
+
+    async function submitBasicPaymentProof(e) {
+      e.preventDefault();
+      const s = getSession();
+      const orderId = document.getElementById("payOrderId").value.trim();
+      const amount = Number(document.getElementById("payAmount").value || 0);
+      const trx = document.getElementById("payTrx").value.trim();
+      const payId = "PAY-" + Date.now().toString().slice(-6);
+      const payload = {
+        id: payId, orderId, amount, trx,
+        paymentNumbersSnapshot: activeSubAdminPayNumbers,
+        userName: s?.user?.name || "Basic User",
+        userPhone: s?.user?.phone || "",
+        targetPanel: "subadmin",
+        status: "submitted", createdAt: Date.now(), time: new Date().toLocaleString()
+      };
+      await Promise.all([
+        rtdbPut(`payment_proofs/${payId}`, payload),
+        rtdbPut(`subadmin_payment_proofs/${payId}`, payload)
+      ]);
+      e.target.reset();
+      closeModal("companyPaymentModal");
+      toast("পেমেন্ট তথ্য সাব অ্যাডমিনে পাঠানো হয়েছে ✓");
+    }
+
+    function openPartnerReceivePayModal() {
+      const u = getSession()?.user || {};
+      const nums = u.paymentNumbers || {};
+      document.getElementById("pPayBkash").value = nums.bKash || "";
+      document.getElementById("pPayNagad").value = nums.Nagad || "";
+      document.getElementById("pPayRocket").value = nums.Rocket || "";
+      document.getElementById("pPayUpay").value = nums.Upay || "";
+      document.getElementById("partnerReceivePayModal").classList.add("open");
+    }
+
+    function savePartnerPaymentNumbers(e) {
+      e.preventDefault();
+      const paymentNumbers = {
+        bKash: document.getElementById("pPayBkash").value.trim(),
+        Nagad: document.getElementById("pPayNagad").value.trim(),
+        Rocket: document.getElementById("pPayRocket").value.trim(),
+        Upay: document.getElementById("pPayUpay").value.trim()
+      };
+      updatePartnerInStorage(u => { u.paymentNumbers = paymentNumbers; });
+      closeModal("partnerReceivePayModal");
+      toast("পেমেন্ট গ্রহণ নম্বরগুলো সেভ হয়েছে ✓");
+    }
+
+    function openPartnerMoneyReqModal(orderId) {
+      document.getElementById("pmrOrderId").value = orderId || "";
+      document.getElementById("pmrFare").value = "";
+      document.getElementById("pmrNote").value = "";
+      const u = getSession()?.user || {};
+      const nums = u.paymentNumbers || {};
+      const sel = document.getElementById("pmrMethod");
+      if (nums.bKash) sel.value = "bKash";
+      else if (nums.Nagad) sel.value = "Nagad";
+      else if (nums.Rocket) sel.value = "Rocket";
+      else if (nums.Upay) sel.value = "Upay";
+      document.getElementById("partnerMoneyReqModal").classList.add("open");
+    }
+
+    async function submitPartnerMoneyRequest(e) {
+      e.preventDefault();
+      const u = getSession()?.user || {};
+      const orderId = document.getElementById("pmrOrderId").value.trim();
+      const fare = Number(document.getElementById("pmrFare").value || 0);
+      const method = document.getElementById("pmrMethod").value;
+      const note = document.getElementById("pmrNote").value.trim();
+      const receiveNumber = (u.paymentNumbers && u.paymentNumbers[method]) || u.phone || "";
+      const reqId = "PMR-" + Date.now().toString().slice(-6);
+      const payload = {
+        id: reqId, orderId, fare, method, receiveNumber, note,
+        partnerId: u.id || "", partnerName: u.name || "Partner", partnerPhone: u.phone || "",
+        targetPanel: "subadmin",
+        status: "pending", createdAt: Date.now(), time: new Date().toLocaleString()
+      };
+      await Promise.all([
+        rtdbPut(`partner_money_requests/${reqId}`, payload),
+        rtdbPut(`subadmin_money_requests/${reqId}`, payload)
+      ]);
+      e.target.reset();
+      closeModal("partnerMoneyReqModal");
+      toast("মানি রিকোয়েস্ট সাব অ্যাডমিনে পাঠানো হয়েছে ✓");
+    }
+
   </script>
 </body>
 </html>
